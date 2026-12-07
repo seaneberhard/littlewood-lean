@@ -62,7 +62,7 @@ theorem geometricMean_add {f g : Ω → ℝ} (hm : Measurable f) (gm : Measurabl
       have cmp : (fun x => a*(log (f x)-log A)+b*(log (g x)-log B)) ≤ᵐ[μ]
           fun x => log ((f+g) x)-log (A+B) := by
         filter_upwards [hf.1,hg.1] with x px qx
-        have sum : a*(f x/A)+b*(g x/B)=(f x+g x)/(A+B) := by dsimp only [a,b]; field_simp; ring
+        have sum : a*(f x/A)+b*(g x/B)=(f x+g x)/(A+B) := by dsimp only [a,b]; field_simp
         have j := strictConcaveOn_log_Ioi.concaveOn.2 (show f x/A ∈ Ioi 0 from div_pos px ap)
           (show g x/B ∈ Ioi 0 from div_pos qx bp) wi wj ab
         simpa only [smul_eq_mul,sum,log_div px.ne' ap.ne',log_div qx.ne' bp.ne',log_div (add_pos px qx).ne' sp.ne',Pi.add_apply] using j
@@ -74,7 +74,7 @@ theorem geometricMean_add {f g : Ω → ℝ} (hm : Measurable f) (gm : Measurabl
       change Integrable (fun x => log (g x)-log B) μ at gj
       rw [integral_add (fi.const_mul a) (gj.const_mul b),integral_const_mul,integral_const_mul,
         integral_sub hf.2 (integrable_const _),integral_sub hg.2 (integrable_const _),integral_sub hs.2 (integrable_const _)] at m
-      simp only [integral_const,measureReal_univ_eq_one,one_smul,A,B,log_exp,sub_self,mul_zero,add_zero] at m
+      simp only [integral_const,probReal_univ,one_smul,A,B,log_exp,sub_self,mul_zero,add_zero] at m
       simpa [geometricMean,hf,hg,hs,A,B] using (log_le_iff_le_exp sp).mp (sub_nonneg.mp m)
     · simpa [geometricMean,hf,hg,hs] using exp_le_exp.mpr lower
   · by_cases hg : finiteLog μ g

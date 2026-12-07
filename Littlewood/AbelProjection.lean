@@ -31,7 +31,7 @@ theorem coeff_abelKernel {r : ℝ} (hr : 0 ≤ r) (hr' : r < 1) (n : ℤ) :
   have hi (j : ℕ) : Integrable (F j) torusHaar := by
     exact ((fourier (-n)).continuous.mul ((continuous_const.mul (fourier (-1)).continuous).pow j)).integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)
   have hs : Summable (fun j => ∫ x, ‖F j x‖ ∂torusHaar) := by
-    simpa only [F,norm_mul (fourier (-n) _) _,norm_character,one_mul,norm_pow,hnorm,integral_const,measureReal_univ_eq_one,one_smul] using summable_geometric_of_lt_one hr hr'
+    simpa only [F,norm_mul (fourier (-n) _) _,norm_character,one_mul,norm_pow,hnorm,integral_const,probReal_univ,one_smul] using summable_geometric_of_lt_one hr hr'
   have hval (x : Torus) : ∑' j, F j x = fourier (-n) x*abelKernel r x :=
     ((hasSum_geometric_of_norm_lt_one ((hnorm x).trans_lt hr')).mul_left _).tsum_eq
   have hterm (j : ℕ) : (∫ x, F j x ∂torusHaar) = if n = -(j:ℤ) then (r:ℂ)^j else 0 := by

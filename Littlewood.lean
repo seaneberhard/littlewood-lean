@@ -55,3 +55,4 @@ import Littlewood.DiagramTail
 import Littlewood.SimpleRayRows
 import Littlewood.DiagramFacePolynomial
 import Littlewood.DiagramLowMahler
+import Littlewood.MainTheorems

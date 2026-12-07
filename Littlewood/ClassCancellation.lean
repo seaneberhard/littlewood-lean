@@ -49,12 +49,12 @@ theorem add_class_windows {ι : Type*} [DecidableEq ι] (S : Finset ι) (F : ι 
     (((hF i).norm.min (hF j).norm).integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)).integrableOn
   have all : IntegrableOn (fun x => ‖∑ i ∈ S, F i x‖) V torusHaar :=
     ((continuous_finset_sum _ (fun i _ => hF i)).norm.integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)).integrableOn
-  have hh := integral_mono ((integrable_finset_sum _ (fun i _ => hi i)).sub
-    (integrable_finset_sum _ (fun i _ => integrable_finset_sum _ (fun j _ => hp i j)))) all (fun x => norm_sum_pair_loss S (fun i => F i x))
+  have hh := integral_mono ((integrable_finsetSum _ (fun i _ => hi i)).sub
+    (integrable_finsetSum _ (fun i _ => integrable_finsetSum _ (fun j _ => hp i j)))) all (fun x => norm_sum_pair_loss S (fun i => F i x))
   simp only [Pi.sub_apply] at hh
-  rw [integral_sub (integrable_finset_sum _ (fun i _ => hi i)) (integrable_finset_sum _ (fun i _ => integrable_finset_sum _ (fun j _ => hp i j))),
-    integral_finset_sum _ (fun i _ => hi i),integral_finset_sum _ (fun i _ => integrable_finset_sum _ (fun j _ => hp i j))] at hh
-  simp_rw [integral_finset_sum _ (fun j _ => hp _ j)] at hh
+  rw [integral_sub (integrable_finsetSum _ (fun i _ => hi i)) (integrable_finsetSum _ (fun i _ => integrable_finsetSum _ (fun j _ => hp i j))),
+    integral_finsetSum _ (fun i _ => hi i),integral_finsetSum _ (fun i _ => integrable_finsetSum _ (fun j _ => hp i j))] at hh
+  simp_rw [integral_finsetSum _ (fun j _ => hp _ j)] at hh
   exact (sub_le_sub_right (sum_le_sum (fun i hi' => setIntegral_mono_set (hi i) (ae_of_all _ fun _ => norm_nonneg _) (ae_of_all _ (hU i hi')))) _).trans hh
 
 end Littlewood

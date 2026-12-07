@@ -1,12 +1,31 @@
 import Littlewood.GridTransference
-import LeanAPAP.Extras.BSG
+import AddCombi.BSG
 
 /-! High-energy sets of cell indices contain a large subset with small
-doubling. Apply the Balog–Szemerédi–Gowers theorem from LeanAPAP. -/
+doubling. Apply the Balog–Szemerédi–Gowers theorem from AddCombi. -/
 noncomputable section
 open Finset
 open scoped Pointwise
 namespace Littlewood
+
+/-- The cardinality form of AddCombi's density-normalized BSG theorem. -/
+private theorem bsg_card {G : Type*} [AddCommGroup G] [Fintype G] [DecidableEq G]
+    {A : Finset G} {K : ℝ} (hK : 0 ≤ K) (hA : A.Nonempty)
+    (hE : K⁻¹ * (A.card : ℝ)^3 ≤ (A.addEnergy A : ℝ)) :
+    ∃ B ⊆ A, (2^4 : ℝ)⁻¹ * K⁻¹ * A.card ≤ B.card ∧
+      ((B-B).card : ℝ) ≤ 2^14 * K^6 * B.card := by
+  have hn : (0 : ℝ) < Fintype.card G := by exact_mod_cast Fintype.card_pos
+  have dens (S : Finset G) : (S.dens : ℝ) = S.card / (Fintype.card G : ℝ) := by
+    simp [Finset.dens]
+  have energy : (A.addEnergy' A : ℝ) = (A.addEnergy A : ℝ) / (Fintype.card G : ℝ)^3 := by
+    simp [Finset.addEnergy', Finset.addEnergy, pow_succ, NNRat.cast_mul]
+  have h : K⁻¹ * (A.dens : ℝ)^3 ≤ (A.addEnergy' A : ℝ) := by
+    simpa only [dens, energy, div_pow, ← mul_div_assoc, div_le_div_iff_of_pos_right (pow_pos hn 3)]
+      using hE
+  obtain ⟨B, hB, hlo, hhi⟩ := BSG_self' hK hA h
+  refine ⟨B, hB, ?_, ?_⟩
+  · simpa only [dens, ← mul_div_assoc, div_le_div_iff_of_pos_right hn] using hlo
+  · simpa only [dens, ← mul_div_assoc, div_le_div_iff_of_pos_right hn] using hhi
 
 private theorem pairCount_eq {q : ℕ} (W : Finset (ZMod q)) (k : ZMod q) :
     (pairStarts W k).card = ((W ×ˢ W).filter fun p => p.1+p.2 = k).card := by
@@ -71,7 +90,7 @@ theorem cyclic_bsg_extract {a Λ : ℝ} (ha : 0 < a) (hΛ : 0 < Λ) :
     calc
       _ ≤ k⁻¹*(Λ*z)^3 := mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (Nat.cast_nonneg _) hsize 3) (inv_nonneg.mpr hk.le)
       _ = _ := by dsimp [k]; field_simp; ring
-  obtain ⟨X,hX,hlarge,hdiff⟩ := BSG_self' hk.le hw hbal
+  obtain ⟨X,hX,hlarge,hdiff⟩ := bsg_card hk.le hw hbal
   have hlarge' : (1/16)*k⁻¹*(a/Λ^2)*z ≤ X.card := by
     calc
       _ = (1/16)*k⁻¹*((a/Λ^2)*z) := by ring

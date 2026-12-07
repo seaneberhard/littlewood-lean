@@ -27,7 +27,7 @@ theorem superlevel_measure {α : Type*} [MeasurableSpace α] {μ : Measure α} [
   let S := {x | s ≤ ‖f x‖}
   have hi := integrable_kernel_slice f hm h₂ s
   have hge : log 2 * μ.real S ≤ ∫ x in S, kernel ‖f x‖ s ∂μ := by
-    apply setIntegral_ge_of_const_le (measurableSet_le measurable_const hm.norm)
+    apply setIntegral_ge_of_const_le_real (measurableSet_le measurable_const hm.norm)
       (measure_ne_top μ S) _ hi.integrableOn
     intro x hx
     have h : 1 ≤ ‖f x‖/s := (one_le_div hs).mpr hx
@@ -46,7 +46,7 @@ private theorem small_square_le (a s : ℝ) (ha : 0 ≤ a) (hs : 0 < s) (has : a
   have hpos : 0 < 1+u := by linarith
   have hlog := one_sub_inv_le_log_of_pos hpos
   have hdiv : u/2 ≤ 1-(1+u)⁻¹ := by
-    rw [show 1-(1+u)⁻¹ = u/(1+u) by field_simp, le_div_iff₀ hpos]
+    rw [show 1-(1+u)⁻¹ = u/(1+u) by field_simp; ring, le_div_iff₀ hpos]
     nlinarith [mul_nonneg hu (sub_nonneg.mpr hu')]
   have h := mul_le_mul_of_nonneg_right (hdiv.trans hlog) (sq_nonneg s)
   have he : u * s^2 = a^2 := by dsimp [u]; field_simp

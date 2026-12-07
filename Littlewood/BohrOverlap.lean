@@ -96,8 +96,8 @@ private theorem coprime_band_overlap {k q : ℕ} (hq : 0 < q) (hcop : k.Coprime 
   have iF : Integrable F torusHaar := (integrable_const (1:ℝ)).indicator hD
   have iG : Integrable G torusHaar := (integrable_const (1:ℝ)).indicator (bohrBand_measurable q r)
   have iT (j : ZMod q) : Integrable (fun x => F (ZMod.toAddCircle j+x)) torusHaar := ((measurePreserving_add_left torusHaar (ZMod.toAddCircle j)).integrable_comp iF.aestronglyMeasurable).mpr iF
-  have bound := integral_mono ((integrable_finset_sum univ (fun j _ => iT j)).div_const (q:ℝ)) (iG.const_mul _) point
-  rw [integral_div,integral_finset_sum _ (fun j _ => iT j),integral_const_mul] at bound
+  have bound := integral_mono ((integrable_finsetSum univ (fun j _ => iT j)).div_const (q:ℝ)) (iG.const_mul _) point
+  rw [integral_div,integral_finsetSum _ (fun j _ => iT j),integral_const_mul] at bound
   simp only [integral_add_left_eq_self,sum_const,card_univ,ZMod.card,nsmul_eq_mul,mul_div_cancel_left₀ _ (by exact_mod_cast hq.ne' : (q:ℝ) ≠ 0)] at bound
   simp only [F,G,integral_indicator_const _ hD,integral_indicator_const _ (bohrBand_measurable q r),smul_eq_mul,mul_one] at bound
   exact bound.trans (mul_le_mul_of_nonneg_left (bohrBand_mass hq hr) (by positivity))

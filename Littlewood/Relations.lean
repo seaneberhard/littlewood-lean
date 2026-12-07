@@ -52,13 +52,12 @@ def monomial (a : ℤ) : IntegerLaurent := AddMonoidAlgebra.single a 1
 
 def setPolynomial (A : Finset ℤ) : IntegerLaurent := ∑ a ∈ A, monomial a
 
-theorem setPolynomial_apply (A : Finset ℤ) (a : ℤ) : setPolynomial A a = indicator A a := by
-  change (∑ b ∈ A, Finsupp.single b (1:ℤ)) a = _
-  simp only [Finsupp.finset_sum_apply, Finsupp.single_apply, Finset.sum_ite_eq, Finset.sum_ite_eq', indicator]
+theorem setPolynomial_apply (A : Finset ℤ) (a : ℤ) : (setPolynomial A).coeff a = indicator A a := by
+  simp [setPolynomial, monomial, AddMonoidAlgebra.coeff_sum, Finsupp.finset_sum_apply,
+    AddMonoidAlgebra.coeff_single_apply, indicator]
 
 private theorem monomial_mul (a b : ℤ) : monomial a * monomial b = monomial (a+b) := by
-  unfold monomial
-  exact AddMonoidAlgebra.single_mul_single.trans (congrArg (AddMonoidAlgebra.single (a+b)) (one_mul (1:ℤ)))
+  simp [monomial, AddMonoidAlgebra.single_mul_single]
 
 private theorem monomial_pow (a : ℤ) (n : ℕ) : monomial a ^ n = monomial (n*a) := by
   simp [monomial, AddMonoidAlgebra.single_pow, nsmul_eq_mul]
@@ -81,7 +80,7 @@ theorem progression_of_boundary (A : Finset ℤ) (p : AP)
   have hd : (p.step : ℤ) ≠ 0 := by exact_mod_cast p.step_pos.ne'
   have hn : (1 - monomial p.step : IntegerLaurent) ≠ 0 := by
     intro hzero
-    have he := congrArg (fun f : IntegerLaurent => f 0) (sub_eq_zero.mp hzero)
+    have he := congrArg (fun f : IntegerLaurent => f.coeff 0) (sub_eq_zero.mp hzero)
     change (Finsupp.single (0:ℤ) (1:ℤ)) 0 = (Finsupp.single (p.step:ℤ) (1:ℤ)) 0 at he
     rw [Finsupp.single_eq_same, Finsupp.single_eq_of_ne hd] at he
     exact one_ne_zero he
@@ -89,8 +88,8 @@ theorem progression_of_boundary (A : Finset ℤ) (p : AP)
     apply mul_left_cancel₀ hn
     rw [h, setPolynomial_AP, mul_left_comm, mul_neg_geom_sum, monomial_pow]
   ext a
-  have hv := congrArg (fun f : IntegerLaurent => f a) hpoly
-  change setPolynomial A a = setPolynomial p.points a at hv
+  have hv := congrArg (fun f : IntegerLaurent => f.coeff a) hpoly
+  change (setPolynomial A).coeff a = (setPolynomial p.points).coeff a at hv
   rw [setPolynomial_apply, setPolynomial_apply] at hv
   by_cases ha : a ∈ A <;> by_cases hb : a ∈ p.points <;> simp_all [indicator]
 

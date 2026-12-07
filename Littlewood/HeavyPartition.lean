@@ -81,8 +81,8 @@ theorem classPiece_mass_le {k : ℕ} {ι : Type*} [Fintype ι] (Q : Fin k → Th
     (Y : Torus → ℂ) (hY : Integrable Y torusHaar) :
     (∑ i, ∫ x, ‖classPiece Q c Y i x‖ ∂torusHaar) ≤ ∫ x, ‖Y x‖ ∂torusHaar := by
   have hi (i : ι) : Integrable (fun x => ‖classPiece Q c Y i x‖) torusHaar := (hY.indicator (classPatch_measurable Q c i)).norm
-  rw [← integral_finset_sum _ (fun i _ => hi i)]
-  apply integral_mono (integrable_finset_sum _ (fun i _ => hi i)) hY.norm
+  rw [← integral_finsetSum _ (fun i _ => hi i)]
+  apply integral_mono (integrable_finsetSum _ (fun i _ => hi i)) hY.norm
   intro x; have h := classPiece_split (G := ℝ) (‖·‖) norm_zero Q c Y x
   linarith only [h,norm_nonneg (remainder (List.ofFn Q) Y x)]
 
@@ -118,8 +118,8 @@ theorem classPiece_energy_le {k : ℕ} {ι : Type*} [Fintype ι] (Q : Fin k → 
     (Y : Torus → ℂ) (hY : MemLp Y 2 torusHaar) :
     (∑ i, ∫ x, ‖classPiece Q c Y i x‖^2 ∂torusHaar) ≤ ∫ x, ‖Y x‖^2 ∂torusHaar := by
   have hi (i : ι) := (classPiece_memLp Q c Y hY i).integrable_norm_pow (p := 2) (by decide)
-  rw [← integral_finset_sum _ (fun i _ => hi i)]
-  apply integral_mono (integrable_finset_sum _ (fun i _ => hi i)) (hY.integrable_norm_pow (p := 2) (by decide))
+  rw [← integral_finsetSum _ (fun i _ => hi i)]
+  apply integral_mono (integrable_finsetSum _ (fun i _ => hi i)) (hY.integrable_norm_pow (p := 2) (by decide))
   intro x; have h := classPiece_split (fun z : ℂ => ‖z‖^2) (by norm_num) Q c Y x
   change (∑ i, ‖classPiece Q c Y i x‖^2) ≤ ‖Y x‖^2
   exact (le_add_of_nonneg_right (sq_nonneg ‖remainder (List.ofFn Q) Y x‖)).trans_eq h

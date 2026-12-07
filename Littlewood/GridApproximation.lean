@@ -32,7 +32,7 @@ theorem additiveEnergy_stability {S T : Set Torus} (hS : MeasurableSet S) (hT : 
     simpa only [Real.norm_eq_abs,sq_abs] using (setConv_memLp hu).integrable_norm_pow (p := 2) (by decide)
   have h01 {U : Set Torus} (hu : MeasurableSet U) (x : Torus) : setConv U x ∈ Icc (0:ℝ) 1 := by
     rw [setConv_overlap hu]
-    exact ⟨measureReal_nonneg,(measureReal_mono (subset_univ _)).trans_eq measureReal_univ_eq_one⟩
+    exact ⟨measureReal_nonneg,(measureReal_mono (subset_univ _)).trans_eq probReal_univ⟩
   unfold additiveEnergy
   calc
     _ ≤ ∫ x, setConv T x^2+4*torusHaar.real (S \ T) ∂torusHaar := by

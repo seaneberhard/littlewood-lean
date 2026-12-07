@@ -27,7 +27,6 @@ private theorem two_le_row_energy {ι : Type*} [DecidableEq ι] (S : Finset ι) 
     2 ≤ ∑ j ∈ S, (f j)^2 := by
   obtain ⟨j,hj,hji,hfj⟩ := second_nonzero S f hs hi hfi
   have hh := pair_le_sum S (fun n => (f n)^2) (fun _ _ => sq_nonneg _) hi hj hji.symm
-  dsimp only at hh
   have h₁ := sq_pos_of_ne_zero hfi
   have h₂ := sq_pos_of_ne_zero hfj
   omega
@@ -43,7 +42,6 @@ theorem four_le_coefficient_energy {ι κ : Type*} [DecidableEq ι] [DecidableEq
   have h₂ := two_le_row_energy S (a k) (hrow k hk) hj hkj
   have hh := pair_le_sum R (fun u => ∑ v ∈ S, (a u v)^2)
     (fun _ _ => Finset.sum_nonneg fun _ _ => sq_nonneg _) hi hk hki.symm
-  dsimp only at hh
   omega
 
 /-- Applied to the coefficients of (1-z)P after Parseval gives energy ≤ 2. -/

@@ -86,6 +86,6 @@ theorem twoTerm_geometric_mean {T a b : ℝ} (hT : 0 ≤ T) (ha : 0 ≤ a) (hb :
     have good : finiteLog torusHaar g := ⟨gp,((integrable_const _).add (integ.const_mul 2)).congr logs.symm⟩
     simp only [zero_add]; change geometricMean torusHaar g=_; rw [geometricMean,if_pos good,integral_congr_ae logs,
       integral_add (integrable_const _) (integ.const_mul 2),integral_const_mul,mean,norm_neg,norm_one,max_self,log_one]
-    simp only [integral_const,measureReal_univ_eq_one,one_smul,mul_zero,add_zero,exp_log (pow_pos ap 2)]
+    simp only [integral_const,probReal_univ,one_smul,mul_zero,add_zero,exp_log (pow_pos ap 2)]
 
 end Littlewood

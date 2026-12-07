@@ -76,7 +76,7 @@ theorem log_eight_node_quadrature (e b later : Bool) :
       integral_add hinner (integrable_const C),← integral_integral_swap (f := H) hj,integral_const] at cmp
   dsimp only [H] at cmp
   simp_rw [eval_slice _ (norm_character 1 _)] at cmp
-  simp only [measureReal_univ_eq_one,one_smul] at cmp
+  simp only [probReal_univ,one_smul] at cmp
   dsimp only [C] at cmp; linarith only [cmp]
 
 end Littlewood.Diagrams.Quadrature

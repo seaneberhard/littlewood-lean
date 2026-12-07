@@ -48,7 +48,7 @@ theorem integrate_scale_profile (F : ℝ → ℝ) (hF : Continuous F) (hFn : ∀
   have errI : Integrable (fun y => clusterError (clusterScales H) y/y) m := by
     have hi (d : ℝ) (hd : d ∈ clusterScales H) : IntegrableOn (separationPenalty d) (Ioi (0:ℝ)) :=
       Integrable.of_integral_ne_zero ((separation_penalty_integral (clusterScales_pos H hd)).trans_ne (by norm_num))
-    have whole := integrable_finset_sum (clusterScales H) hi
+    have whole := integrable_finsetSum (clusterScales H) hi
     have rest : IntegrableOn (fun y => ∑ d ∈ clusterScales H,separationPenalty d y) (Ioc a b) volume :=
       IntegrableOn.mono_set whole sub
     simpa only [clusterError,Finset.sum_div,separationPenalty,m] using rest

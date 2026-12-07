@@ -72,7 +72,7 @@ theorem cyclic_three_endpoint_gap :
   have h := integral_mono (ci.integrable_of_hasCompactSupport (μ := torusHaar) (HasCompactSupport.of_compactSpace _))
     (si.integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)) base
   change _ ≤ ∫ x,v*∑ j,E j x ∂torusHaar at h
-  rw [integral_const_mul,integral_finset_sum _ (fun j _ => (cont j).integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _))] at h
+  rw [integral_const_mul,integral_finsetSum _ (fun j _ => (cont j).integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _))] at h
   rw [add_comm (4/π),sub_add_cancel]; exact h.trans (mul_le_mul_of_nonneg_left (sum_le_sum (fun j _ => row j)) nv)
 
 end Littlewood

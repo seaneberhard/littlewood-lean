@@ -3,14 +3,19 @@ version = "0.1.0"
 defaultTargets = ["Littlewood"]
 
 [[require]]
-name = "mathlib"
-git = "https://github.com/leanprover-community/mathlib4.git"
-rev = "c44e0c8ee63ca166450922a373c7409c5d26b00b"
+name = "ChangFreimanRuzsa"
+git = "https://github.com/gdahia/ChangFreimanRuzsa"
+rev = "dfa8b875201637ab9718569c180468a8fabf9eae"
 
 [[require]]
-name = "LeanAPAP"
-git = "https://github.com/YaelDillies/LeanAPAP.git"
-rev = "61769c82c1a8e2efd65da4490925180c54a611a7"
+name = "AddCombi"
+git = "https://github.com/leanprover-community/add-combi.git"
+rev = "8c647dc91adab8a3c46061c5227b32816f872ff4"
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
 
 [[lean_lib]]
 name = "Littlewood"

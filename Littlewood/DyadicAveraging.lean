@@ -77,7 +77,7 @@ theorem dyadicIntegral_avg {ι : Type*} (S : Finset ι) (f : ι → ℝ → ℝ)
   unfold dyadicIntegral
   simp_rw [show ∀ s : ℝ, (∑ i ∈ S,f i s)/k * weight s = (∑ i ∈ S,f i s * weight s)/k by
     intro s; rw [← Finset.sum_mul]; ring]
-  rw [intervalIntegral.integral_div,intervalIntegral.integral_finset_sum (fun i _ => ((hf i).mul weight_cont).intervalIntegrable ..)]
+  rw [intervalIntegral.integral_div,intervalIntegral.integral_finsetSum (fun i _ => ((hf i).mul weight_cont).intervalIntegrable ..)]
 
 set_option maxHeartbeats 650000 in
 theorem dyadic_periodic_mean (f : Torus → ℝ) (hf : Continuous f) {M B : ℝ} (hB : 0 < B)

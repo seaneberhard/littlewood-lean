@@ -22,7 +22,7 @@ private theorem inverse_power_tail (n : ℕ) (hn : 1<n) :
 
 private theorem inverse_square_tangent {a x : ℝ} (ha : 0<a) (hx : 0<x) :
     3/a^2-2*x/a^3 ≤ 1/x^2 := by
-  have eq : 3/a^2-2*x/a^3 = (3*a-2*x)/a^3 := by field_simp; ring
+  have eq : 3/a^2-2*x/a^3 = (3*a-2*x)/a^3 := by field_simp
   rw [eq,div_le_div_iff₀ (pow_pos ha _) (pow_pos hx _)]
   nlinarith only [mul_nonneg (sq_nonneg (x-a)) (show 0 ≤ 2*x+a by positivity)]
 

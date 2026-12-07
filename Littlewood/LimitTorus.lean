@@ -93,7 +93,7 @@ theorem torus_law_of_relations {d e : Type*} [Fintype d] [Fintype e]
     simp only [ContinuousMap.sum_apply,ContinuousMap.smul_apply,smul_eq_mul]
     have ii (h : C(UnitAddTorus d,ℂ)) : Integrable (fun x : Torus => h (fun i => v n i • x)) AddCircle.haarAddCircle := (h.continuous.comp (vcont n)).integrable_of_hasCompactSupport (μ := AddCircle.haarAddCircle) (HasCompactSupport.of_compactSpace _)
     have jj (h : C(UnitAddTorus d,ℂ)) : Integrable (fun x => h (torusMatrix M x)) μ := (h.continuous.comp (torusMatrix_continuous M)).integrable_of_hasCompactSupport (μ := μ) (HasCompactSupport.of_compactSpace _)
-    rw [integral_finset_sum _ (fun i _ => (ii (mFourier i)).const_mul (a i)),integral_finset_sum _ (fun i _ => (jj (mFourier i)).const_mul (a i))]
+    rw [integral_finsetSum _ (fun i _ => (ii (mFourier i)).const_mul (a i)),integral_finsetSum _ (fun i _ => (jj (mFourier i)).const_mul (a i))]
     simp_rw [integral_const_mul]
     exact sum_congr rfl fun i hi => congrArg (a i * ·) (hn i hi)
   change Tendsto (fun n => A n f) atTop (𝓝 (B f))

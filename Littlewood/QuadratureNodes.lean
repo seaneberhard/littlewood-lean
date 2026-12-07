@@ -11,13 +11,13 @@ def chordNodeSq (j : ℕ) : ℝ := (2*sin (((2*j+1:ℕ):ℝ)*π/32))^2
 private def C (k q : ℕ) : ℝ := 2*cos ((k:ℝ)*π/q)
 
 private theorem double_node (k q : ℕ) (hq : 0<q) : C k (2*q)^2=2+C k q := by
-  have eq : (k:ℝ)*π/q=2*((k:ℝ)*π/(2*q)) := by field_simp; ring
+  have eq : (k:ℝ)*π/q=2*((k:ℝ)*π/(2*q)) := by field_simp
   simp only [C,Nat.cast_mul,Nat.cast_ofNat]
   rw [eq,cos_two_mul]; ring
 
 private theorem mirror_node (k q : ℕ) (hk : k ≤ q) (hq : 0<q) : C (q-k) q= -C k q := by
   dsimp [C]; rw [Nat.cast_sub hk]
-  have e : ((q:ℝ)-k)*π/q=π-(k:ℝ)*π/q := by field_simp; ring
+  have e : ((q:ℝ)-k)*π/q=π-(k:ℝ)*π/q := by field_simp
   rw [e,cos_pi_sub]; ring
 
 private theorem lift_node {k q : ℕ} {lo hi L U : ℝ} (hq : 0<q) (hk : k ≤ q)

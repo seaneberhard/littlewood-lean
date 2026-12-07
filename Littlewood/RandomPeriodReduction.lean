@@ -40,7 +40,7 @@ theorem large_shift_sections {k : ℕ} (p : Fin (k+1) → PMF ℤ) (W : Set (Fin
   have hgi : Integrable (G.indicator (1 : (Fin k → ℤ) → ℝ)) ν := (integrable_const _).indicator hG
   rw [integral_add (f := fun _ => r/2) (g := G.indicator (1 : (Fin k → ℤ) → ℝ)) (integrable_const _) hgi,integral_const,integral_indicator_one hG] at H
   change r/2 ≤ ν.real G
-  simp only [measureReal_univ_eq_one,one_smul] at H
+  simp only [probReal_univ,one_smul] at H
   change (shiftProductLaw p).real W = ∫ w, m w ∂ν at he
   linarith only [he,H,hW]
 

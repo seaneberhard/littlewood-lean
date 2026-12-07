@@ -30,7 +30,7 @@ theorem select_modulus {ι : Type*} [DecidableEq ι] (I : Finset ι) (d : ι →
   have hins : insert i E ∈ S := by
     apply Finset.mem_filter.mpr
     refine ⟨Finset.mem_powerset.mpr (Finset.insert_subset hi hs),?_⟩
-    rw [heq, Finset.card_insert_of_not_mem hout, pow_succ]
+    rw [heq, Finset.card_insert_of_notMem hout, pow_succ]
     nlinarith only [hh, mul_le_mul_of_nonneg_left hbound (by linarith : 0 ≤ Lambda)]
   have := hmax _ hins
   simp [hout] at this

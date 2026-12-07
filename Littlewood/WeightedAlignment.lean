@@ -47,9 +47,9 @@ theorem weighted_alignment {a b r : ℕ} (M : DefectIndex a b → Fin r → ℤ)
     rw [norm_mul,show ‖mFourier (w s) x‖=1 by simp [mFourier,norm_prod,fourier_apply,Circle.norm_coe],one_mul]; exact cap _
   have zero (s) (hs : s ∈ I) : (∫ x,T s x ∂productHaar (Fin r))=0 := off_lattice_mean_zero B mp _ (off s hs) v lp
   let F (x : UnitAddTorus (Fin r)) := ∑ s ∈ I,siteWeight s*T s x
-  have fi : Integrable F (productHaar (Fin r)) := integrable_finset_sum _ fun s _ => (it s).const_mul _
+  have fi : Integrable F (productHaar (Fin r)) := integrable_finsetSum _ fun s _ => (it s).const_mul _
   have fz : (∫ x,F x ∂productHaar (Fin r))=0 := by
-    dsimp only [F]; rw [integral_finset_sum _ (fun s _ => (it s).const_mul _)]
+    dsimp only [F]; rw [integral_finsetSum _ (fun s _ => (it s).const_mul _)]
     apply sum_eq_zero; intro s hs; rw [integral_const_mul,zero s hs,mul_zero]
   have rep (x) : F x=(h (u x):ℂ)*(normPhase (g (u x))*offSum M x) := by
     simp only [F,T,v,offSum,mul_sum]; apply sum_congr rfl; intro s _; ring

@@ -48,7 +48,7 @@ theorem progression_overlap_frame (μ : Measure ℤ) [IsProbabilityMeasure μ] (
       rw [he']; push_cast; linarith only [hU,hm q hq,hu,hh,hb,hd,hj]
   obtain ⟨F,_,_,hmass⟩ := gen N le_rfl
   have hh := measureReal_mono (μ := μ) (Set.subset_univ (frameUnion F))
-  rw [measureReal_univ_eq_one] at hh; linarith only [hN,hmass,hh]
+  rw [probReal_univ] at hh; linarith only [hN,hmass,hh]
 
 theorem atom_bound_finset (μ : Measure ℤ) [IsProbabilityMeasure μ] {L t : ℝ}
     (ha : ∀ x, μ.real {x} ≤ L/t) (F : Finset ℤ) :

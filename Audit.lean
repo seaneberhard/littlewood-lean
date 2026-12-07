@@ -44,6 +44,10 @@ run_cmd do
 
 #print axioms Littlewood.localized_littlewood
 #print axioms BSG_self'
+#print axioms Littlewood.primeGreenRuzsa
+#print axioms Littlewood.inverseLittlewood
+#print axioms Littlewood.strongAsymptotic
+#print axioms Littlewood.exactGap_of_positive_diagrams
 #print axioms Littlewood.cyclic_bsg_extract
 #print axioms Littlewood.thickInverse_of_greenRuzsa
 #print axioms Littlewood.first_difference_cutoff

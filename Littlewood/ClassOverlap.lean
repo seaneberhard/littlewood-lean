@@ -74,9 +74,9 @@ theorem cross_class_window {ι κ : Type*} (I : Finset ι) (J : Finset κ) (a : 
   have point (x) := capped_pair I J (fun i => ‖positiveSum (a i).points x‖) (fun j => ‖positiveSum (b j).points x‖)
     (fun _ => norm_nonneg _) (fun _ => norm_nonneg _) hm (hc x) ((min_le_left ..).trans (hF x)) ((min_le_right ..).trans (hG x))
   apply (integral_mono_of_nonneg (ae_of_all _ fun x => le_min (norm_nonneg _) (norm_nonneg _))
-    (integrable_finset_sum I (fun i _ => integrable_finset_sum J (fun j _ => hW i j))) (ae_of_all _ point)).trans
-  rw [integral_finset_sum I (fun i _ => integrable_finset_sum J (fun j _ => hW i j))]
-  simp_rw [integral_finset_sum J (fun j _ => hW _ j)]
+    (integrable_finsetSum I (fun i _ => integrable_finsetSum J (fun j _ => hW i j))) (ae_of_all _ point)).trans
+  rw [integral_finsetSum I (fun i _ => integrable_finsetSum J (fun j _ => hW i j))]
+  simp_rw [integral_finsetSum J (fun j _ => hW _ j)]
   apply (sum_le_sum fun i hi => sum_le_sum (fun j hj => part i hi j hj)).trans_eq
   simp only [sum_const,nsmul_eq_mul]
   ring

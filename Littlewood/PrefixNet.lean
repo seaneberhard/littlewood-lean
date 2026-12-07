@@ -77,7 +77,7 @@ theorem expected_prefix_sup (p : PMF ℤ) (u : ℤ → SpectralVector) (v : Spec
     apply (MemLp.of_bound (p := 1) (measurable_of_countable _).aestronglyMeasurable (A*‖v‖^2) ?_).integrable le_rfl
     exact ae_of_all _ fun h => (Real.norm_of_nonneg (sq_nonneg _)).le.trans (hb h m)
   let Z (h : ℤ) := ∑ r ∈ R, z h r
-  have hZ : Integrable Z p.toMeasure := integrable_finset_sum _ (fun r _ => hi r)
+  have hZ : Integrable Z p.toMeasure := integrable_finsetSum _ (fun r _ => hi r)
   have H (h m : ℤ) : z h m ≤ 2*Z h+2*A*η := by
     obtain ⟨r,hr,he⟩ := hnet m
     let d := cutVector v m-cutVector v r
@@ -96,8 +96,8 @@ theorem expected_prefix_sup (p : PMF ℤ) (u : ℤ → SpectralVector) (v : Spec
   apply (integral_mono_of_nonneg (ae_of_all _ hpos) ((hZ.const_mul 2).add (integrable_const (2*A*η)))
     (ae_of_all _ fun h => ciSup_le (H h))).trans
   change (∫ h, 2*Z h+2*A*η ∂p.toMeasure) ≤ _
-  rw [integral_add (hZ.const_mul 2) (integrable_const _),integral_const_mul,integral_const,measureReal_univ_eq_one,one_smul,
-    show (∫ h, Z h ∂p.toMeasure) = ∑ r ∈ R, ∫ h, z h r ∂p.toMeasure from integral_finset_sum _ (fun r _ => hi r)]
+  rw [integral_add (hZ.const_mul 2) (integrable_const _),integral_const_mul,integral_const,probReal_univ,one_smul,
+    show (∫ h, Z h ∂p.toMeasure) = ∑ r ∈ R, ∫ h, z h r ∂p.toMeasure from integral_finsetSum _ (fun r _ => hi r)]
   have hsum := sum_le_sum (s := R) (fun m _ => hfixed m)
   simp only [sum_const,nsmul_eq_mul] at hsum
   have hcard' : (R.card:ℝ) ≤ (⌊‖v‖^2/η⌋₊:ℝ)+1 := by exact_mod_cast hcard

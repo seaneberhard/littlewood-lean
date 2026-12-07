@@ -49,7 +49,7 @@ theorem finite_parseval₂ (R S : Finset ℤ) (a : ℤ → ℤ → ℤ) :
       ∑ i ∈ R, ∑ j ∈ S, (a i j : ℝ)^2 := by
   unfold biPoly
   simp_rw [finite_parseval]
-  rw [integral_finset_sum]
+  rw [integral_finsetSum]
   · simp only [finite_parseval, ← Complex.ofReal_intCast, Complex.norm_real, Real.norm_eq_abs, sq_abs]
   · intro i _
     exact ((trigPoly S (fun j => (a i j:ℂ))).continuous.norm.pow 2).integrable_of_hasCompactSupport
@@ -100,7 +100,7 @@ theorem torus_chord_rigidity (R S : Finset ℤ) (a : ℤ → ℤ → ℤ)
         ∫ w : Torus, ‖1-fourier 1 w‖^2 ∂haar := by
       apply integral_mono _ _ hw
       · simp only [biPoly,finite_parseval]
-        apply integrable_finset_sum
+        apply integrable_finsetSum
         intro i _
         exact ((trigPoly S _).continuous.norm.pow 2).integrable_of_hasCompactSupport
           (HasCompactSupport.of_compactSpace _)

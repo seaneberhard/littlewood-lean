@@ -79,7 +79,7 @@ theorem gridMass_window (P : ProgressionSum) (q : ℕ) [NeZero q] {t a : ℝ}
   have hi (j : ZMod q) : IntegrableOn (fun x => ‖progressionSpectrum P (ZMod.toAddCircle (-j)+x)‖) W torusHaar :=
     (((progressionSpectrum P).continuous.norm.comp (continuous_const.add continuous_id)).integrable_of_hasCompactSupport
       (μ := torusHaar) (HasCompactSupport.of_compactSpace _)).integrableOn
-  apply low.trans_eq; rw [trans]; simp_rw [pull]; rw [integral_const_mul,integral_finset_sum _ (fun j _ => hi j)]
+  apply low.trans_eq; rw [trans]; simp_rw [pull]; rw [integral_const_mul,integral_finsetSum _ (fun j _ => hi j)]
   simp only [shift,sum_const,card_univ,ZMod.card,nsmul_eq_mul,← mul_assoc,inv_mul_cancel₀ (by exact_mod_cast NeZero.ne q : (q:ℝ) ≠ 0),one_mul,W]
 
 end Littlewood

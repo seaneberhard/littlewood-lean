@@ -2,9 +2,9 @@
 
 This repository contains a partial Lean 4 formalization of Abdulaziz E. Alsalem’s *A Proof of the Inverse and Strong Littlewood Conjectures*. All theorem numbers refer to [arXiv:2612.03970v1](https://arxiv.org/html/2612.03970v1).
 
-**The inverse conjecture (1.2) and the asymptotic strong conjecture (1.1) follow in Lean from Green–Ruzsa for prime cyclic groups.** With this single external mathematical hypothesis, Lean also proves general reconstruction (Theorem 3.1), the power-saving inverse theorem (3.15), the additive lower bound (Proposition 4.3) and single-progression stability (Theorem 4.5 and Corollary 4.6).
+**This is the experimental Lean 4.36 port.** The theorem `Littlewood.primeGreenRuzsa : Littlewood.PrimeGreenRuzsa` builds on this branch. Lean’s transitive axiom audit reports `propext`, `Classical.choice` and `Quot.sound`. The proof applies Gabriel Dahia’s integer Freiman theorem to the least representatives of a set in ℤ/qℤ, then reduces the resulting progression modulo q. [Shared statement](Littlewood/PrimeGreenRuzsa.lean) · [Proof](Littlewood/GreenRuzsaProof.lean) · [Dahia’s theorem](https://github.com/gdahia/ChangFreimanRuzsa/blob/dfa8b875201637ab9718569c180468a8fabf9eae/ChangFreimanRuzsa/Explicit.lean#L185)
 
-**Theorem 4.1 remains conditional.** It asserts that for all sufficiently large sizes, every non-progression has Fourier norm at least an absolute positive constant above the interval norm. Lean proves that strict positivity of the energy of each noninterval diagram suffices. The general positivity assertion in Proposition 4.9 is the outstanding step. [Remaining diagram estimates](#remaining-diagram-estimates) · [Other omissions](#other-omissions-and-variants) · [Build and audit](#build-and-audit)
+The full Lean 4.36 build is unfinished. The proof inventory below describes the Lean 4.19 development. There, Conjectures 1.1 and 1.2 follow from `PrimeGreenRuzsa`. Theorem 4.1 additionally requires the strict positivity assertion of Proposition 4.9. The `green-ruzsa-checked` branch contains the two independently buildable packages with a shared statement. [Remaining diagram estimates](#remaining-diagram-estimates) · [Other omissions](#other-omissions-and-variants)
 
 ## Main results and their dependencies
 
@@ -81,17 +81,19 @@ The proof of the interval equality case uses a two-character test. A nonempty fa
 
 ## Build and audit
 
-The project pins Lean **4.19.0**, mathlib at `c44e0c8ee63ca166450922a373c7409c5d26b00b`, and LeanAPAP at `61769c82c1a8e2efd65da4490925180c54a611a7`. With elan installed, run these commands from the repository root. The first build needs network access to obtain the pinned toolchain, packages and mathlib cache. [Toolchain](lean-toolchain) · [Package configuration](lakefile.toml) · [Dependency lockfile](lake-manifest.json)
+This branch pins Lean **4.36.0**, mathlib at `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`, and ChangFreimanRuzsa at `dfa8b875201637ab9718569c180468a8fabf9eae`. The first target below is the checked cyclic Green–Ruzsa theorem. The final command runs the full migration trial.
 
 ```sh
 lake exe cache get
+lake build +Littlewood.GreenRuzsaProof
 lake build
-lake env lean Audit.lean
 ```
 
-The default build target is `Littlewood`. Its root import reaches all 256 modules under `Littlewood/`. The project sources contain no `sorry`, `admit` or custom axiom declarations. The last command runs the axiom audit separately. It traverses the transitive dependencies of every imported project theorem, including private lemmas, and fails if it encounters any axiom outside `propext`, `Classical.choice` and `Quot.sound`. This also rejects `sorryAx` in a proof imported from another package. [Root import](Littlewood.lean) · [Audit](Audit.lean)
+Once the full project builds, `lake env lean Audit.lean` audits the main theorems. The axiom audit of the Green–Ruzsa proof can already be run independently.
 
-The proof of an implication can pass this audit while its hypothesis remains unproved. For `PrimeGreenRuzsa`, `RothDiscrepancy` and diagram positivity, the theorem signatures above show exactly which callers must supply a proof. The audit also prints the axioms of LeanAPAP’s imported `BSG_self'` theorem, so its dependencies can be inspected independently of warnings from LeanAPAP’s `DummyPositivity` module.
+```sh
+printf '%s\n' 'import Littlewood.GreenRuzsaProof' '#print axioms Littlewood.primeGreenRuzsa' | lake env lean --stdin
+```
 
 ## Unconditional results
 
@@ -139,7 +141,7 @@ The reconstruction modules specialize to the exact exponential sum of a finite i
 | Proposition 2.18 and Lemma 3.2 | [compress_progressions](Littlewood/Compression.lean#L77), [normalize_approximation](Littlewood/Reconstruction.lean#L52), [reconstruction_iff_lengthFree](Littlewood/Reconstruction.lean#L79), [counterexamples_of_not_reconstruction](Littlewood/Reconstruction.lean#L104) | For k signed terms supported on n points, at most 2^k k [4(k+1)]^k replacement terms suffice, each of length at most 2(n+k+1). This proves the support and length conclusions used in Lemma 3.2. The extra lcm description of the new steps in Proposition 2.18 is outside this theorem. Failure of reconstruction then gives a counterexample sequence against every fixed number of unrestricted progressions. |
 | Lemma 3.3 | [reconstruction_bands](Littlewood/Bands.lean#L30), [continuous_outer_approx](Littlewood/Outer.lean#L101), [truncated_norms](Littlewood/WindowNorms.lean#L38) | Both cutoff scale masses are at most 7B. For continuous logarithmic modulus, a trigonometric approximation and the analytic exponential construct a continuous one-sided factor. This gives the required modulus inequalities with a small uniform slack. The exact outer factor from Proposition 2.7 for arbitrary L² data remains open. |
 | Lemmas 3.3–3.5 | [local_approximation_exists](Littlewood/LocalApproximation.lean#L10) | Given the local scale condition, one function Y works for every list of shifts H and every eligible half-line. Its support has measure at most 14Bl³/t, its L¹ norm is at most 40B log l, and its squared L² norm is at most 40Bl³t log l. The squared Fourier error on the entire half-line is at most (28·4^p + 72)Bt/l² for p shifts and integer prefix energy at most 2t. |
-| Proposition 2.10 | [cyclic_bsg_extract](Littlewood/CyclicBSG.lean#L47), [thickInverse_of_greenRuzsa](Littlewood/GreenRuzsa.lean#L132) | From Green–Ruzsa Theorem 1.1 in prime cyclic groups, prove the thick progression conclusion with uniform constants. The proof approximates a measurable torus set by prime-grid cells, transfers energy, invokes the checked Balog–Szemerédi–Gowers theorem, discards the subgroup for large t, and bounds the measure and captured mass of the lifted progression. |
+| Proposition 2.10 | [cyclic_bsg_extract](Littlewood/CyclicBSG.lean#L47), [thickInverse_of_greenRuzsa](Littlewood/GreenRuzsa.lean#L118) | From Green–Ruzsa Theorem 1.1 in prime cyclic groups, prove the thick progression conclusion with uniform constants. The proof approximates a measurable torus set by prime-grid cells, transfers energy, invokes the checked Balog–Szemerédi–Gowers theorem, discards the subgroup for large t, and bounds the measure and captured mass of the lifted progression. |
 | Proposition 2.11 | [progression_shift_law](Littlewood/ShiftLaw.lean#L55) | For rank at most k, a uniform dilation j gives a probability law on the integers. The proof verifies the atom bound, the exact overlap formula for the transform, its range and evenness, its lower bound on Q, and its vanishing off jQ. |
 | Lemma 2.12 | [dense_arc_endpoints](Littlewood/DenseArcs.lean#L124) | If Q occupies more than a proportion c of an arc, the entire closed arc lies in (4⌈2/c⌉+1)Q, for all choices of endpoints. The proof packs disjoint translates of the intersection in the doubled arc. |
 | Proposition 2.13 | [linfty_half_line_localization](Littlewood/EssentialLocalization.lean#L47), [half_line_localization](Littlewood/HalfLineLocalization.lean#L91) | All integer cutoffs, essential supremum norms, k = 4⌈2Γ/ε⌉+1 and absolute constant 16π. The theorem allows 0 < ε ≤ 1/2 and Γ ≥ 2. The proof takes the weak Abel limit and uses finite dyadic bisection and outer regularity. |

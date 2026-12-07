@@ -47,7 +47,7 @@ theorem shift_factor_expectation (p : PMF ℤ) (θ : Torus) :
     nlinarith
   simp_rw [hp]
   change (∫ x, 2*((fun _ : ℤ => (1:ℝ)) x - RCLike.re ((fun n : ℤ => fourier n θ) x)) ∂p.toMeasure) = _
-  rw [integral_const_mul,integral_sub (integrable_const _) hi.re,integral_const,measureReal_univ_eq_one,one_smul,
+  rw [integral_const_mul,integral_sub (integrable_const _) hi.re,integral_const,probReal_univ,one_smul,
     shiftTransform,integral_re hi]; rfl
 
 /-- The bounded-rank law is always the squared Fourier spectrum of a single

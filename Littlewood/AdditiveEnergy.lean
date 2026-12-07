@@ -50,7 +50,7 @@ theorem setConv_memLp {S : Set Torus} (hS : MeasurableSet S) : MemLp (setConv S)
   apply ae_of_all; intro x
   change ‖setConv S x‖ ≤ 1
   rw [setConv_overlap hS,Real.norm_eq_abs,abs_of_nonneg measureReal_nonneg]
-  exact (measureReal_mono (μ := torusHaar) (subset_univ _)).trans_eq measureReal_univ_eq_one
+  exact (measureReal_mono (μ := torusHaar) (subset_univ _)).trans_eq probReal_univ
 
 theorem fourthMoment_le_energy {f : Torus → ℂ} {S : Set Torus} {L : ℝ} (hL : 0 ≤ L)
     (hS : MeasurableSet S) (hsupp : Function.support f ⊆ S) (hbound : ∀ x, ‖f x‖ ≤ L)

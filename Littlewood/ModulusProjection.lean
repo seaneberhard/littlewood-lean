@@ -56,10 +56,10 @@ theorem projected_norm_gain {d e ι : Type*} [Fintype d] [Fintype e]
   have factor (x) : normPhase (G x)*V x=∑ i ∈ I,a i*(mFourier (w i) x*h (U x)) := by
     dsimp only [V,h,G,U]; rw [mul_sum]; apply sum_congr rfl; intro i _; ring
   have zero : (∫ x,normPhase (G x)*V x ∂productHaar e)=0 := by
-    simp_rw [factor]; rw [integral_finset_sum _ (fun i _ => (hi i).const_mul _)]
+    simp_rw [factor]; rw [integral_finsetSum _ (fun i _ => (hi i).const_mul _)]
     apply sum_eq_zero; intro i hh; rw [integral_const_mul,off_lattice_mean_zero M mp _ (off i hh) h hp,mul_zero]
   have it : Integrable (fun x => normPhase (G x)*V x) (productHaar e) := by
-    simp_rw [factor]; exact integrable_finset_sum _ fun i _ => (hi i).const_mul _
+    simp_rw [factor]; exact integrable_finsetSum _ fun i _ => (hi i).const_mul _
   have iz : (∫ x,(normPhase (G x)*V x).re ∂productHaar e)=0 := (integral_re it).trans (by rw [zero]; rfl)
   have gm : Measurable G := mg.comp cu.measurable
   have di : Integrable δ (productHaar e) := Integrable.mono' (integrable_const K)

@@ -15,6 +15,7 @@ private theorem unit_penalty_integral : (∫ x in Ioi (0:ℝ), separationPenalty
     simp only [f,separationPenalty,div_one,min_eq_left h,sqrt_eq_rpow]
     rw [show -(1/2:ℝ) = 1/2-1 by norm_num,Real.rpow_sub_one hx.1.ne']
   have right (x : ℝ) (hx : x ∈ Ioi (1:ℝ)) : f x = x^(-(3/2):ℝ) := by
+    change 1 < x at hx
     have hp : 0 < x := zero_lt_one.trans hx
     have h : 1/x ≤ x := (div_le_iff₀ hp).mpr (by nlinarith only [mul_le_mul hx.le hx.le zero_le_one hp.le])
     change sqrt (min (x/1) (1/x))/x = _
@@ -43,7 +44,6 @@ theorem separation_penalty_integral {d : ℝ} (hd : 0 < d) :
     funext x; dsimp [separationPenalty]; rw [div_one,one_div,mul_inv_rev,inv_inv]
     rw [show d⁻¹*x=x/d by ring,show x⁻¹*d=d/x by ring]
     field_simp
-    ring
   have H := integral_comp_mul_left_Ioi (separationPenalty 1) 0 (inv_pos.mpr hd)
   rw [eq,integral_const_mul,mul_zero,unit_penalty_integral,inv_inv,smul_eq_mul] at H
   exact (mul_left_cancel₀ hd.ne' H)
@@ -53,10 +53,10 @@ theorem integral_separation_errors {ι : Type*} (I : Finset ι) (d : ι → ℝ)
     (∫ x in W, ∑ i ∈ I, separationPenalty (d i) x) ≤ 4*(I.card:ℝ) := by
   have hi (i) (h : i ∈ I) : IntegrableOn (separationPenalty (d i)) (Ioi (0:ℝ)) :=
     Integrable.of_integral_ne_zero ((separation_penalty_integral (hd i h)).trans_ne (by norm_num))
-  have hs := integrable_finset_sum I hi
+  have hs := integrable_finsetSum I hi
   apply (setIntegral_mono_set hs (ae_restrict_of_forall_mem measurableSet_Ioi (fun x hx =>
     Finset.sum_nonneg (fun i _ => div_nonneg (sqrt_nonneg _) hx.le))) (ae_of_all _ hW)).trans_eq
-  rw [integral_finset_sum I hi]
+  rw [integral_finsetSum I hi]
   simp only [Finset.sum_congr rfl (fun i h => separation_penalty_integral (hd i h)),Finset.sum_const,nsmul_eq_mul,mul_comm]
 
 end Littlewood

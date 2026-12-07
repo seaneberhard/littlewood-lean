@@ -64,7 +64,7 @@ private theorem row_sum_moment (S : Finset ℤ) (k : ℤ) :
     (∫ x : Torus,(rowWeight x:ℂ)*fourier (-k) x*rowSum S x ∂torusHaar)=↑(∑ m ∈ S,weightCoeff (m-k)) := by
   simp only [rowSum,mul_sum]
   have i (m : ℤ) : Integrable (fun x : Torus => (rowWeight x:ℂ)*fourier (-k) x*fourier m x) torusHaar := compact_int (((Complex.continuous_ofReal.comp weight_c).mul (fourier (-k)).continuous).mul (fourier m).continuous)
-  rw [integral_finset_sum S (fun m _ => i m)]
+  rw [integral_finsetSum S (fun m _ => i m)]
   simp only [weight_shift,Complex.ofReal_sum]
 
 theorem pure_row_bound (S : Finset ℤ) (k : ℤ) (hk : k∈S) :

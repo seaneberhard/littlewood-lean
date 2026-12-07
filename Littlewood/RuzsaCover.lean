@@ -61,7 +61,7 @@ theorem ruzsa_cover (A B : Set Torus) (hB : IsCompact B) (hpos : 0 < torusHaar.r
       · exact hdis _ hw
       · exact (hdis _ (Finset.mem_of_mem_insert_of_ne hz hne)).symm
       · exact hF.2 hz hw hne
-  have hmem := memT (k := k+1) ⟨insert a F,by rw [Finset.card_insert_of_not_mem haf,hk],hnew⟩
+  have hmem := memT (k := k+1) ⟨insert a F,by rw [Finset.card_insert_of_notMem haf,hk],hnew⟩
   exact (Nat.not_succ_le_self k) (Finset.le_max' T _ hmem)
 
 /-- An upper bound independent of the translate. Its denominator is the

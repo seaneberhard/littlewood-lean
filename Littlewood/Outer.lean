@@ -135,13 +135,13 @@ theorem continuous_outer_approx (F : C(Torus,ℝ)) (hF : ∀ x, 0 ≤ F x) {ε :
     (integ (continuous_const.mul (continuous_const.sub (Complex.continuous_re.comp u.continuous)))) herr
   change (∫ x, ‖u x-1‖^2 ∂torusHaar) ≤ ∫ x, 2*(1-(u x).re) ∂torusHaar at hdist
   rw [integral_const_mul,integral_sub (f := fun _ : Torus => (1:ℝ)) (g := fun x => (u x).re) (integrable_const _) (integ (Complex.continuous_re.comp u.continuous)),
-    integral_const,measureReal_univ_eq_one,one_smul,hu0] at hdist
+    integral_const,probReal_univ,one_smul,hu0] at hdist
   have hmean := integral_mono (μ := torusHaar)
     (integ ((F.continuous.neg.div_const 2).sub continuous_const))
     (integ (Complex.continuous_re.comp hpcont)) (fun x => (hr x).1)
   change (∫ x, -F x/2-ε ∂torusHaar) ≤ ∫ x, (boundary P x).re ∂torusHaar at hmean
   rw [integral_sub (f := fun x : Torus => -F x/2) (g := fun _ => ε) (integ (F.continuous.neg.div_const 2)) (integrable_const _),integral_div,
-    integral_neg,integral_const,measureReal_univ_eq_one,one_smul,hcenter] at hmean
+    integral_neg,integral_const,probReal_univ,one_smul,hcenter] at hmean
   refine ⟨u,fun n hn => boundary_no_negative (Complex.differentiable_exp.comp hP) n hn,
     fun x => ⟨by rw [hnorm]; exact Real.exp_le_exp.mpr (hr x).1,by rw [hnorm]; exact Real.exp_le_exp.mpr (hr x).2⟩,?_⟩
   linarith [Real.add_one_le_exp (P 0).re]

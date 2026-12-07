@@ -32,7 +32,7 @@ private theorem Diagram.square_scale_mean (G : Diagram) {a : ℝ} (ha : 0<a) :
   refine ⟨⟨nz.mono (fun x hx => mul_pos ha (sq_pos_of_pos (norm_pos_iff.mpr hx))),
     ((integrable_const _).add (li.const_mul 2)).congr eq.symm⟩,?_⟩
   rw [integral_congr_ae eq,integral_add (integrable_const _) (li.const_mul 2),integral_const_mul,
-    integral_const,measureReal_univ_eq_one,one_smul,exp_add,exp_log ha]; rfl
+    integral_const,probReal_univ,one_smul,exp_add,exp_log ha]; rfl
 
 private def signal (G : Diagram) (t : ℝ) (x : UnitAddTorus Bool) := 1+(‖G.eval x‖/t)^2
 
@@ -100,7 +100,7 @@ private theorem time_inverse_square {a : ℝ} (ha : 0<a) :
   refine ⟨⟨timepos.mono (fun t ht => div_pos ha (sq_pos_of_pos ht)),((integrable_const _).sub (li.const_mul 2)).congr eq.symm⟩,?_⟩
   have moment : (∫ t,log t ∂timeMeasure)=2*log 2-1 := by
     rw [timeMeasure,← intervalIntegral.integral_of_le (by norm_num : (1:ℝ) ≤ 2),integral_log]; simp; ring
-  rw [integral_congr_ae eq,integral_sub (integrable_const _) (li.const_mul 2),integral_const,measureReal_univ_eq_one,
+  rw [integral_congr_ae eq,integral_sub (integrable_const _) (li.const_mul 2),integral_const,probReal_univ,
     one_smul,integral_const_mul,moment]
   rw [show log a-2*(2*log 2-1)=log a+2-4*log 2 by ring,exp_sub,exp_add,exp_log ha,
     show 4*log 2=log ((2:ℝ)^4) by rw [log_pow]; norm_num,exp_log (by norm_num)]; norm_num
@@ -129,7 +129,7 @@ theorem Diagram.band_envelope (G : Diagram) {t : ℝ} (ht : 2 ≤ t) :
   have h := mean_sum (μ := timeMeasure) (f := fun _ => A) (g := fun s => G.sqMahler/s^2)
     measurable_const (by fun_prop) ⟨.of_forall fun _ => ap,integrable_const _⟩ good
     ⟨.of_forall hpos,hli⟩
-  rw [integral_const,measureReal_univ_eq_one,one_smul,exp_log ap,mean] at h
+  rw [integral_const,probReal_univ,one_smul,exp_log ap,mean] at h
   exact h.trans (exp_le_exp.mpr (integral_mono_ae hli G.band_integrable cmp))
 
 end Littlewood.Diagrams

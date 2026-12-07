@@ -92,7 +92,7 @@ theorem grid_integral (F : ZMod q → ℝ) :
     exact integral_add_left_eq_self (μ := torusHaar) (fun x => F (gridIndex q x)) (ZMod.toAddCircle j)
   have hr (x : Torus) : (∑ j : ZMod q, F (j+gridIndex q x)) = ∑ j, F j :=
     Fintype.sum_equiv (Equiv.addRight (gridIndex q x)) _ _ (fun _ => rfl)
-  have h := integral_finset_sum (μ := torusHaar) Finset.univ (fun j _ => hi j)
+  have h := integral_finsetSum (μ := torusHaar) Finset.univ (fun j _ => hi j)
   simp_rw [hr,hs] at h
   simpa [ZMod.card,eq_div_iff (show (q:ℝ) ≠ 0 by exact_mod_cast NeZero.ne q),mul_comm] using h.symm
 

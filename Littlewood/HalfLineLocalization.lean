@@ -34,7 +34,7 @@ private theorem far_pairing (Q : ThickProgression) {ε Γ L M : ℝ} (hε : 0 < 
     obtain ⟨r,hr,hmesh⟩ := Q.compact_carrier.exists_thickening_subset_open hU hQU
     obtain ⟨n,hn⟩ := pow_unbounded_of_one_lt (1/r) (by norm_num : (1:ℝ) < 2)
     have hbase : torusHaar.real (Q.carrier ∩ circleCell 0 1) ≤ 2*ε*torusHaar.real (circleCell 0 1) := by
-      rw [circleCell_univ,inter_univ,measureReal_univ_eq_one]; linarith
+      rw [circleCell_univ,inter_univ,probReal_univ]; linarith
     have h := stopping_tree_estimate Q hε hε' hΓ hL hM hU hmesh hf hg hfs hfB hgs hgB n
       (by norm_num : (0:ℝ) ≤ 0) (by norm_num : (0:ℝ) < 1) le_rfl (by simpa using (div_lt_iff₀ hr).mp hn) hbase
     rw [circleCell_univ] at h

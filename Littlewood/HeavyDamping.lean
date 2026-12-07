@@ -109,9 +109,9 @@ theorem expected_heavy_damping {k : ℕ} (p : Fin k → PMF ℤ) (Y : Fin k → 
     exact mul_le_mul_of_nonneg_right (multiplier_factor_sq h i y) (sq_nonneg _)
   change (∫ h, ∑ i, A h i ∂shiftProductLaw p) ≤ _
   apply (integral_mono_of_nonneg (ae_of_all _ fun h => sum_nonneg fun i _ => integral_nonneg fun _ => sq_nonneg _)
-    (integrable_finset_sum _ (fun i _ => (hBi i).const_mul ((4:ℝ)^(k-1))))
+    (integrable_finsetSum _ (fun i _ => (hBi i).const_mul ((4:ℝ)^(k-1))))
     (ae_of_all _ fun h => sum_le_sum fun i _ => hAB h i)).trans
-  rw [integral_finset_sum _ (fun i _ => (hBi i).const_mul ((4:ℝ)^(k-1))),Finset.mul_sum]
+  rw [integral_finsetSum _ (fun i _ => (hBi i).const_mul ((4:ℝ)^(k-1))),Finset.mul_sum]
   apply sum_le_sum; intro i _
   rw [integral_const_mul,mul_assoc]
   apply mul_le_mul_of_nonneg_left _ (by positivity)

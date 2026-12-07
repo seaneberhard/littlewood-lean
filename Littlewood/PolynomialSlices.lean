@@ -37,7 +37,7 @@ theorem polynomial_slices {Y : Type*} [MeasurableSpace Y] {μ : Measure Y} [IsPr
       constructor <;> linarith only [le,hc]
     have ineq := integral_mono h.2.1.norm ((integrable_const (2*C)).sub h.2.1) b
     change (∫ x,‖L (x,y)‖ ∂torusHaar) ≤ (∫ x,2*C-L (x,y) ∂torusHaar) at ineq
-    rw [integral_sub (integrable_const _) h.2.1,integral_const,measureReal_univ_eq_one,one_smul] at ineq
+    rw [integral_sub (integrable_const _) h.2.1,integral_const,probReal_univ,one_smul] at ineq
     exact ineq.trans (sub_le_sub_left h.2.2 _)
   have all : Integrable L (torusHaar.prod μ) := by
     apply (integrable_prod_iff' ml.aestronglyMeasurable).mpr

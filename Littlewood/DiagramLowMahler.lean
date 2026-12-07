@@ -50,7 +50,7 @@ theorem intervalLayer_reciprocal {t : ℝ} (ht : 0<t) :
     rw [a,b,log_div (by positivity) (by positivity),log_div (by positivity) (by positivity),log_pow,log_pow]; ring
   unfold intervalLayer at fp ⊢
   rw [integral_congr_ae eq,integral_sub (f := fun x => f x+2*log ‖intervalModel x‖) (fi.add (hi.const_mul 2)) (integrable_const _),
-    integral_add fi (hi.const_mul 2),integral_const_mul,mean,integral_const,measureReal_univ_eq_one,one_smul,fp]; ring
+    integral_add fi (hi.const_mul 2),integral_const_mul,mean,integral_const,probReal_univ,one_smul,fp]; ring
 
 theorem Diagram.low_mahler_bound (G : Diagram) :
     (2/3)*log G.sqMahler+(1/3)*log (G.sqMahler+1)-2/π ≤ G.low := by

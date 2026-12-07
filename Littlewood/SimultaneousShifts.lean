@@ -75,8 +75,8 @@ theorem simultaneous_pair_selection {ι : Type*} (I : Finset ι) {k : ℕ}
     rw [integral_add ((hI r hr).1.div_const _) ((hI r hr).2.div_const _),integral_div,integral_div]
     linarith only [(div_le_iff₀ ht).mpr (hmix r hr),(div_le_iff₀ (sq_pos_of_pos ht)).mpr (hpeak r hr)]
   obtain ⟨h,hw,hD,hsmall⟩ := choose_shift_tuple A p Y Q hY hs hd (z := 8*I.card*e) (by positivity) ha hb hW
-    (fun h => ∑ r ∈ I, Z r h) (fun h => sum_nonneg fun r _ => hZ r h) (integrable_finset_sum _ hZi) (by
-      rw [integral_finset_sum _ hZi]
+    (fun h => ∑ r ∈ I, Z r h) (fun h => sum_nonneg fun r _ => hZ r h) (integrable_finsetSum _ hZi) (by
+      rw [integral_finsetSum _ hZi]
       apply (sum_le_sum hzmean).trans
       simp only [sum_const,nsmul_eq_mul]; ring_nf; rfl)
   refine ⟨h,hw,hD,?_⟩

@@ -49,7 +49,7 @@ theorem choose_with_energy {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} [
     · exact Or.inl (Or.inr hlong)
     exact Or.inr (h x (lt_of_not_ge hw) (le_of_not_gt hlong))
   have H := (measureReal_mono (μ := μ) hc).trans (measureReal_union_le _ _)
-  rw [measureReal_univ_eq_one] at H
+  rw [probReal_univ] at H
   have hAB := measureReal_union_le (μ := μ) A B
   linarith only [H,hAB,hW,markov_quarter hD hDi hd hDa,markov_quarter hZ hZi hz hZa]
 
@@ -61,7 +61,7 @@ def dampedEnergy {k : ℕ} (Y : Fin k → Torus → ℂ) (h : Fin k → ℤ) :=
 
 private theorem damping_integrable {k : ℕ} (p : Fin k → PMF ℤ) (Y : Fin k → Torus → ℂ)
     (hY : ∀ i, MemLp (Y i) 2 torusHaar) : Integrable (dampedEnergy Y) (shiftProductLaw p) := by
-  apply integrable_finset_sum
+  apply integrable_finsetSum
   intro i _
   apply (MemLp.of_bound (p := 1) (measurable_of_countable _).aestronglyMeasurable
     ((2^k:ℝ)^2 * ∫ y, ‖Y i y‖^2 ∂torusHaar) ?_).integrable le_rfl

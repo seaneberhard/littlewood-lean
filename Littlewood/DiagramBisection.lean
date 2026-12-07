@@ -59,7 +59,7 @@ private theorem exp_log_mean_le {X : Type*} [MeasurableSpace X] {μ : Measure X}
   change (∫ x, log (r x)-m+1 ∂μ) ≤ ∫ x,r x/exp m ∂μ at M
   rw [integral_add (f := fun x => log (r x)-m) (g := fun _ => 1) (li.sub (integrable_const m)) (integrable_const _),
     integral_sub li (integrable_const _),integral_div] at M
-  simp only [integral_const,measureReal_univ_eq_one,one_smul,show (∫ x,log (r x) ∂μ)=m from rfl,sub_self,zero_add] at M
+  simp only [integral_const,probReal_univ,one_smul,show (∫ x,log (r x) ∂μ)=m from rfl,sub_self,zero_add] at M
   simpa using (le_div_iff₀ (exp_pos m)).mp M
 
 /-- Equation (4.8) with the parent Mahler term written as
@@ -119,7 +119,7 @@ theorem Diagram.bisection_at_scale (G : Diagram) {t : ℝ} (ht : 0<t) :
   have fs : (∫ x,log (f x) ∂μ)=2*(∫ x,log ‖G.eval x‖ ∂μ)-log (t^2)-G.logLayer t := by
     rw [integral_congr_ae fid,integral_sub (f := fun x => 2*log ‖G.eval x‖-log (t^2)) ((gi.const_mul 2).sub (integrable_const _)) li,
       integral_sub (gi.const_mul 2) (integrable_const _),integral_const_mul]
-    simp only [integral_const,measureReal_univ_eq_one,one_smul]; rfl
+    simp only [integral_const,probReal_univ,one_smul]; rfl
   have logprod : (fun x => log (r x)) =ᵐ[μ] fun x => log (f x)+log (f (shift x)) := by
     filter_upwards [fp,mp.quasiMeasurePreserving.ae fp] with x h k using log_mul h.ne' k.ne'
   have av := exp_log_mean_le ((fp.and (mp.quasiMeasurePreserving.ae fp)).mono fun _ h => mul_pos h.1 h.2)

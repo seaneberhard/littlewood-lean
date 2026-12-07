@@ -136,10 +136,10 @@ theorem Diagram.tangent_bound (G : Diagram) :
     simp only [sitePolynomial,ContinuousMap.sum_apply,ContinuousMap.smul_apply,smul_eq_mul,mul_sum]
     apply sum_congr rfl; intro p _; dsimp [term,defectSign]; split <;> push_cast <;> ring
   have ir (p) : Integrable (fun x => (term p x).re) (productHaar Bool) := (it p).re
-  have M := integral_mono (integrable_finset_sum G.sites (fun p _ => ir p)) G.integrable_excess
+  have M := integral_mono (integrable_finsetSum G.sites (fun p _ => ir p)) G.integrable_excess
     (fun x => by change (∑ p ∈ G.sites,(term p x).re) ≤ _; rw [← Complex.re_sum,← id]; exact normPhase_lower ..)
   change (∫ x,∑ p ∈ G.sites,(term p x).re ∂productHaar Bool) ≤ G.energy at M
-  rw [integral_finset_sum _ (fun p _ => ir p)] at M
+  rw [integral_finsetSum _ (fun p _ => ir p)] at M
   apply le_trans _ M; apply le_of_eq
   rw [mul_sum]; apply sum_congr rfl; rintro ⟨k,m⟩ _
   have rr : (∫ x,(term (k,m) x).re ∂productHaar Bool)=(∫ x,term (k,m) x ∂productHaar Bool).re := integral_re (it (k,m))

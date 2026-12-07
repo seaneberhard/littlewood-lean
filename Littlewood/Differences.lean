@@ -90,7 +90,7 @@ theorem coeff_trigPoly_mul (S : Finset ℤ) (a : ℤ → ℂ) {u : Torus → ℂ
       intro x
       simp only [smul_eq_mul,trigPoly_apply,Finset.mul_sum]
       apply Finset.sum_congr rfl; intro j _; ring
-    _ = ∑ j ∈ S, fourierCoeff (fun x => a j*(fourier j x*u x)) n := integral_finset_sum _ (fun j _ => integrableTerm j)
+    _ = ∑ j ∈ S, fourierCoeff (fun x => a j*(fourier j x*u x)) n := integral_finsetSum _ (fun j _ => integrableTerm j)
     _ = _ := by simp only [fourierCoeff.const_mul,coeff_modulate]
 
 theorem coeff_trigPoly (S : Finset ℤ) (a : ℤ → ℂ) (n : ℤ) :

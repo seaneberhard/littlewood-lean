@@ -75,7 +75,7 @@ theorem groupedMean_le_gridMass (P : ProgressionSum) {q : ℕ} [NeZero q] (hs : 
   apply (mul_le_mul_of_nonneg_left (sum_le_sum (s := univ) (fun j _ => fine j)) (inv_nonneg.mpr (Nat.cast_nonneg q))).trans_eq
   simp only [sum_add_distrib,← mul_sum,sum_const,card_univ,ZMod.card,nsmul_eq_mul]
   change _=(2*π*y/log 2)*(∫ s in (1:ℝ)..2,(q:ℝ)⁻¹*∑ j,F j s)+_
-  rw [intervalIntegral.integral_const_mul,intervalIntegral.integral_finset_sum (fun j _ => (Fc j).intervalIntegrable ..),
+  rw [intervalIntegral.integral_const_mul,intervalIntegral.integral_finsetSum (fun j _ => (Fc j).intervalIntegrable ..),
     mul_add]
   field_simp [np,hlog.ne']; ring
 

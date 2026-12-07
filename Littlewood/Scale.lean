@@ -19,7 +19,7 @@ private def primitive (x : ℝ) : ℝ :=
 private theorem primitive_cont : Continuous primitive := by
   unfold primitive
   exact ((continuous_id.mul ((continuous_const.add (continuous_id.pow 2)).log
-    (fun x => by positivity))).sub (continuous_const.mul continuous_mul_log)).add
+    (fun x => by change 1 + x^2 ≠ 0; positivity))).sub (continuous_const.mul continuous_mul_log)).add
     (continuous_const.mul continuous_arctan)
 
 private theorem kernel_one_eq {x : ℝ} (hx : 0 < x) :
@@ -36,6 +36,7 @@ private theorem primitive_deriv (x : ℝ) (hx : 0 < x) :
   have h₂ := ((hasDerivAt_id x).mul (hasDerivAt_log hx.ne')).const_mul 2
   have h₃ := (hasDerivAt_arctan x).const_mul 2
   convert (h₁.sub h₂).add h₃ using 1
+  · rfl
   rw [kernel_one_eq hx]
   dsimp
   field_simp
@@ -52,7 +53,7 @@ private theorem primitive_limit : Tendsto primitive atTop (𝓝 π) := by
         x * kernel 1 x ≤ x * ((1/x)^2) := by
           apply mul_le_mul_of_nonneg_left _ hx.le
           unfold kernel; linarith
-        _ = x⁻¹ := by field_simp; ring
+        _ = x⁻¹ := by field_simp
   have har := tendsto_nhds_of_tendsto_nhdsWithin tendsto_arctan_atTop
   have h := hzero.add ((tendsto_const_nhds (x := (2:ℝ))).mul har)
   convert h.congr' _ using 1
@@ -64,7 +65,7 @@ private theorem primitive_limit : Tendsto primitive atTop (𝓝 π) := by
 
 theorem integral_kernel (a : ℝ) (ha : 0 ≤ a) :
     ∫ s in Ioi (0:ℝ), kernel a s = π * a := by
-  have hunit := integral_Ioi_of_hasDerivAt_of_nonneg primitive_cont.continuousWithinAt
+  have hunit := integral_Ioi_of_hasDerivAt_of_nonneg (a := 0) (g' := kernel 1) primitive_cont.continuousWithinAt
     primitive_deriv (fun x _ => kernel_nonneg 1 x) primitive_limit
   have h1 : ∫ s in Ioi (0:ℝ), kernel 1 s = π := by simpa [primitive] using hunit
   rcases ha.eq_or_lt with rfl | hapos
