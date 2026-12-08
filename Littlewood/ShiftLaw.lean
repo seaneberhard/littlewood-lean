@@ -31,7 +31,7 @@ theorem overlapSet_lower {Q : ThickProgression} {V : Set Torus} (hV : Measurable
 theorem overlapSet_zero_off {V : Set Torus} {θ : Torus} (h : θ ∉ V-V) :
     torusHaar.real (overlapSet V θ) = 0 := by
   have he : overlapSet V θ = ∅ := by
-    apply Set.eq_empty_iff_forall_not_mem.mpr
+    apply Set.eq_empty_iff_forall_notMem.mpr
     rintro y ⟨hy,hyθ⟩
     exact h ⟨y+θ,hyθ,y,hy,by simp⟩
   simp [he]

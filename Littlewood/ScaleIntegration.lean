@@ -55,11 +55,11 @@ theorem integrate_scale_profile (F : ℝ → ℝ) (hF : Continuous F) (hFn : ∀
     have whole := integrable_finsetSum (clusterScales H) hi
     have rest : IntegrableOn (fun y => ∑ d ∈ clusterScales H,separationPenalty d y) (Ioc a b) volume :=
       IntegrableOn.mono_set whole sub
-    simpa only [clusterError,Finset.sum_div,separationPenalty,m] using rest
+    simpa only [clusterError,Finset.sum_div,separationPenalty,m,IntegrableOn] using rest
   have err := clusterError_integral H (Ioc a b) sub
   have integ := setIntegral_mono_on (μ := volume) (s := Ioc a b) gi
     ((hI.integral_prod_left.const_mul (2*π/log 2)).add (errI.const_mul K)) measurableSet_Ioc
-    (fun y hy => by simpa only [intervalIntegral.integral_of_le h12,m,ν] using point y hy)
+    (fun y hy => by simpa only [intervalIntegral.integral_of_le h12,m,ν,G,Pi.add_apply] using point y hy)
   change (∫ y,g y ∂m) ≤ ∫ y, (2*π/log 2)*(∫ s,F (s*y) ∂ν)+K*(clusterError (clusterScales H) y/y) ∂m at integ
   rw [integral_add (hI.integral_prod_left.const_mul _) (errI.const_mul _),integral_const_mul,integral_const_mul] at integ
   apply integ.trans
@@ -72,12 +72,12 @@ private theorem scale_inv_I {a b : ℝ} (ha : 0 < a) (hab : a ≤ b) (v : ℝ) :
     IntegrableOn (fun y => v/y) (Ioc a b) := by
   have hi : IntervalIntegrable (fun s : ℝ => s⁻¹) volume a b :=
     (continuousOn_id.inv₀ (fun s hs => (ha.trans_le ((uIcc_of_le hab ▸ hs : s ∈ Icc a b).1)).ne')).intervalIntegrable
-  simpa only [div_eq_mul_inv] using hi.1.const_mul v
+  simpa only [div_eq_mul_inv,IntegrableOn] using hi.1.const_mul v
 
 private theorem scale_inv_eq {a b : ℝ} (ha : 0 < a) (hab : a ≤ b) (v : ℝ) :
     (∫ y in Ioc a b,v/y)=v*log (b/a) := by
   simp only [div_eq_mul_inv v]; rw [integral_const_mul,← intervalIntegral.integral_of_le hab,integral_inv]
-  rw [uIcc_of_le hab]; exact fun h => (not_le_of_lt ha) h.1
+  rw [uIcc_of_le hab]; exact fun h => (not_le_of_gt ha) h.1
 
 set_option maxHeartbeats 1400000 in
 theorem integrate_interval_scales (F : ℝ → ℝ) (hF : Continuous F) (hFn : ∀ x,0 ≤ F x)

@@ -19,6 +19,7 @@ theorem progressionSpectrum_even_norm (P : ProgressionSum) (x : Torus) :
   rw [← Complex.norm_conj (∑ n ∈ domain ∅ P,(value P n:ℂ)*fourier n x)]
   simp only [map_sum,map_mul,map_intCast]
 
+set_option maxHeartbeats 750000 in
 private theorem interval_scale_density (P : ProgressionSum) (hs : ∀ u ∈ P,u.progression.step=1)
     (k : ℕ) (hk : P.length ≤ k) {y : ℝ} (hy : 0 < y) (hsize : (2*k:ℝ)/y < (activeSupport P).card) :
     (4/π)/y ≤ (2*π/log 2)*(∫ s in (1:ℝ)..2, ‖progressionSpectrum P ((s*y:ℝ):Torus)‖)+
@@ -31,7 +32,7 @@ private theorem interval_scale_density (P : ProgressionSum) (hs : ∀ u ∈ P,u.
   have point (s : ℝ) (hs' : s ∈ Set.Icc 1 2) : A s/s ≤ (2*π*y)*B s := by
     have hp := zero_lt_one.trans_le hs'.1
     have eq : A s = ‖waveSum univ (fun i => (intervalJump P i:ℂ)) (fun i => (intervalEnd P i:ℝ)) (s*y)‖ := by
-      dsimp only [A,waveSum]; congr 1; apply sum_congr rfl; intro i _; congr 2; ring
+      simp only [A,waveSum,mul_assoc,mul_comm y s]
     rw [eq,intervalJump_spectrum P hs,norm_mul]
     have chord := wave_chord_le 0 (s*y)
     rw [wave_zero,zero_sub,abs_neg,abs_of_nonneg (mul_nonneg hp.le hy.le)] at chord
@@ -89,7 +90,7 @@ theorem intervalWindowLower_proved : IntervalWindowLower := by
   let b : ℝ := 1/(4*t)
   have ha : 0<a := by dsimp only [a]; positivity
   have hb : 0<b := by dsimp only [b]; positivity
-  have ratio : b/a=(n/t)/J := by dsimp [a,b,J]; field_simp [hn.ne',ht₀.ne',show (2*(k:ℝ)+1) ≠ 0 by positivity]; ring
+  have ratio : b/a=(n/t)/J := by dsimp [a,b,J]; field_simp [hn.ne',ht₀.ne',show (2*(k:ℝ)+1) ≠ 0 by positivity]
   have hab : a ≤ b := (one_le_div ha).mp (by rw [ratio]; exact (one_le_div hpJ).mpr large.le)
   have scale : ∀ y ∈ Set.Ioc a b, (4/π)/y ≤ (2*π/log 2)*(∫ s in (1:ℝ)..2,F (s*y))+K*(clusterError (clusterScales H) y/y) := by
     intro y hy; have hy₀ := ha.trans hy.1
@@ -114,7 +115,7 @@ theorem intervalWindowLower_proved : IntervalWindowLower := by
   have hl := mul_le_mul_of_nonneg_left arc pi_pos.le
   change π*(2*∫ x in (0:ℝ)..2*b,F x) ≤ _ at hl
   have he := mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left count (by norm_num : (0:ℝ) ≤ 4)) hK
-  have sh : π*sharpConstant=4/π := by unfold sharpConstant; field_simp; ring
+  have sh : π*sharpConstant=4/π := by unfold sharpConstant; field_simp
   apply le_of_mul_le_mul_left (a := π) _ pi_pos
   rw [mul_sub,mul_add,← mul_assoc,← mul_assoc,sh,show π*(K*(4*D)/π)=K*(4*D) by field_simp]
   rw [mul_sub,show 2*π*(∫ x in (0:ℝ)..2*b,F x)=π*(2*(∫ x in (0:ℝ)..2*b,F x)) by ring] at lower

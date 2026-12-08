@@ -21,6 +21,7 @@ private theorem clippedChord_gap : 4/π < ∫ x,clippedChord x ∂torusHaar := b
   have pos := integral_pos_of_integrable_nonneg_nonzero (x := (0:Torus)) (hf.sub hg) (hi _ (hf.sub hg))
     (show 0 ≤ fun x => clippedChord x-g x from fun x => sub_nonneg.mpr (le_max_left ..))
     (by simp [clippedChord,g])
+  change 0 < ∫ x, clippedChord x - g x ∂torusHaar at pos
   rw [integral_sub (hi _ hf) (hi _ hg)] at pos
   change 0 < (∫ x,clippedChord x ∂torusHaar)-(∫ x : Torus, ‖1-fourier (-1) x‖ ∂torusHaar) at pos
   rwa [mean_unit_chord,sub_pos] at pos

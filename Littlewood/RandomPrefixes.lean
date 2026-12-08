@@ -27,7 +27,7 @@ theorem fourierVector_energy {f : Torus → ℂ} (hf : MemLp f 2 torusHaar) :
 
 theorem memLp_modulate {φ : Torus → ℂ} (hφ : MemLp φ 2 torusHaar) (h : ℤ) :
     MemLp (fun y => fourier h y*φ y) 2 torusHaar :=
-  hφ.of_le_mul ((fourier h).continuous.aestronglyMeasurable.mul hφ.1)
+  hφ.of_le_mul ((fourier h).continuous.aestronglyMeasurable.mul hφ.aestronglyMeasurable)
     (c := 1) (ae_of_all _ fun y => by simp only [norm_mul,norm_character,le_refl])
 
 def shiftedVector (φ : Torus → ℂ) (hφ : MemLp φ 2 torusHaar) (h : ℤ) :=
@@ -38,7 +38,7 @@ theorem shiftedVector_apply {φ : Torus → ℂ} (hφ : MemLp φ 2 torusHaar) (h
 
 theorem shiftedVector_energy {φ : Torus → ℂ} (hφ : MemLp φ 2 torusHaar) (h : ℤ) :
     ‖shiftedVector φ hφ h‖^2 = ∫ y, ‖φ y‖^2 ∂torusHaar := by
-  simpa only [norm_mul,norm_character,one_mul] using fourierVector_energy (memLp_modulate hφ h)
+  simpa only [shiftedVector,norm_mul,norm_character,one_mul] using fourierVector_energy (memLp_modulate hφ h)
 
 theorem expected_vector_pairing {S V : Set Torus} (hV : MeasurableSet V) (hv : 0 < torusHaar.real V)
     (p : PMF ℤ) (hp : ∀ n, (p n).toReal = waveWeight V n)
@@ -57,7 +57,7 @@ theorem expected_vector_pairing {S V : Set Torus} (hV : MeasurableSet V) (hv : 0
   have hψ : MemLp (⇑ψ) 2 torusHaar := Lp.memLp ψ
   have hvec : fourierVector (⇑ψ) hψ = v := by
     rw [fourierVector,Lp.toLp_coeFn,hvψ]
-  have H := shift_pairing_bound hV hv p hp hφ.1 hψ hs hL hδ
+  have H := shift_pairing_bound hV hv p hp hφ.aestronglyMeasurable hψ hs hL hδ
   simp_rw [he]
   apply H.trans
   rw [← hvec,fourierVector_energy]
@@ -78,7 +78,7 @@ theorem same_class_random_correlations {S V : Set Torus} (hV : MeasurableSet V) 
   have hβ := mul_nonneg (measureReal_nonneg.trans (hδ 0)) (sq_nonneg L)
   constructor
   · simpa only [shiftedVector_apply,hnorm.tsum_eq] using
-      expected_mixed_shift hV hv p hp hφ.1 hs hL hδ (fun n => sq_nonneg ‖v n‖) hnorm.summable
+      expected_mixed_shift hV hv p hp hφ.aestronglyMeasurable hs hL hδ (fun n => sq_nonneg ‖v n‖) hnorm.summable
   · apply expected_prefix_sup p _ v (fun h => (shiftedVector_energy hφ h).le) (mul_nonneg hβ (sq_nonneg _)) hη
     intro m
     exact (expected_vector_pairing hV hv p hp hφ hs hL hδ _).trans

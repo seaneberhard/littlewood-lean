@@ -68,6 +68,7 @@ theorem interval_scale_lower (P : ProgressionSum) (hs : ∀ u ∈ P,u.progressio
     have ends := endpoint_integer_mean (z l) (z u) (hrng l hl).2.2 (hrng u hu).2.2 M
     have dst (i) : |(f i:ℝ)-r i| *y ≤ E := (hclose i).trans (by nlinarith only [mul_le_mul_of_nonneg_left small hE.le])
     have cmp := dyadicIntegral_mono_band hGc (hF.add continuous_const) (cluster_wave_compare v f r R hz hy.le dst)
+    change dyadicIntegral G ≤ dyadicIntegral (fun s => F s + 4*π*W*E) at cmp
     rw [dyadicIntegral_add_const F hF] at cmp
     change dyadicIntegral G ≤ dyadicIntegral F+4*π*W*E*log 2 at cmp
     have divided := div_le_div_of_nonneg_right cmp hlog.le

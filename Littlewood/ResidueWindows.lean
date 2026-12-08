@@ -60,6 +60,7 @@ theorem residue_window_projection {q : ℕ} [NeZero q] (b : ZMod q) (S : Finset 
   have h := integral_mono (μ := torusHaar.restrict V)
     (((continuous_const.mul (trigPoly _ c).continuous.norm).integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)).integrableOn)
     (integrable_finsetSum _ (fun j _ => integr j)) point
+  change (∫ x in V, (q:ℝ) * G x ∂torusHaar) ≤ ∫ x in V, ∑ j, F (ZMod.toAddCircle j+x) ∂torusHaar at h
   rw [integral_const_mul,integral_finsetSum _ (fun j _ => integr j)] at h
   simp only [shift,sum_const,card_univ,ZMod.card,nsmul_eq_mul] at h
   exact le_of_mul_le_mul_left h (by exact_mod_cast NeZero.pos q : (0:ℝ) < q)

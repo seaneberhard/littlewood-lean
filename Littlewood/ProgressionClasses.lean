@@ -32,10 +32,10 @@ private theorem restricted_term_sum (S : Finset ℤ) (u : Term) (hs : u.progress
   | mk b p => cases b <;> simp_all [Term.value,indicator]
 
 theorem progressionSpectrum_terms (P : ProgressionSum) (x : Torus) :
-    progressionSpectrum P x = ∑ i : Fin P.length, termSpectrum P[i] x := by
+    progressionSpectrum P x = ∑ i : Fin P.length, termSpectrum (P.get i) x := by
   classical
   rw [progressionSpectrum,trigPoly_apply]
-  have eq (n : ℤ) : value P n = ∑ i : Fin P.length, P[i].value n := (Fin.sum_univ_fun_getElem P (fun u => u.value n)).symm
+  have eq (n : ℤ) : value P n = ∑ i : Fin P.length, (P.get i).value n := (Fin.sum_univ_fun_getElem P (fun u => u.value n)).symm
   simp_rw [eq,Int.cast_sum,sum_mul]
   rw [sum_comm]; apply sum_congr rfl; intro i _
   apply restricted_term_sum; intro n hn
@@ -95,7 +95,7 @@ theorem linkedClasses_sum {ι G : Type*} [Fintype ι] [DecidableEq ι] [AddCommM
   exact (sum_congr rfl fun S hS => congrArg (fun X : Finset ι => ∑ i ∈ X, f i) (eq S hS).symm).trans h
 
 theorem support_card_cover (A : Finset ℤ) (P : ProgressionSum) (Λ : ℝ) :
-    let T (i : Fin P.length) := P[i]
+    let T (i : Fin P.length) := (P.get i)
     let d (i : Fin P.length) := (T i).progression.step
     (A.card:ℤ) ≤ errorEnergy A P + ∑ S ∈ linkedClasses d Λ, ((activeSupport (subProgressions T S)).card:ℤ) := by
   classical
@@ -112,7 +112,7 @@ theorem support_card_cover (A : Finset ℤ) (P : ProgressionSum) (Λ : ℝ) :
       have eq := linkedClasses_sum d Λ (fun i => (T i).value x)
       rw [sum_eq_zero (fun J hJ => (subProgressions_value T J x).symm.trans (hzero J hJ))] at eq
       have sum := Fin.sum_univ_fun_getElem P (fun u => u.value x)
-      change 0 = ∑ i : Fin P.length, P[i].value x at eq
+      change 0 = ∑ i : Fin P.length, (P.get i).value x at eq
       have eq := eq.trans sum
       have ex := not_ne_iff.mp ((mem_exceptions_iff.not).mp he)
       change 0 = value P x at eq

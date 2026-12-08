@@ -72,9 +72,11 @@ private theorem steps_cover (s : List (Torus × ℕ)) (n : ℕ) :
 theorem sumset_volume (Q : ThickProgression) {n : ℕ} (hn : 0 < n) :
     torusHaar.real (n • Q.carrier) ≤ (n:ℝ)^(Q.steps.length+1)*torusHaar.real Q.carrier := by
   obtain ⟨m,rfl⟩ := Nat.exists_eq_succ_of_ne_zero hn.ne'
-  let φ : ℝ →+ Torus := QuotientAddGroup.mk' _
+  let φ : ℝ →+ Torus :=
+    { toFun := fun x => (x : Torus), map_zero' := AddCircle.coe_zero 1, map_add' := AddCircle.coe_add 1 }
+  have hφ : (φ : ℝ → Torus) = fun x => (x : Torus) := rfl
   obtain ⟨F,hF,hs⟩ := cover_add_sets (interval_cover φ Q.radius m) (steps_cover Q.steps m)
-  apply (measureReal_mono (μ := torusHaar) (by simpa only [carrier,nsmul_add,φ,QuotientAddGroup.mk'_apply] using hs)).trans
+  apply (measureReal_mono (μ := torusHaar) (by simpa only [carrier,nsmul_add,hφ] using hs)).trans
   apply (finite_translates_volume F Q.carrier).trans
   apply mul_le_mul_of_nonneg_right _ measureReal_nonneg
   exact_mod_cast hF.trans_eq (by rw [pow_succ,mul_comm])

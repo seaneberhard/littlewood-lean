@@ -52,7 +52,7 @@ private theorem end_rounding (P : ProgressionSum) {q : ℕ} [NeZero q] (i : EndI
   let n := (P.get i.1).progression.first
   have h0 : (0:ℤ)<q := by exact_mod_cast NeZero.pos q
   have qr : (0:ℝ)<q := by exact_mod_cast NeZero.pos q
-  have id : (n:ℝ)=(q:ℝ)*((n/(q:ℤ):ℤ):ℝ)+(n%(q:ℤ):ℤ) := by exact_mod_cast (Int.ediv_add_emod n (q:ℤ)).symm
+  have id : (n:ℝ)=(q:ℝ)*((n/(q:ℤ):ℤ):ℝ)+(n%(q:ℤ):ℤ) := by exact_mod_cast (Int.mul_ediv_add_emod n (q:ℤ)).symm
   have lo : (0:ℝ) ≤ (n%(q:ℤ):ℤ) := by exact_mod_cast Int.emod_nonneg n h0.ne'
   have hi : ((n%(q:ℤ):ℤ):ℝ) ≤ q := by exact_mod_cast (Int.emod_lt_of_pos n h0).le
   have e : (n:ℝ)/q-((n/(q:ℤ):ℤ):ℝ)=((n%(q:ℤ):ℤ):ℝ)/q := by apply (sub_eq_iff_eq_add).mpr; field_simp; linarith only [id]

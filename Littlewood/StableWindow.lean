@@ -34,7 +34,7 @@ private theorem bonus_window {a b k n r t : ℝ} (hk : 0 ≤ k) (hn : 0 < n) (hr
   have rp := (div_pos_iff_of_pos_right ht).mp ((by positivity : 0 < 4*U).trans big)
   let m := U/r
   have mp : 0 < m := div_pos hU rp
-  have hratio : b/m=(r/t)/(4*U) := by dsimp [m]; rw [hb]; field_simp [hU.ne',rp.ne',ht.ne']; ring
+  have hratio : b/m=(r/t)/(4*U) := by dsimp [m]; rw [hb]; field_simp [hU.ne',rp.ne',ht.ne']
   have mb := (one_le_div mp).mp (by rw [hratio]; exact (one_le_div (by positivity)).mpr big.le)
   have am : a ≤ m := by
     rw [ha]; apply (div_le_div_iff₀ hn rp).mpr
@@ -61,7 +61,7 @@ theorem stable_common_step_window :
   let γ := δ/π
   have gi : 0<γ := div_pos hδ pi_pos
   have γeq : π*γ=δ := by dsimp only [γ]; field_simp
-  have ceq : π*sharpConstant=4/π := by unfold sharpConstant; field_simp; ring
+  have ceq : π*sharpConstant=4/π := by unfold sharpConstant; field_simp
   refine ⟨γ,gi,?_⟩; intro k
   obtain ⟨K,hK,localB⟩ := scale k
   let J : ℝ := 4*(2*k+1)
@@ -102,7 +102,7 @@ theorem stable_common_step_window :
   let b : ℝ := 1/(4*t)
   have ap : 0<a := by dsimp only [a]; positivity
   have bp : 0<b := by dsimp only [b]; positivity
-  have ratio : b/a=(n/t)/J := by dsimp only [a,b,J]; field_simp [np.ne',tp.ne',show 2*(k:ℝ)+1 ≠ 0 by positivity]; ring
+  have ratio : b/a=(n/t)/J := by dsimp only [a,b,J]; field_simp [np.ne',tp.ne',show 2*(k:ℝ)+1 ≠ 0 by positivity]
   have ab : a ≤ b := (one_le_div ap).mp (by rw [ratio]; exact (one_le_div jp).mpr large.le)
   obtain ⟨m,am,mb,cut,lm⟩ := bonus_window k₀ np rn tp ab rfl rfl rs
   change max 0 (log (r/t)) ≤ log V+log (b/m) at lm
@@ -139,7 +139,7 @@ theorem stable_common_step_window :
   have tot := lower.trans (add_le_add hl he)
   apply le_of_mul_le_mul_left (a := π) _ pi_pos
   dsimp only [cost]; simp only [mul_sub,mul_add,← mul_assoc,γeq,ceq]
-  have cancel : π*(K*4*D/π)=K*(4*D) := by field_simp; ring
+  have cancel : π*(K*4*D/π)=K*(4*D) := by field_simp
   linarith only [tot,mul_le_mul_of_nonneg_left lm hδ.le,cancel]
 
 /-- Lemma 2.25 for a linked family with step ratios bounded by R. -/

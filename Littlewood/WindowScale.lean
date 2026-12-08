@@ -25,7 +25,7 @@ private theorem budget_at_scale {c R M Λ u t : ℝ} (hc : 0 < c) (hR : 0 ≤ R)
     dsimp [F]; linarith only [sq,mul_le_mul_of_nonneg_right hn hM]
   apply (div_le_iff₀ hp).mpr; change _ ≤ (2/c)*F*H
   apply hbound.trans
-  rw [show F*t = (2/c)*F*(c*t/2) by field_simp; ring]
+  rw [show F*t = (2/c)*F*(c*t/2) by field_simp]
   exact mul_le_mul_of_nonneg_left (by linarith only [hH]) (by positivity)
 
 /-- Given a bound R on Q/q and bounds on progression counts, energy and

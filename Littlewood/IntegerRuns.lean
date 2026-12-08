@@ -16,7 +16,7 @@ def coeffVariation (a : Coefficients) : ℕ := ∑ x ∈ a.support, (a x).natAbs
 theorem coeffEnergy_partial (a : Coefficients) (X : Finset ℤ) :
     (∑ x ∈ X, (a x:ℝ)^2) ≤ coeffEnergy a := by
   have eq := sum_subset (f := fun x => (a x:ℝ)^2) (subset_union_left (s₁ := a.support) (s₂ := X))
-    (fun i _ h => by simp [Finsupp.not_mem_support_iff.mp h])
+    (fun i _ h => by simp [Finsupp.notMem_support_iff.mp h])
   exact (sum_le_sum_of_subset_of_nonneg (subset_union_right (s₁ := a.support) (s₂ := X)) (fun _ _ _ => sq_nonneg _)).trans_eq eq.symm
 
 theorem integer_run_representation (a : Coefficients) (q : ℕ) (hq : 0 < q) :
@@ -52,12 +52,12 @@ theorem integer_run_representation (a : Coefficients) (q : ℕ) (hq : 0 < q) :
     obtain ⟨h₁,h₂⟩ := not_or.mp (show ¬ (y ∈ a.support ∨ y ∈ T) from fun h => hout (mem_union.mpr h))
     have ho : y-(q:ℤ) ∉ a.support := fun h => h₂ ((mem_shiftSet ..).mpr h)
     apply Finsupp.mem_support_iff.mp hy
-    simp [d,difference,Finsupp.not_mem_support_iff.mp h₁,Finsupp.not_mem_support_iff.mp ho]
-  rw [sum_subset (f := fun y => d y*f y) sub (fun _ _ hn => by simp [Finsupp.not_mem_support_iff.mp hn])]
+    simp [d,difference,Finsupp.notMem_support_iff.mp h₁,Finsupp.notMem_support_iff.mp ho]
+  rw [sum_subset (f := fun y => d y*f y) sub (fun _ _ hn => by simp [Finsupp.notMem_support_iff.mp hn])]
   have e₁ := sum_subset (f := fun y => a y*f y) (show a.support ⊆ X from subset_union_left)
-    (fun _ _ hn => by simp [Finsupp.not_mem_support_iff.mp hn])
+    (fun _ _ hn => by simp [Finsupp.notMem_support_iff.mp hn])
   have e₂ := sum_subset (f := fun y => a (y-q)*f y) (show T ⊆ X from subset_union_right)
-    (fun y _ hn => by simp [Finsupp.not_mem_support_iff.mp (fun hh => hn ((mem_shiftSet ..).mpr hh))])
+    (fun y _ hn => by simp [Finsupp.notMem_support_iff.mp (fun hh => hn ((mem_shiftSet ..).mpr hh))])
   have e₃ : (∑ y ∈ T, a (y-q)*f y) = ∑ y ∈ a.support, a y*f (y+q) := by
     dsimp only [T,shiftSet]; rw [sum_image (fun _ _ _ _ hh => add_right_cancel hh)]; simp
   simp only [d,coeffDiff_apply,difference,sub_mul,sum_sub_distrib]
@@ -70,6 +70,6 @@ theorem integer_run_representation (a : Coefficients) (q : ℕ) (hq : 0 < q) :
     have hz : x ∉ a.support := by
       intro ha; have he := le_max' (a.support ∪ {0}) x (mem_union_left _ ha)
       dsimp [N] at hx; omega
-    simp [h,Finsupp.not_mem_support_iff.mp hz]
+    simp [h,Finsupp.notMem_support_iff.mp hz]
 
 end Littlewood

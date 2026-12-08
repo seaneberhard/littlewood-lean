@@ -34,7 +34,7 @@ theorem clusterError_pos (H : Finset ℤ) {y : ℝ} (hy : 0<y) : 0 < clusterErro
 
 theorem clusterError_integral (H : Finset ℤ) (W : Set ℝ) (hW : W ⊆ Set.Ioi 0) :
     (∫ y in W, clusterError (clusterScales H) y/y) ≤ 4*((clusterScales H).card:ℝ) := by
-  simpa only [clusterError,sum_div,separationPenalty] using
+  simpa only [clusterError,sum_div,separationPenalty,id_eq] using
     integral_separation_errors (clusterScales H) id (fun _ hd => clusterScales_pos H hd) W hW
 
 theorem clusterError_sq (H : Finset ℤ) {a b : ℤ} (ha : a ∈ H) (hb : b ∈ H) (hne : a ≠ b)

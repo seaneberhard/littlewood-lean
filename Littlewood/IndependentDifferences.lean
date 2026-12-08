@@ -25,7 +25,6 @@ theorem independent_integer_differences (k : ℕ) {L Λ r : ℝ} (hL : 0 < L) (h
   classical
   obtain ⟨C,t₀,main⟩ := random_integer_inverse k hL hΛ hr
   refine ⟨C,t₀,?_⟩; intro t h₀ ht a Ω _ μ _ h hm hind ha hprob
-  letI (i : Fin k) : IsProbabilityMeasure (μ.map (h i)) := isProbabilityMeasure_map (hm i)
   let p (i : Fin k) := (μ.map (h i)).toPMF
   have marg (i : Fin k) : (p i).toMeasure = μ.map (h i) := Measure.toPMF_toMeasure _
   have mass (i : Fin k) (x : ℤ) : (p i).toMeasure.real {x} ≤ L/t := by
@@ -34,7 +33,7 @@ theorem independent_integer_differences (k : ℕ) {L Λ r : ℝ} (hL : 0 < L) (h
   have joint : μ.map (fun ω i => h i ω) = shiftProductLaw p := by
     unfold shiftProductLaw; simp_rw [marg]; exact (iIndepFun_iff_map_fun_eq_pi_map hm).mp hind
   obtain ⟨P,hP,hE⟩ := main t h₀ ht a p mass (by
-    rw [← joint,Measure.real,Measure.map_apply_of_aemeasurable (aemeasurable_pi_lambda _ hm) (Set.to_countable _).measurableSet]
+    rw [← joint,Measure.real,Measure.map_apply_of_aemeasurable (aemeasurable_pi_lambda hm) (Set.to_countable _).measurableSet]
     exact hprob)
   exact ⟨P,hP,coeffApprox_iff_energy.mp hE⟩
 

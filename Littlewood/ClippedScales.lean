@@ -21,7 +21,7 @@ private theorem tailWeight_I : IntegrableOn tailWeight (Ioi (1:ℝ)) := integrab
 private theorem tailMultiplier_I {a T : ℝ} (ha : 0 ≤ a) (hT : 0 ≤ T) :
     IntegrableOn (fun u => min a (T*u)*tailWeight u) (Ioi (1:ℝ)) := by
   refine (tailWeight_I.const_mul a).mono' ?_ (ae_restrict_of_forall_mem measurableSet_Ioi ?_)
-  · exact ((measurable_const.min (measurable_const.mul measurable_id)).mul (measurable_id.pow_const _)).aestronglyMeasurable
+  · exact (show Measurable (fun u : ℝ => min a (T*u)*tailWeight u) by unfold tailWeight; fun_prop).aestronglyMeasurable
   · intro u hu; have hp : 0 ≤ u := (zero_lt_one.trans hu).le
     rw [Real.norm_eq_abs,abs_of_nonneg (mul_nonneg (le_min ha (mul_nonneg hT hp)) (tailWeight_nn hp))]
     exact mul_le_mul_of_nonneg_right (min_le_left ..) (tailWeight_nn hp)
@@ -37,7 +37,7 @@ private theorem tailMultiplier_lower {a T : ℝ} (hT : 0 < T) (ha : T ≤ a) :
   have eq (u : ℝ) (hu : u ∈ Ioc (1:ℝ) U) : min a (T*u)*tailWeight u=T*u⁻¹ := by
     have hup := zero_lt_one.trans hu.1
     rw [min_eq_right (by simpa only [mul_comm T u] using (le_div_iff₀ hT).mp hu.2),tailWeight_eq hup.le]
-    field_simp; ring
+    field_simp
   change (∫ u in Ioc 1 U,min a (T*u)*tailWeight u) ≤ ∫ u in Ioi 1,min a (T*u)*tailWeight u at bd
   rw [setIntegral_congr_fun measurableSet_Ioc eq,integral_const_mul,← intervalIntegral.integral_of_le hU,
     integral_inv (by rw [uIcc_of_le hU]; intro h; linarith [h.1]),div_one] at bd
@@ -61,7 +61,7 @@ private theorem kernel_tail_majorant {a t T : ℝ} (ha : 0 ≤ a) (ht : 0 < t) (
     have hratio : 1 ≤ a/T := (one_le_div hp).mpr hTa
     have h₁ : 1 ≤ (a/T)^2 := by nlinarith only [sq_nonneg (a/T-1),hratio]
     have h' : 1+(a/s)^2 ≤ (1+(T/s)^2)*(a/T)^2 := by
-      rw [add_mul,one_mul,← mul_pow,show T/s*(a/T)=a/s by have hs₀ := ht.trans_le hs.1; field_simp; ring]
+      rw [add_mul,one_mul,← mul_pow,show T/s*(a/T)=a/s by have hs₀ := ht.trans_le hs.1; field_simp]
       linarith only [h₁]
     have row := log_le_log (by positivity : 0 < 1+(a/s)^2) h'
     rw [log_mul (by positivity) (pow_ne_zero _ (div_pos (hp.trans_le hTa) hp).ne'),log_pow] at row
@@ -75,6 +75,7 @@ private theorem kernel_tail_majorant {a t T : ℝ} (ha : 0 ≤ a) (ht : 0 < t) (
   have tail := tailMultiplier_lower hp hTa
   linarith only [hrow,small T hp.le,tail,mul_nonneg ht.le hlog]
 
+set_option maxHeartbeats 750000 in
 theorem kernel_window_with_excess (f : Torus → ℂ) (hf : MemLp f 2 torusHaar) (hm : Measurable f)
     {t T S : ℝ} (hS : 0 ≤ S) (ht : 0<t) (hT : t ≤ T)
     (clip : ∀ r, t ≤ r → clippedMass f r ≤ 1+S+log (r/t)) :

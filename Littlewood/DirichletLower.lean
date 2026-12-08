@@ -82,7 +82,7 @@ theorem dirichlet_half_arc (N : ℕ) (hN : 0 < N) {R : ℝ} (hR : 0 ≤ R) :
       rw [harmonic_succ,Rat.cast_add,Rat.cast_inv,Rat.cast_natCast,Nat.cast_succ,mul_add,
         ← intervalIntegral.integral_add_adjacent_intervals (hc.intervalIntegrable 0 k) (hc.intervalIntegrable k _)]
       apply add_le_add ih
-      simpa only [div_eq_mul_inv] using dirichlet_cell N hN k
+      simpa only [F,div_eq_mul_inv] using dirichlet_cell N hN k
   have hp : (0:ℝ)<N := by exact_mod_cast hN
   let X := (N:ℝ)*R
   have hX : 0 ≤ X := mul_nonneg hp.le hR

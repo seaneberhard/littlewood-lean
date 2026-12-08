@@ -32,7 +32,7 @@ theorem large_shift_sections {k : ℕ} (p : Fin (k+1) → PMF ℤ) (W : Set (Fin
   have he := integral_condition_shift p 0 hf
   simp only [Fin.insertNth_zero',Fin.succAbove_zero,hz,integral_indicator_one hmeas] at he
   have hpoint (w : Fin k → ℤ) : m w ≤ 1 := by
-    simpa using measureReal_mono (μ := (p 0).toMeasure) (Set.subset_univ (S w))
+    simpa [m] using measureReal_mono (μ := (p 0).toMeasure) (Set.subset_univ (S w))
   have hi : Integrable m ν := (MemLp.of_bound (p := 1) (measurable_of_countable m).aestronglyMeasurable 1
     (ae_of_all _ (fun w => by rw [Real.norm_eq_abs,abs_of_nonneg measureReal_nonneg]; exact hpoint w))).integrable le_rfl
   have hbound (w : Fin k → ℤ) : m w ≤ r/2+G.indicator (1 : (Fin k → ℤ) → ℝ) w := by
@@ -123,7 +123,7 @@ theorem remove_random_period {L Λ r : ℝ} (hL : 0 < L) (hΛ : 0 < Λ) (hr : 0 
   have hh := sum_le_sum (fun q (_ : q ∈ D) => (hq q).le)
   simp only [sum_const,nsmul_eq_mul] at hh
   have hnr := mul_le_mul_of_nonneg_right (show (D.card:ℝ) ≤ N by exact_mod_cast hDN) hr'.le
-  have he : ((N:ℝ)+1)*r' = r/2 := by dsimp [r']; field_simp; ring
+  have he : ((N:ℝ)+1)*r' = r/2 := by dsimp [r']; field_simp
   linarith only [H,hu,hh,hnr,he,hs,hG]
 
 end Littlewood

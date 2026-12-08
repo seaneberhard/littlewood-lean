@@ -69,7 +69,7 @@ theorem mixed_window_inverse (hdet : DeterministicWindowInverse) (k : ℕ) : Mix
     by_contra! h
     obtain ⟨H,hH,hbad⟩ := h
     have he : {w : Fin 0 → ℤ | ∀ J ∈ directionWindows (c*t) Q, coeffEnergy (coeffDiffs (List.ofFn w) (coeffDiffs J a)) ≤ Λ*t} = ∅ := by
-      apply Set.eq_empty_iff_forall_not_mem.mpr; intro w hw; exact (not_le_of_gt hbad) (by simpa [coeffDiffs] using hw H hH)
+      apply Set.eq_empty_iff_forall_notMem.mpr; intro w hw; exact (not_le_of_gt hbad) (by simpa [coeffDiffs] using hw H hH)
     rw [he,measureReal_empty] at hprob; linarith
   | succ k ih =>
     intro m c L Λ r hc hL hΛ hr
@@ -127,7 +127,7 @@ theorem indicator_diff_energy (A : Finset ℤ) (H : List ℤ) :
     intro x hx; apply Classical.byContradiction; intro hn
     exact Finsupp.mem_support_iff.mp hx ((he H x).trans (diff_zero_outside _ _ hn))
   have h := sum_subset (f := fun x => (a x:ℝ)^2) hsub
-    (fun x _ hx => by simp [Finsupp.not_mem_support_iff.mp hx])
+    (fun x _ hx => by simp [Finsupp.notMem_support_iff.mp hx])
   simpa only [a,coeffEnergy,he,diffEnergy] using h
 
 theorem smallDifferencesInverse_of_deterministic (hdet : DeterministicWindowInverse) (k : ℕ) :

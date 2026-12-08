@@ -43,6 +43,7 @@ private theorem kernel_deriv {s : ℝ} (hs : 0 < s) (a : ℝ) :
   have h := ((((hasDerivAt_id a).div_const s).pow 2).const_add 1).log (by dsimp; positivity)
   change HasDerivAt (fun x => log (1 + (x / s)^2)) _ _
   convert h using 1 <;> simp only [id_eq, Pi.pow_apply, Pi.div_apply, Pi.one_apply, Pi.add_apply, pow_one] <;> field_simp [hs.ne'] <;> ring
+  rw [mul_assoc a s s⁻¹,mul_inv_cancel₀ hs.ne',mul_one]
 
 theorem kernel_lipschitz {s : ℝ} (hs : 0 < s) (a b : ℝ) : |kernel a s-kernel b s| ≤ s⁻¹*|a-b| := by
   apply Convex.norm_image_sub_le_of_norm_hasDerivWithin_le (s := (univ : Set ℝ))

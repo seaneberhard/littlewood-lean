@@ -91,6 +91,6 @@ theorem different_class_prefix_decay (P Q : ℕ → ThickProgression) (t : ℕ �
     have hh := (le_div_iff₀ (sq_pos_of_pos hK)).mp ho
     nlinarith only [mul_le_mul_of_nonneg_right hh (ht n).le]
   have H := hT (P n) (t n) η B (ht n) htn (hc n).1.2 hη.le hB.le f g hf hg hs hfb hgb hm he₁ he₂ hlocal m
-  rwa [show B*η = (σ/2)^2 by dsimp [η]; field_simp; ring,Real.sqrt_sq (half_pos hσ).le,add_halves] at H
+  rwa [show B*η = (σ/2)^2 by dsimp [η]; field_simp,Real.sqrt_sq (half_pos hσ).le,add_halves] at H
 
 end Littlewood

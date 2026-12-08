@@ -40,7 +40,7 @@ theorem different_class_mixed_decay (P Q : ℕ → ThickProgression) (t : ℕ �
   apply (mixed_fourier_overlap hf hg hs hv hδ).trans
   apply (mul_le_mul_of_nonneg_left (mul_le_mul he₁ he₂ (integral_nonneg fun _ => sq_nonneg _) (mul_pos hA (ht n)).le)
     (div_nonneg (div_nonneg hσ.le (sq_nonneg A)) (ht n).le)).trans
-  exact le_of_eq (by field_simp [hA.ne',(ht n).ne']; ring)
+  exact le_of_eq (by field_simp [hA.ne',(ht n).ne'])
 
 /-- For a sequence of the laws in 2.11, the conditional expected mixed
 moment is o(t) and the expected squared supremum over half-lines is o(t²).
@@ -79,19 +79,19 @@ theorem same_class_correlation_decay (P Q : ℕ → ThickProgression) (t : ℕ �
     (heq ▸ ((Q n).dilate (m n-1)).volume_pos) (p n) (hp n) hφ hs hL (hn _ (hm n).2) v (mul_pos hυ hT)
   have hvol : torusHaar.real (P n).carrier ≤ (J+1:ℝ)/T := (le_div_iff₀ hT).mpr
     (by rw [mul_comm]; linarith only [(hc n).1.2])
-  have hβ : (γ/T)*(K*T)^2 = γ*K^2*T := by field_simp [hT.ne']; ring
+  have hβ : (γ/T)*(K*T)^2 = γ*K^2*T := by field_simp [hT.ne']
   rw [hβ] at H₁ H₂
   constructor
   · apply H₁.trans
     calc
       _ ≤ (γ*K^2*T)*((J+1:ℝ)/T)*(A*T) := by gcongr
-      _ = (γ*C)*T := by dsimp [C]; field_simp [hT.ne']; ring
+      _ = (γ*C)*T := by dsimp [C]; field_simp [hT.ne']
       _ ≤ _ := mul_le_mul_of_nonneg_right hγC hT.le
   · apply H₂.trans
     have hf : (⌊‖v‖^2/(υ*T)⌋₊:ℝ) ≤ A/υ := by
       apply (Nat.floor_le (div_nonneg (sq_nonneg _) (mul_pos hυ hT).le)).trans
       apply (div_le_iff₀ (mul_pos hυ hT)).mpr
-      convert hv using 1; dsimp [T]; field_simp [hυ.ne']; ring
+      convert hv using 1; dsimp [T]; field_simp [hυ.ne']
     calc
       _ ≤ 2*(A/υ+1)*(γ*K^2*T*(A*T))+2*(A*T)*(υ*T) := by gcongr
       _ = (γ*D+2*A*υ)*T^2 := by dsimp [D]; ring

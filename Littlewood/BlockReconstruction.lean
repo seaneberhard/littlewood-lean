@@ -36,7 +36,7 @@ theorem block_reconstruction {ι : Type*} [DecidableEq ι] (I : Finset ι) (p : 
       ∃ x ∈ (latticeBlock q H hq y).points, |(a x:ℝ)-(f x+v x)| ≤ 1/16 := by
     obtain ⟨x,hx,hX,hP⟩ := witness y hy h
     have he : signature I p x = ∅ := by
-      apply eq_empty_iff_forall_not_mem.mpr; intro i hi
+      apply eq_empty_iff_forall_notMem.mpr; intro i hi
       obtain ⟨hi,hit⟩ := mem_filter.mp hi
       exact hP (p i) (List.mem_map.mpr ⟨i,mem_toList.mpr hi,rfl⟩) hit
     exact ⟨x,hx,by simpa [he] using good x hX⟩

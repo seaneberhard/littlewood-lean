@@ -66,7 +66,7 @@ theorem mixed_fourier_overlap {f g : Torus → ℂ} (hf : MemLp f 2 torusHaar) (
     filter_upwards [ha.ae_convolution_exists (ContinuousLinearMap.mul ℝ ℝ) hb] with x hx
     let u (y : Torus) := f y*g (x-y)
     have hu : MemLp u 2 torusHaar := by
-      apply (memLp_two_iff_integrable_sq_norm (hf.1.convolution_integrand_snd (ContinuousLinearMap.mul ℂ ℂ) hg.1 x)).mpr
+      apply (memLp_two_iff_integrable_sq_norm (hf.aestronglyMeasurable.convolution_integrand_snd (ContinuousLinearMap.mul ℂ ℂ) hg.aestronglyMeasurable x)).mpr
       change Integrable (fun y => ‖f y*g (x-y)‖^2) torusHaar
       simpa only [norm_mul,mul_pow] using (show Integrable (fun y => ‖f y‖^2*‖g (x-y)‖^2) torusHaar from hx)
     have hzero (y : Torus) (hy : y ∉ convFiber S V x) : u y = 0 := by

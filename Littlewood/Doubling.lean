@@ -51,8 +51,10 @@ private theorem cover_offsets (s : List (Torus × ℕ)) : Cover (offsets s:Set T
 
 theorem double_cover (Q : ThickProgression) :
     ∃ F : Finset Torus, F.card ≤ 2^(Q.steps.length+1) ∧ Q.carrier+Q.carrier ⊆ (F:Set Torus)+Q.carrier := by
-  let φ : ℝ →+ Torus := QuotientAddGroup.mk' _
-  simpa only [Cover,carrier,φ,QuotientAddGroup.mk'_apply,pow_succ,mul_comm] using cover_add (cover_interval φ Q.radius) (cover_offsets Q.steps)
+  let φ : ℝ →+ Torus :=
+    { toFun := fun x => (x : Torus), map_zero' := AddCircle.coe_zero 1, map_add' := AddCircle.coe_add 1 }
+  have hφ : (φ : ℝ → Torus) = fun x => (x : Torus) := rfl
+  simpa only [Cover,carrier,hφ,pow_succ,mul_comm] using cover_add (cover_interval φ Q.radius) (cover_offsets Q.steps)
 
 theorem translate_volume (a : Torus) (S : Set Torus) :
     torusHaar.real ((fun x => a+x) '' S) = torusHaar.real S := by

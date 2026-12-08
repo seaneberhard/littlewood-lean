@@ -23,7 +23,7 @@ theorem progression_class_budget (gain : ProgressionSum → ℝ → ℝ)
     ∃ D : ℝ,0 ≤ D ∧ ∀ (A : Finset ℤ) (P : ProgressionSum) (f : Torus → ℂ) (t : ℝ),
       MemLp f 2 torusHaar → P.length ≤ m → 1 ≤ t → (errorEnergy A P:ℝ) ≤ t →
       (∫ x,‖positiveSum A x-f x‖^2 ∂torusHaar) ≤ t → t < (A.card:ℝ) →
-      let Q := subProgressions (fun i : Fin P.length => P[i])
+      let Q := subProgressions (fun i : Fin P.length => (P.get i))
       ∃ (I : Finset (Finset (Fin P.length))) (w : Finset (Fin P.length)),w ∈ I ∧ I.card ≤ m+1 ∧
         (∀ x,∑ i ∈ I,value (Q i) x=value P x) ∧
         sharpConstant*max 0 (log ((A.card:ℝ)/t))+(∑ i ∈ I,gain (Q i) t)+
@@ -49,7 +49,7 @@ theorem progression_class_budget (gain : ProgressionSum → ℝ → ℝ)
   have hab : (r+1)*δ ≤ c/2 := by
     rw [show (r+1)*δ = ((r+1)*r^2)/Λ by dsimp [δ]; ring]
     apply (div_le_iff₀ hΛ₀).mpr
-    rw [show c/2*Λ=c/2+(r+1)*r^2 by dsimp only [Λ]; field_simp [hc.ne']; ring]
+    rw [show c/2*Λ=c/2+(r+1)*r^2 by dsimp only [Λ]; field_simp [hc.ne']]
     linarith only [hc]
   obtain ⟨C,hC,hlocal⟩ := localBound k hk (Λ^k) (one_le_pow₀ hΛ)
   let D := r*C+r^2*B+c*log (r+1)+2*sqrt r
@@ -59,7 +59,7 @@ theorem progression_class_budget (gain : ProgressionSum → ℝ → ℝ)
   refine ⟨D,hD,?_⟩
   intro A P f t hf hP ht he hfA hlarge
   have ht₀ := zero_lt_one.trans_le ht
-  let T (i : Fin P.length) := P[i]
+  let T (i : Fin P.length) := (P.get i)
   let d (i : Fin P.length) := (T i).progression.step
   let I := linkedClasses d Λ
   let Q (S : Finset (Fin P.length)) := subProgressions T S
@@ -156,7 +156,7 @@ theorem progression_lower_of_linked_windows (localBound : LinkedWindowLower) (m 
   obtain ⟨I,w,_,_,_,mass⟩ := cert A P f t hf hP ht he hfA (lt_of_not_ge small)
   simp only [sum_const_zero,add_zero] at mass
   have nonneg := mul_nonneg (div_nonneg sharpConstant_pos.le (by norm_num) : 0 ≤ sharpConstant/2)
-    (sum_nonneg (s := I.erase w) (fun i _ => le_max_left 0 (log ((activeSupport (subProgressions (fun j : Fin P.length => P[j]) i)).card/t))))
+    (sum_nonneg (s := I.erase w) (fun i _ => le_max_left 0 (log ((activeSupport (subProgressions (fun j : Fin P.length => (P.get j)) i)).card/t))))
   linarith only [mass,nonneg]
 
 theorem progressionLower_of_linked (h : LinkedWindowLower) : ProgressionLower := by

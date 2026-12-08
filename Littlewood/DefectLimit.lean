@@ -75,7 +75,7 @@ theorem DefectSequence.limit_excess {a b : ℕ} (D : DefectSequence a b) :
     total.congr (fun n => by dsimp only [Function.comp_apply]; ring)
   refine ⟨total',?_⟩
   have upper : Tendsto (fun n => 1/((φ n:ℝ)+1)) atTop (𝓝 0) := by
-    simpa only [one_div] using tendsto_inv_atTop_zero.comp (((tendsto_natCast_atTop_atTop (R := ℝ)).comp hφ.tendsto_atTop).atTop_add tendsto_const_nhds)
+    simpa only [one_div, Function.comp_apply, Function.comp_def] using tendsto_inv_atTop_zero.comp (((tendsto_natCast_atTop_atTop (R := ℝ)).comp hφ.tendsto_atTop).atTop_add tendsto_const_nhds)
   exact le_of_tendsto_of_tendsto' total' upper (fun n => by linarith only [D.near (φ n)])
 
 end Littlewood

@@ -63,8 +63,8 @@ private theorem weighted_factor_energy {k : ℕ} (p : Fin k → PMF ℤ) (i : Fi
   have hbase := hY.integrable_norm_pow (p := 2) (by decide)
   have hI : Integrable (Function.uncurry f) (torusHaar.prod (p i).toMeasure) := by
     have hm : Measurable (fun z : Torus × ℤ => ‖1-fourier z.2 z.1‖^2) :=
-      measurable_from_prod_countable fun n => ((continuous_const.sub (fourier n).continuous).norm.pow 2).measurable
-    apply (hbase.mul_prod (integrable_const (μ := (p i).toMeasure) (4:ℝ))).mono' (hm.aestronglyMeasurable.mul hbase.1.fst)
+      measurable_from_prod_countable_left fun n => ((continuous_const.sub (fourier n).continuous).norm.pow 2).measurable
+    apply (hbase.mul_prod (integrable_const (μ := (p i).toMeasure) (4:ℝ))).mono' (hm.aestronglyMeasurable.mul hbase.aestronglyMeasurable.comp_fst)
     apply ae_of_all; intro z
     change ‖‖1-fourier z.2 z.1‖^2*‖Y z.1‖^2‖ ≤ ‖Y z.1‖^2*4
     rw [Real.norm_of_nonneg (mul_nonneg (sq_nonneg _) (sq_nonneg _)),mul_comm _ 4]

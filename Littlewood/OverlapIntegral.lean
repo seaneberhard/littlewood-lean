@@ -31,7 +31,7 @@ theorem overlap_integral_of_levels {Ω : Type*} [MeasurableSpace Ω] {μ : Measu
     apply (MemLp.of_bound (p := 1) FM.aestronglyMeasurable (μ.real V) (ae_of_all _ fun x => ?_)).integrable le_rfl
     rw [Real.norm_of_nonneg (F₀ _)]; exact FB _
   have Ftail (x) (hx : m ≤ x) : F x = 0 := by
-    have eq : {y | x < g y} = ∅ := eq_empty_iff_forall_not_mem.mpr fun y hy => (not_lt_of_ge ((hc y).trans hx)) hy
+    have eq : {y | x < g y} = ∅ := eq_empty_iff_forall_notMem.mpr fun y hy => (not_lt_of_ge ((hc y).trans hx)) hy
     simp [F,eq]
   let M := max m t
   have hMt : t ≤ M := le_max_right .. 
@@ -49,12 +49,12 @@ theorem overlap_integral_of_levels {Ω : Type*} [MeasurableSpace Ω] {μ : Measu
     apply (h.trans (hlevel x hx.1.le)).trans_eq
     rw [Real.rpow_neg (ht.trans hx.1).le,← Real.rpow_natCast x 2]; ring
   have Int₂ : IntegrableOn (fun x : ℝ => x^(-2:ℝ)) (Ioi t) := integrableOn_Ioi_rpow_of_lt (by norm_num) ht
-  have i₂ := Int₂.mono_set (Ioc_subset_Ioi_self (a := t) (b := M))
+  have i₂ := Int₂.mono_set (Ioc_subset_Ioi_self (a := M) (b := t))
   have i₁ : IntegrableOn (fun x : ℝ => x⁻¹) (Ioc t M) :=
     (continuousOn_inv₀.mono (fun x hx => (ht.trans_le hx.1).ne' : Icc t M ⊆ {0}ᶜ)).integrableOn_Icc.mono_set Ioc_subset_Icc_self
   have quad : (∫ x in Ioc t M, x^(-2:ℝ)) ≤ 1/t := by
     apply (setIntegral_mono_set Int₂ (ae_restrict_of_forall_mem measurableSet_Ioi (fun x hx => Real.rpow_nonneg (ht.trans hx).le _))
-      (ae_of_all _ (Ioc_subset_Ioi_self (a := t) (b := M)))).trans_eq
+      (ae_of_all _ (Ioc_subset_Ioi_self (a := M) (b := t)))).trans_eq
     rw [integral_Ioi_rpow_of_lt (by norm_num) ht]
     norm_num [one_div]
     exact Real.rpow_neg_one _

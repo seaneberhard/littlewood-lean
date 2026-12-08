@@ -31,7 +31,7 @@ theorem surviving_jumps {ι : Type*} [Fintype ι] (v f : ι → ℤ) (S : Finset
   have outside (a : ℤ) (ha : a ∉ R) : z a=0 := by
     by_cases h : a ∈ T
     · exact not_ne_iff.mp (fun h' => ha (mem_filter.mpr ⟨h,h'⟩))
-    · have none : univ.filter (fun i => r i=a)=∅ := Finset.eq_empty_iff_forall_not_mem.mpr (fun i hi => h ((mem_filter.mp hi).2 ▸ hr i))
+    · have none : univ.filter (fun i => r i=a)=∅ := Finset.eq_empty_iff_forall_notMem.mpr (fun i hi => h ((mem_filter.mp hi).2 ▸ hr i))
       simp [z,jumpMass,none]
   have hsum : ∑ a ∈ R, z a=0 := by
     rw [sum_filter_of_ne (fun a _ => id)]

@@ -55,7 +55,7 @@ theorem groupedMean_le_gridMass (P : ProgressionSum) {q : ℕ} [NeZero q] (hs : 
     have pt (s : ℝ) (hs' : s ∈ Set.Icc 1 2) : A s/s ≤ 2*π*y*F j s+4*π*W*E := by
       have sp := zero_lt_one.trans_le hs'.1
       have eq : A s=‖waveSum R (fun i => residueDFT (z i) j) (fun i => (i:ℝ)) (s*y)‖ := by
-        dsimp only [A,waveSum]; congr 1; apply sum_congr rfl; intro i _; congr 2; ring
+        simp only [A,waveSum,mul_assoc,mul_comm y s]
       rw [eq]; apply (div_le_iff₀ sp).mpr
       apply (residue_spectrum_comparison P hs r R hz j (s*y)).trans
       have ch := wave_chord_le 0 (s*y)

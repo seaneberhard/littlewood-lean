@@ -34,7 +34,11 @@ theorem residuePrefix_eq_value (P : ProgressionSum) {q : ℕ} [NeZero q] (hs : �
   have n : (0:ℤ) ≤ (P.get i).progression.length := by positivity
   simp only [Fintype.sum_bool,endpointRow,endpointResidue,intervalJump,Bool.false_eq_true,if_true,if_false,Term.value,indicator,eq]
   simp only [unitTerm]
-  by_cases res : ((P.get i).progression.first:ZMod q)=(x:ZMod q) <;> simp only [res,true_and,false_and,if_true,if_false] <;> (try split_ifs) <;> omega
+  by_cases res : ((P.get i).progression.first : ZMod q) = (x : ZMod q) <;>
+    by_cases lo : (P.get i).progression.first/q ≤ x/q <;>
+    by_cases hi : x/q < (P.get i).progression.first/q + (P.get i).progression.length <;>
+    cases sign : (P.get i).positive <;>
+    simp_all [not_lt, not_le] <;> omega
 
 def residueMass {ι : Type*} [Fintype ι] {q : ℕ} (w r : ι → ℤ) (b : ι → ZMod q)
     (j : ℤ) (a : ZMod q) := ∑ i,if r i=j ∧ b i=a then w i else 0

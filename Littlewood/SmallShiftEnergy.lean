@@ -53,7 +53,7 @@ private theorem integer_sumset_growth {S : Finset ℤ} (hS : S.Nonempty) (b : �
     obtain ⟨s,hs⟩ := hS
     have hS : S.Nonempty := ⟨s,hs⟩
     have hb : (b • S).Nonempty := ⟨b • s,Finset.nsmul_mem_nsmul hs⟩
-    have h := cauchy_davenport_add_of_linearOrder_isAddCancel hb hS
+    have h := cauchy_davenport_add_of_linearOrder_isCancelAdd hb hS
     rw [succ_nsmul,Nat.succ_mul]; have := Finset.card_pos.mpr hS; omega
 
 /-- If at least twice as many shifts as support points are approximate
@@ -69,7 +69,7 @@ theorem many_shifts_energy (v : SpectralVector) (U X : Finset ℤ) (hs : ∀ i �
     have hhit : hit.card ≤ U.card := by
       apply Finset.card_le_card_of_injOn (fun x => j-x) (fun x hx => (Finset.mem_filter.mp hx).2)
       intro x hx y hy he; dsimp at he; omega
-    have hcount := X.filter_card_add_filter_neg_card_eq_card (fun x => j-x ∈ U)
+    have hcount := X.card_filter_add_card_filter_not (fun x => j-x ∈ U)
     change hit.card+miss.card = X.card at hcount
     have hm : X.card ≤ 2*miss.card := by omega
     have hsum : (miss.card:ℝ)*‖v j‖^2 ≤ ∑ x ∈ X, E j x := by

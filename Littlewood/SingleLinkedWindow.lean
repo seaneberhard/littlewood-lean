@@ -69,7 +69,7 @@ theorem single_progression_window (p : AP) {q : ℕ} {t K : ℝ} (hq : 0 < q) (h
   have hhalf : R ≤ 1/2 := by apply (div_le_div_iff₀ (by positivity) (by norm_num)).mpr; nlinarith [mul_le_mul hK ht zero_le_one hpK.le]
   have hband : (j:ℝ)*R ≤ 1/(2*t) := by
     apply (mul_le_mul_of_nonneg_right hjK hR.le).trans_eq
-    dsimp [R]; field_simp; ring
+    dsimp [R]; field_simp
   let W := frequencyWindow j t
   let d (x : Torus) := p.step • x
   have hW : MeasurableSet W := measurableSet_le (continuous_id.nsmul j).norm.measurable measurable_const

@@ -80,7 +80,7 @@ theorem exceptional_block_cover {q H : ℕ} (hq : 0 < q) (hH : 0 < H)
     have hb : (b y).card = H := AP.card_points _
     let U := P.toFinset.biUnion (fun p => b y ∩ p.points)
     have sparse (p : AP) (hp : p ∈ P.toFinset) : ((b y ∩ p.points).card:ℝ) ≤ H/(8*(P.length+1:ℝ))+1 :=
-      sparse_intersection (latticeBlock q H hq y) p (by positivity) (hsparse p (List.mem_toFinset.mp hp))
+      sparse_intersection (latticeBlock q H hq y) p (by positivity : (0:ℝ) < 8*(P.length+1:ℝ)) (hsparse p (List.mem_toFinset.mp hp))
     have hu := sum_le_sum sparse
     have hlen : (P.toFinset.card:ℝ) ≤ P.length := by exact_mod_cast List.toFinset_card_le P
     simp only [sum_const,nsmul_eq_mul] at hu

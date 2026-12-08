@@ -39,7 +39,7 @@ theorem signedDistance_support (P : ProgressionSum) :
   let p : AP := ⟨0,1,by decide,0⟩
   have emp : p.points=∅ := by simp [p,AP.points]
   have h := signedDistance_le P p 1 1 (by decide) (by decide)
-  simp only [modulatedError,AP.modulated,emp,not_mem_empty,if_false,sub_zero,union_empty] at h
+  simp only [modulatedError,AP.modulated,emp,notMem_empty,if_false,sub_zero,union_empty] at h
   have row (x : ℤ) : (value P x)^2 ≤ (P.length:ℤ)^2 := by
     rw [← sq_abs]; exact pow_le_pow_left₀ (abs_nonneg _) (abs_progression_value ..) _
   have hh := h.trans (sum_le_sum (fun x _ => row x))

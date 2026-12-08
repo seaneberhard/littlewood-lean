@@ -131,7 +131,7 @@ theorem separated_frequency_average {ι : Type*} [DecidableEq ι] (S : Finset ι
   rw [← dyadicIntegral_eq]
   apply (le_div_iff₀ logpos).mpr
   change ((∫ x, Φ x ∂torusHaar)-_)*log 2 ≤ dyadicIntegral g
-  rw [sub_mul,show (4+log 2)/log 2*σ/sqrt Γ*log 2=(4+log 2)*σ/sqrt Γ by field_simp; ring]
+  rw [sub_mul,show (4+log 2)/log 2*σ/sqrt Γ*log 2=(4+log 2)*σ/sqrt Γ by field_simp]
   simp only [div_eq_mul_inv] at lower middle upper last ⊢
   linarith only [lower,middle,upper,last]
 

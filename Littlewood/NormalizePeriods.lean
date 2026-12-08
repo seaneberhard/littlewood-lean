@@ -25,7 +25,7 @@ theorem normalize_periods (S : Finset ℤ) (hs : 1 < S.card) :
   have hH : zmultiples (l:ℤ) = H := (Int.zmultiples_natAbs d).trans hd
   have hdvd (w : ℤ) (hw : w ∈ W) : (l:ℤ) ∣ w := Int.mem_zmultiples_iff.mp (hH.symm ▸ (AddSubgroup.subset_closure hw : w ∈ H))
   have hl : 0 < l := by
-    obtain ⟨s,hs',hne⟩ := exists_ne_of_one_lt_card hs a
+    obtain ⟨s,hs',hne⟩ := Finset.exists_mem_ne hs a
     have hv := hdvd (s-a) (mem_image_of_mem _ hs')
     by_contra! h; have : l = 0 := Nat.eq_zero_of_le_zero h
     simp [this,sub_ne_zero.mpr hne] at hv
@@ -46,7 +46,7 @@ theorem normalize_periods (S : Finset ℤ) (hs : 1 < S.card) :
     rw [hrepr,card_image_of_injective _ (fun i j h => mul_right_cancel₀ hlz.ne' (add_left_cancel h))]
   let m := E.max' ⟨0,h0⟩
   have hm : 0 < m := by
-    obtain ⟨e,he,hne⟩ := exists_ne_of_one_lt_card (hcard.symm ▸ hs) (0:ℤ)
+    obtain ⟨e,he,hne⟩ := Finset.exists_mem_ne (hcard.symm ▸ hs) (0:ℤ)
     exact (lt_of_le_of_ne (enonneg e he) hne.symm).trans_le (le_max' _ _ he)
   let M := m.toNat
   have hMz : (M:ℤ) = m := Int.toNat_of_nonneg hm.le
@@ -61,8 +61,8 @@ theorem normalize_periods (S : Finset ℤ) (hs : 1 < S.card) :
     obtain ⟨e,he,hv⟩ := sub hin
     change e*(l:ℤ) = (l:ℤ) at hv
     have : e = 1 := mul_right_cancel₀ hlz.ne' (hv.trans (one_mul _).symm)
-    apply top_unique; rw [← AddSubgroup.closure_singleton_int_one_eq_top]
-    exact (AddSubgroup.closure_le _).mpr (Set.singleton_subset_iff.mpr (this ▸ he))
+    apply top_unique; rw [← Int.zmultiples_one]
+    exact AddSubgroup.zmultiples_le.mpr (this ▸ he)
   refine ⟨a,l,M,E,hl,hM,h0,hMz.symm ▸ E.max'_mem _,fun e he => mem_Icc.mpr ⟨enonneg e he,hMz.symm ▸ le_max' _ _ he⟩,hrepr,hcard,?_⟩
   rw [reducePeriods,Finset.coe_image,← AddMonoidHom.map_closure,inorm]
   exact AddSubgroup.map_top_of_surjective _ ZMod.intCast_surjective

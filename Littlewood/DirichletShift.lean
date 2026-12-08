@@ -53,7 +53,7 @@ private theorem den_drift {N M : ℕ} (hn : 0<N) (hnm : N ≤ M) {s : ℝ} (hs :
     rw [sub_sub_sub_cancel_right] at h
     exact h.trans ((wave_chord_le ..).trans_eq (by rw [abs_of_nonpos (sub_nonpos.mpr hsd)]; ring))
   have lin := den_lower (hn.trans_le hnm) hs (hhalf.trans (by linarith only [nm]))
-  have mul : (N:ℝ)*(s/N-s/M)=((M:ℝ)-N)*(s/M) := by field_simp; ring
+  have mul : (N:ℝ)*(s/N-s/M)=((M:ℝ)-N)*(s/M) := by field_simp
   have scl : 4*(s/M) ≤ c M := (div_le_div_of_nonneg_right lin m.le).trans_eq (by dsimp only [den,c]; field_simp)
     |> le_trans (by rw [mul_div_assoc])
   have hh : (N:ℝ)*|c M-c N| ≤ ((M:ℝ)-N)*(2*c M) := by
@@ -139,7 +139,7 @@ private theorem shift_nat_limit (j : ℕ) :
     Tendsto (fun n : ℕ => fourierL1 (interval (n+j))-fourierL1 (interval n)) atTop (𝓝 0) := by
   let C := sharpConstant*(1+log 2)+6
   have hlog : Tendsto (fun n : ℕ => log (n:ℝ)/n) atTop (𝓝 0) := by
-    simpa using (tendsto_pow_log_div_mul_add_atTop 1 0 1 one_ne_zero).comp (tendsto_natCast_atTop_atTop (R := ℝ))
+    simpa [Function.comp_def] using (tendsto_pow_log_div_mul_add_atTop 1 0 1 one_ne_zero).comp (tendsto_natCast_atTop_atTop (R := ℝ))
   have hinv : Tendsto (fun n : ℕ => (n:ℝ)⁻¹) atTop (𝓝 0) := tendsto_inv_atTop_zero.comp (tendsto_natCast_atTop_atTop (R := ℝ))
   have hlim : Tendsto (fun n : ℕ => 3*j*(sharpConstant*(log (n:ℝ)/n)+C*(n:ℝ)⁻¹)+j*(n:ℝ)⁻¹) atTop (𝓝 0) := by
     simpa using ((hlog.const_mul sharpConstant).add (hinv.const_mul C) |>.const_mul (3*(j:ℝ))).add (hinv.const_mul (j:ℝ))
@@ -163,7 +163,7 @@ private theorem shift_nat_limit (j : ℕ) :
 theorem dirichlet_fixed_shift (j : ℤ) :
     Tendsto (fun n : ℕ => fourierL1 (interval (((n:ℤ)+j).toNat))-fourierL1 (interval n)) atTop (𝓝 0) := by
   cases j with
-  | ofNat j => simpa using shift_nat_limit j
+  | ofNat j => simpa only [Int.ofNat_eq_natCast,← Nat.cast_add,Int.toNat_natCast] using shift_nat_limit j
   | negSucc j =>
     have ht : Tendsto (fun n : ℕ => n-(j+1)) atTop atTop := tendsto_atTop.mpr (fun b => (eventually_ge_atTop (b+j+1)).mono (fun n hn => by omega))
     have h := ((shift_nat_limit (j+1)).comp ht).neg

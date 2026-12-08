@@ -52,7 +52,7 @@ theorem indices_eq_product (p : ℕ) : D.lightIndices p = D.lightLabels ×ˢ (un
 theorem sum_heavyIndex {G : Type*} [AddCommMonoid G] (f : Fin D.k → G) :
     (∑ i, f (D.heavyIndex i)) = ∑ i ∈ D.heavy, f i := by
   have he := congrArg (fun S : Finset (Fin D.k) => ∑ i ∈ S, f i) (D.heavy.map_orderEmbOfFin_univ rfl)
-  simpa only [sum_map,heavyIndex] using he
+  simpa only [sum_map,heavyIndex,RelEmbedding.coe_toEmbedding] using he
 
 theorem signed_expansion {p : ℕ} (n) (h : Fin p → ℤ) (x : Torus) :
     (∑ a ∈ D.lightIndices p, D.signedPiece n a h x) +

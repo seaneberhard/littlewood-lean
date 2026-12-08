@@ -48,7 +48,7 @@ private theorem far_pairing (Q : ThickProgression) {ε Γ L M : ℝ} (hε : 0 < 
     rw [← he]; apply h.trans
     apply add_le_add_left; apply mul_le_mul _ (Real.sqrt_le_sqrt hu) (Real.sqrt_nonneg _) (Real.sqrt_nonneg _)
     apply Real.sqrt_le_sqrt
-    simpa [cellCost,A] using add_le_add_left (mul_le_mul_of_nonneg_left (ENNReal.toReal_lt_of_lt_ofReal hextra).le (sq_nonneg L)) A
+    simpa [cellCost,A,Measure.real] using add_le_add_left (mul_le_mul_of_nonneg_left (ENNReal.toReal_lt_of_lt_ofReal hextra).le (sq_nonneg L)) A
   have hc : Continuous (fun δ : ℝ => Real.sqrt (A+L^2*δ)*B+C) := by fun_prop
   have lim := (hc.continuousAt (x := 0)).tendsto.mono_left (nhdsWithin_le_nhds (s := Ioi (0:ℝ)))
   simpa only [mul_zero,add_zero] using ge_of_tendsto lim (Filter.mem_of_superset self_mem_nhdsWithin each)

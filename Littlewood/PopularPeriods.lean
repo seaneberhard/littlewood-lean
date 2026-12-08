@@ -16,7 +16,7 @@ def keptPoints (U : Finset ℤ) (s : ℤ) := U.filter (fun j => j-s ∈ U)
 
 private theorem kept_add_lost (U : Finset ℤ) (s : ℤ) :
     (keptPoints U s).card+(lostPoints U s).card = U.card :=
-  U.filter_card_add_filter_neg_card_eq_card _
+  U.card_filter_add_card_filter_not _
 
 theorem lostPoints_neg (U : Finset ℤ) (s : ℤ) : (lostPoints U (-s)).card = (lostPoints U s).card := by
   have e : (keptPoints U (-s)).card = (keptPoints U s).card := by

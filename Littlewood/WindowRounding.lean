@@ -79,7 +79,7 @@ theorem window_layer_error (A : Finset ℤ) (q h k : ℕ) (hk₁ : h ≤ k) (hk�
   have H₁ := sum_le_sum pt
   simp only [sum_const,nsmul_eq_mul] at H₁; rw [sum_comm] at H₁
   have H₂ (i : ℕ) : (∑ x ∈ D, if x ∈ F i then (1:ℕ) else 0) ≤ (F i).card := by
-    rw [← sum_filter]; simpa only [sum_const,nsmul_eq_mul,mul_one] using
+    rw [← sum_filter]; simpa only [sum_const,nsmul_eq_mul,mul_one,Nat.cast_id] using
       (card_le_card (show D.filter (· ∈ F i) ⊆ F i from fun _ h => (mem_filter.mp h).2))
   rw [mul_comm]; exact H₁.trans (sum_le_sum fun i _ => H₂ i)
 

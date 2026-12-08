@@ -70,12 +70,12 @@ private theorem density_window_transfer (A : Finset ℤ) (g : Torus → ℂ) (hg
   have hi : IntegrableOn (circleDensity g) (Icc x y) volume :=
     IntegrableOn.mono_set (μ := volume) (s := Icc x y) (t := Ioi 0) (f := circleDensity g) hall hsub
   have invI : IntegrableOn (fun s : ℝ => s⁻¹) (Icc x y) :=
-    (continuousOn_id.inv₀ (fun s hs => (hx₀.trans_le hs.1).ne')).integrableOn_Icc
+    (continuousOn_id.inv₀ (fun s (hs : s ∈ Icc x y) => (hx₀.trans_le hs.1).ne')).integrableOn_Icc
   have point (s : ℝ) (hs : s ∈ Icc x y) : density A s ≤ 2*circleDensity g s+2*s⁻¹ := by
     have hp := hx₀.trans_le hs.1
     apply (density_perturbation A g hg hm hp).trans; apply add_le_add_right
     exact (mul_le_mul_of_nonneg_left (error.trans hs.1) (by positivity : 0 ≤ 2/s^2)).trans_eq
-      (by field_simp; ring)
+      (by field_simp)
   have dI : IntegrableOn (density A) (Icc x y) :=
     IntegrableOn.mono_set (μ := volume) (s := Icc x y) (t := Ioi 0) (f := density A) (density_integrable A) hsub
   have h := setIntegral_mono_on (μ := volume) (s := Icc x y) (f := density A)
@@ -83,7 +83,7 @@ private theorem density_window_transfer (A : Finset ℤ) (g : Torus → ℂ) (hg
   rw [integral_add (hi.const_mul 2) (invI.const_mul 2),integral_const_mul,integral_const_mul] at h
   have ilog : (∫ s in Icc x y,s⁻¹)=log y-log x := by
     rw [integral_Icc_eq_integral_Ioc,← intervalIntegral.integral_of_le hxy.le,integral_inv,log_div (hx₀.trans hxy).ne' hx₀.ne']
-    rw [uIcc_of_le hxy.le]; exact fun hh => (not_le_of_lt hx₀) hh.1
+    rw [uIcc_of_le hxy.le]; exact fun hh => (not_le_of_gt hx₀) hh.1
   rw [ilog] at h
   linarith only [h,localFit]
 

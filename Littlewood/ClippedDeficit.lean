@@ -32,7 +32,7 @@ theorem softRemainder_dist {r : ℝ} (hr : 0 ≤ r) (z : ℂ) : ‖z-softRemaind
 
 private theorem clipped_integrable {f : Torus → ℂ} (hf : MemLp f 2 torusHaar) {r : ℝ} (hr : 0 ≤ r) :
     Integrable (fun x => min ‖f x‖ r) torusHaar := by
-  apply (hf.integrable (by norm_num)).norm.mono' ((hf.1.aemeasurable.norm.min aemeasurable_const).aestronglyMeasurable)
+  apply (hf.integrable (by norm_num)).norm.mono' ((hf.aestronglyMeasurable.aemeasurable.norm.min aemeasurable_const).aestronglyMeasurable)
   exact Filter.Eventually.of_forall (fun x => by rw [Real.norm_eq_abs,abs_of_nonneg (le_min (norm_nonneg _) hr)]; exact min_le_left ..)
 
 theorem softRemainder_properties (f : Torus → ℂ) (hf : MemLp f 2 torusHaar) {r : ℝ} (hr : 0 ≤ r) :
@@ -42,8 +42,8 @@ theorem softRemainder_properties (f : Torus → ℂ) (hf : MemLp f 2 torusHaar) 
     (∫ x, ‖f x-g x‖^2 ∂torusHaar) ≤ r*clippedMass f r := by
   intro g
   have hm : AEStronglyMeasurable g torusHaar :=
-    (aemeasurable_const.sub ((hf.1.aemeasurable.norm.min aemeasurable_const).div hf.1.aemeasurable.norm)).smul
-      hf.1.aemeasurable |>.aestronglyMeasurable
+    (aemeasurable_const.sub ((hf.aestronglyMeasurable.aemeasurable.norm.min aemeasurable_const).div hf.aestronglyMeasurable.aemeasurable.norm)).smul
+      hf.aestronglyMeasurable.aemeasurable |>.aestronglyMeasurable
   have hg : MemLp g 2 torusHaar := hf.norm.mono' hm (Filter.Eventually.of_forall (fun x => by
     change ‖softRemainder r (f x)‖ ≤ ‖f x‖; rw [softRemainder_norm hr]; exact sub_le_self _ (le_min (norm_nonneg _) hr)))
   have ci := clipped_integrable hf hr
@@ -62,6 +62,7 @@ def LocalDeficitBound (A : Finset ℤ) (D t : ℝ) : Prop :=
     sharpConstant*log ((A.card:ℝ)/u)-D ≤ ∫ x,‖g x‖ ∂torusHaar
 
 /-- A bound on excess mass controls all truncated first moments. -/
+set_option maxHeartbeats 750000 in
 theorem clippedMass_of_excess (A : Finset ℤ) (hA : A.Nonempty) (f : Torus → ℂ) (hf : MemLp f 2 torusHaar)
     {D t S : ℝ} (ht : 0<t) (he : (∫ x, ‖positiveSum A x-f x‖^2 ∂torusHaar) ≤ t)
     (bad : (∫ x, ‖f x‖ ∂torusHaar) ≤ sharpConstant*log ((A.card:ℝ)/t)-D+S)

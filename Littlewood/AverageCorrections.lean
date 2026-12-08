@@ -67,7 +67,7 @@ theorem average_corrections (a : Coefficients) (q H B : ℕ) (hH : 0 < H) (hB : 
     simp only [sum_const,nsmul_eq_mul] at h; linarith
   · intro x hx; by_contra! h
     have hn : x ∈ E.support := by
-      by_contra h'; have hz : r x = 0 := by simp [r,Finsupp.not_mem_support_iff.mp h']
+      by_contra h'; have hz : r x = 0 := by simp [r,Finsupp.notMem_support_iff.mp h']
       rw [hz,abs_zero] at h; linarith
     exact hx (mem_filter.mpr ⟨hn,h⟩)
   · intro x
@@ -87,9 +87,9 @@ theorem average_corrections (a : Coefficients) (q H B : ℕ) (hH : 0 < H) (hB : 
       rw [show ((value R x:ℝ)/H-value T x/B)*(H*B) = -(H*value T x-B*value R x) by field_simp; ring,abs_neg,abs_of_pos (mul_pos hHp hBp)]
       calc
         _ ≤ (I.card:ℝ)*H := he
-        _ = _ := by field_simp; ring
+        _ = _ := by field_simp
     have hr' : (a x:ℝ)-latticeAverage a q H x-(value R x:ℝ)/H = r x := by
-      dsimp only [latticeAverage,r]; rw [ER]; push_cast; field_simp; ring
+      dsimp only [latticeAverage,r]; rw [ER]; push_cast; field_simp
     have eq : (a x:ℝ)-latticeAverage a q H x-(value T x:ℝ)/B = r x+((value R x:ℝ)/H-(value T x:ℝ)/B) := by rw [← hr']; ring
     rw [eq]; exact (abs_add_le ..).trans (add_le_add_right hfrac _)
 

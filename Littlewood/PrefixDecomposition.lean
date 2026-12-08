@@ -14,7 +14,7 @@ namespace Littlewood
 
 theorem multiplier_L2 (H : List ℤ) {f : Torus → ℂ} (hf : MemLp f 2 torusHaar) :
     MemLp (fun x => multiplier H x*f x) 2 torusHaar := by
-  apply hf.of_le_mul ((multiplier H).continuous.aestronglyMeasurable.mul hf.1) (c := (2:ℝ)^H.length)
+  apply hf.of_le_mul ((multiplier H).continuous.aestronglyMeasurable.mul hf.aestronglyMeasurable) (c := (2:ℝ)^H.length)
   exact ae_of_all _ fun x => (norm_mul ..).le.trans (mul_le_mul_of_nonneg_right (multiplier_bound H x) (norm_nonneg _))
 
 theorem prefixSpectrum_add {f g : Torus → ℂ} (hf : MemLp f 2 torusHaar) (hg : MemLp g 2 torusHaar) (m : ℤ) :
@@ -100,7 +100,8 @@ theorem signed_prefix_fit {p : ℕ} (n : ℕ) (h : Fin p → ℤ) (m : ℤ) (X :
   let W := ∑ i, prefixSpectrum (G i) (hG i) m
   have decomp : V+Z+W = prefixSpectrum total htotal m := by
     have eq : (∑ a ∈ D.lightIndices p, F a)+res+(∑ i, G i) = total := by
-      funext x; simp only [Pi.add_apply,sum_apply]; exact D.signed_expansion n h x
+      funext x
+      simpa only [F,G,res,total,H,Pi.add_apply,Finset.sum_apply] using D.signed_expansion n h x
     dsimp only [V,Z,W]
     rw [← prefixSpectrum_sum,← prefixSpectrum_sum,← prefixSpectrum_add,← prefixSpectrum_add]
     congr 1

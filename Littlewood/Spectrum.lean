@@ -63,9 +63,9 @@ theorem positiveSum_differences (A : Finset ℤ) (H : List ℤ) (x : Torus) :
   have hout (n) (hn : n ∉ diffFrequencies A H) : fourierCoeff (f : Torus → ℂ) n = 0 := by
     rw [coeff,diff_zero_outside A H hn,Int.cast_zero]
   have hsum := has_pointwise_sum_fourier_series_of_summable (summable_of_ne_finset_zero hout) x
-  have hfin := hasSum_sum_of_ne_finset_zero (s := diffFrequencies A H)
+  have hfin := hasSum_sum_of_ne_finset_zero (L := SummationFilter.unconditional ℤ) (s := diffFrequencies A H)
     (f := fun n => fourierCoeff (f : Torus → ℂ) n • fourier n x)
     (fun n hn => by rw [hout n hn,zero_smul])
-  simpa only [trigPoly_apply,coeff,smul_eq_mul] using hsum.unique hfin
+  simpa only [trigPoly_apply,coeff,f,ContinuousMap.mul_apply,smul_eq_mul] using hsum.unique hfin
 
 end Littlewood

@@ -20,7 +20,7 @@ theorem shift_pairing_bound {S V : Set Torus} (hV : MeasurableSet V) (hv : 0 < t
       (δ*L^2) * ∫ y in S, ‖ψ y‖^2 ∂torusHaar := by
   let a (y : Torus) := conj (φ y)*ψ y
   have hm : AEStronglyMeasurable a torusHaar :=
-    (Complex.continuous_conj.comp_aestronglyMeasurable hφ).mul hψ.1
+    (Complex.continuous_conj.comp_aestronglyMeasurable hφ).mul hψ.aestronglyMeasurable
   have hnorm (y : Torus) : ‖a y‖ ≤ L*‖ψ y‖ := by
     simpa [a,norm_mul] using mul_le_mul_of_nonneg_right (hL y) (norm_nonneg (ψ y))
   have ha : MemLp a 2 torusHaar := hψ.of_le_mul hm (ae_of_all _ hnorm)

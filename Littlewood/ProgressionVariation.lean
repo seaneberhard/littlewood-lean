@@ -13,7 +13,7 @@ namespace Littlewood
 theorem coeffVariation_partial (a : Coefficients) (X : Finset ℤ) :
     (∑ x ∈ X, (a x).natAbs) ≤ coeffVariation a := by
   have e := sum_subset (f := fun x => (a x).natAbs) (subset_union_left (s₁ := a.support) (s₂ := X))
-    (fun _ _ h => by simp [Finsupp.not_mem_support_iff.mp h])
+    (fun _ _ h => by simp [Finsupp.notMem_support_iff.mp h])
   exact (sum_le_sum_of_subset (subset_union_right (s₁ := a.support) (s₂ := X))).trans_eq e.symm
 
 theorem coeffVariation_add_le (a b : Coefficients) :

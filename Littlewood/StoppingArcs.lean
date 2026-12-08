@@ -10,7 +10,7 @@ open MeasureTheory Set
 open scoped Pointwise
 namespace Littlewood
 
-private def cellCoord (x : Torus) : ℝ := (AddCircle.measurableEquivIoc (1:ℝ) 0 x).val
+def cellCoord (x : Torus) : ℝ := (AddCircle.measurableEquivIoc (1:ℝ) 0 x).val
 
 def circleCell (a b : ℝ) : Set Torus := cellCoord ⁻¹' Ioc a b
 
@@ -19,7 +19,7 @@ theorem circleCell_measurable (a b : ℝ) : MeasurableSet (circleCell a b) :=
 
 theorem circleCell_univ : circleCell 0 1 = univ := by
   apply eq_univ_of_forall; intro x
-  simpa [circleCell,cellCoord] using (AddCircle.equivIoc (1:ℝ) 0 x).property
+  simpa [circleCell,cellCoord] using (AddCircle.measurableEquivIoc (1:ℝ) 0 x).property
 
 theorem circleCell_volume {a b : ℝ} (ha : 0 ≤ a) (hab : a ≤ b) (hb : b ≤ 1) :
     torusHaar.real (circleCell a b) = b-a := by
@@ -100,7 +100,7 @@ theorem dense_cell_enlargement (Q : ThickProgression) {a b ε Γ : ℝ} (ha : 0 
     exact min_le_right _ _
   have hsmall := mul_le_mul_of_nonneg_left hsize (div_nonneg hε.le hpos.le)
   rw [circleCell_volume ha hab.le hb] at hdense
-  have hh : (ε/Γ)*(2*R) = ε*(b-a) := by dsimp [R]; field_simp; ring
+  have hh : (ε/Γ)*(2*R) = ε*(b-a) := by dsimp [R]; field_simp
   rw [hh] at hsmall
   have HD := (hsmall.trans_lt hdense).trans_le (measureReal_mono (inter_subset_inter_right _ hs))
   rw [ball_eq_closedArc] at HD ⊢

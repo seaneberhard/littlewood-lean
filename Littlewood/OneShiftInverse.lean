@@ -132,7 +132,7 @@ theorem smallDifferencesInverse_one : SmallDifferencesInverse 1 := by
   rw [← hm.measureReal_preimage (Set.to_countable S).measurableSet.nullMeasurableSet]
   have he (h : Fin 1 → ℤ) : diffEnergy A (List.ofFn h) = shiftEnergy (indicator A) A (h 0) := by
     simp [List.ofFn_succ,diffEnergy,diffFrequencies,differences,shiftEnergy]
-  simpa only [he] using hgood
+  simpa only [he,Set.preimage_setOf_eq,S] using hgood
 
 theorem smallDifferencesInverse_zero : SmallDifferencesInverse 0 := by
   intro L _; refine ⟨1,0,?_⟩

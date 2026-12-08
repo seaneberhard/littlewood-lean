@@ -36,7 +36,7 @@ theorem approximate_periods {c Λ : ℝ} (hc : 0 < c) (hΛ : 0 < Λ) :
       intro s h
       have hmiss := (lostPoints_le_difference hv s).trans (hper s h)
       have hhit : (keptPoints U s).Nonempty := by
-        have he := U.filter_card_add_filter_neg_card_eq_card (fun j => j-s ∈ U)
+        have he := U.card_filter_add_card_filter_not (fun j => j-s ∈ U)
         change (keptPoints U s).card+(lostPoints U s).card = U.card at he
         by_contra hn; rw [not_nonempty_iff_eq_empty.mp hn,card_empty,zero_add] at he
         rw [he] at hmiss; linarith

@@ -67,7 +67,7 @@ theorem dense_leaf_pairing {I : Set Torus} (hI : MeasurableSet I) (hv : 0 < toru
     rw [show B = _ from rfl,integral_indicator hI,integral_sub hi.integrableOn (integrable_const _),setIntegral_const,Complex.real_smul]
     change _ - (v:ℂ)*((∫ y in I, f y ∂torusHaar)/(v:ℂ)) = 0
     have hv' : (v:ℂ) ≠ 0 := by exact_mod_cast hv.ne'
-    field_simp
+    field_simp [hv'] <;> ring
   have hl1 : (∫ y, ‖B y‖ ∂torusHaar) ≤ 2*arcMass f I := by
     have he : (fun y => ‖B y‖) = I.indicator (fun y => ‖f y-z‖) := by
       funext y; by_cases hy : y ∈ I <;> simp [B,hy]
@@ -80,7 +80,7 @@ theorem dense_leaf_pairing {I : Set Torus} (hI : MeasurableSet I) (hv : 0 < toru
     hd.le hM hB hg hzero ((support_indicator_subset ..).trans hs) hgfar hbound
   have htail : ‖∫ x, ⟪B x,u x⟫_ℂ ∂torusHaar‖ ≤ (16*Real.pi/Γ*M)*arcMass f I := by
     apply hsharp.trans
-    rw [show 8*Real.pi*d/(Γ*d) = 8*Real.pi/Γ by field_simp; ring]
+    rw [show 8*Real.pi*d/(Γ*d) = 8*Real.pi/Γ by field_simp]
     have hΓpos : 0 < Γ := by linarith
     apply (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hl1 (show 0 ≤ 8*Real.pi/Γ by positivity)) hM).trans_eq
     ring

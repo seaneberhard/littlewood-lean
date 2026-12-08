@@ -29,7 +29,7 @@ theorem dampedRemainder_energy {Y : Torus → ℂ} (hY : MemLp Y 2 torusHaar) (q
     by_cases hx : x ∈ covered qs <;> simp [dampedRemainder,remainder,S,hx]
   have hp (x : Torus) : ‖multiplier H x‖ ≤ (2:ℝ)^p := (multiplier_bound H x).trans (pow_le_pow_right₀ (by norm_num) hlen)
   have hm : MemLp (fun x => multiplier H x*Y x) 2 torusHaar :=
-    hY.of_le_mul ((multiplier H).continuous.aestronglyMeasurable.mul hY.1) (c := (2:ℝ)^p)
+    hY.of_le_mul ((multiplier H).continuous.aestronglyMeasurable.mul hY.aestronglyMeasurable) (c := (2:ℝ)^p)
       (ae_of_all _ fun x => by rw [norm_mul]; exact mul_le_mul_of_nonneg_right (hp x) (norm_nonneg _))
   simp only [arcEnergy,e,setIntegral_indicator hs]
   change (∫ x in I \ covered qs, ‖multiplier H x*Y x‖^2 ∂torusHaar) ≤ _

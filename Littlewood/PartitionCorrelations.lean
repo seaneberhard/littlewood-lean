@@ -35,7 +35,7 @@ theorem piece_energy (n i) : (∫ x, ‖D.piece n i x‖^2 ∂torusHaar) ≤ 40*
 theorem heavy_fixed {i : Fin D.k} (hl : 1 < l) (hi : i ∈ D.heavy) : D.c i = i := by
   by_contra h
   have empty : classPatch (D.Q 0) D.c i = ∅ := by
-    apply Set.eq_empty_iff_forall_not_mem.mpr
+    apply Set.eq_empty_iff_forall_notMem.mpr
     intro x hx
     obtain ⟨j,hj,_⟩ := Set.mem_iUnion₂.mp hx
     exact h (hj ▸ D.idempotent j)
@@ -56,7 +56,7 @@ theorem heavy_energy (n : ℕ) :
   have h := Finset.sum_le_sum_of_subset_of_nonneg (s := Finset.univ.map e) (t := Finset.univ)
     (f := fun i => ∫ x, ‖D.piece n i x‖^2 ∂torusHaar) (Finset.subset_univ _)
     (fun i _ _ => integral_nonneg (fun _ => sq_nonneg _))
-  simpa only [Finset.sum_map] using h
+  simpa only [Finset.sum_map,e,heavyIndex,piece,RelEmbedding.coe_toEmbedding] using h
 
 /-- The heavy damping bound and retention of integer energy for the
 actual heavy components and the same product law. -/

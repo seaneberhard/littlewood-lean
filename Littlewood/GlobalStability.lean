@@ -36,7 +36,7 @@ theorem stableProgressionLower_proved : ∃ γ : ℝ,0<γ ∧ StableProgressionL
     rw [max_eq_left a,max_eq_left b,mul_zero,mul_zero]
     exact (by linarith only [hD,addCost] : 0+0-(D+γ*log K) ≤ 0).trans (integral_nonneg fun _ => norm_nonneg _)
   obtain ⟨I,w,hw,hcard,split,mass⟩ := cert A P f t hf hP ht he hfA (lt_of_not_ge small)
-  let Q := subProgressions (fun i : Fin P.length => P[i])
+  let Q := subProgressions (fun i : Fin P.length => (P.get i))
   let n (i : Finset (Fin P.length)) := ((activeSupport (Q i)).card:ℝ)
   let R := ((signedDistance (Q w)):ℝ)
   let S := ∑ i ∈ I.erase w,max 0 (log (n i/t))

@@ -44,8 +44,8 @@ theorem half_line_localization_ae (Q : ThickProgression) {ε Γ L M : ℝ} (hε 
 
 private theorem linfty_bound (f : Lp ℂ ∞ torusHaar) : ∀ᵐ x ∂torusHaar, ‖f x‖ ≤ ‖f‖ := by
   filter_upwards [enorm_ae_le_eLpNormEssSup (⇑f) torusHaar] with x hx
-  have he := ENNReal.toReal_mono (by simpa only [← eLpNorm_exponent_top] using Lp.eLpNorm_ne_top f) hx
-  simpa [Lp.norm_def,eLpNorm_exponent_top] using he
+  have he := ENNReal.toReal_mono (by simpa only [← eLpNorm_exponent_top (Lp.memLp f).aestronglyMeasurable] using Lp.eLpNorm_ne_top f) hx
+  simpa [Lp.norm_def,eLpNorm_exponent_top (Lp.memLp f).aestronglyMeasurable] using he
 
 /-- The test norms in this version are the essential supremum norms in L∞. -/
 theorem linfty_half_line_localization (Q : ThickProgression) {ε Γ : ℝ} (hε : 0 < ε) (hε' : ε ≤ 1/2)

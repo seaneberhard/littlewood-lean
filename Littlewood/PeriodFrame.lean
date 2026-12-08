@@ -23,7 +23,7 @@ theorem progression_overlap_frame (μ : Measure ℤ) [IsProbabilityMeasure μ] (
   have hn : 0 < (N:ℝ) := by by_contra! h; nlinarith only [mul_nonpos_of_nonpos_of_nonneg h hr.le,hN]
   let δ := r/(2*N)
   have hδ : 0 < δ := div_pos hr (by positivity)
-  have hd : (N:ℝ)*δ = r/2 := by dsimp [δ]; field_simp; ring
+  have hd : (N:ℝ)*δ = r/2 := by dsimp [δ]; field_simp
   by_contra hno
   push_neg at hno
   have gen (n : ℕ) (h : n ≤ N) : ∃ F : Finset AP, (F : Set AP) ⊆ E ∧ F.card = n ∧ n*(r/2) ≤ μ.real (frameUnion F) := by

@@ -1,6 +1,7 @@
 module
 
 public import Littlewood.Relations
+public import Mathlib.LinearAlgebra.FreeModule.PID
 
 @[expose] public section
 

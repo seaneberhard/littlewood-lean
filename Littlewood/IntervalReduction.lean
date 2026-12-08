@@ -20,7 +20,7 @@ private theorem cast_liftResidue {q : ℕ} (b : ZMod q) [NeZero q] (y : ℤ) : (
 
 theorem liftResidue_div (q : ℕ) [NeZero q] (x : ℤ) :
     liftResidue (x:ZMod q) (x/(q:ℤ))=x := by
-  rw [liftResidue,ZMod.val_intCast,Int.emod_add_ediv]
+  rw [liftResidue,ZMod.val_intCast,Int.emod_add_mul_ediv]
 
 def unitTerm (u : Term) (q : ℕ) : Term := ⟨u.positive,⟨u.progression.first/(q:ℤ),1,by decide,u.progression.length⟩⟩
 
@@ -43,7 +43,7 @@ theorem term_fibre_value {q : ℕ} [NeZero q] (u : Term) (hs : u.progression.ste
       rw [eq,e]; congr 1; simpa [unitTerm] using he
   change (if u.positive then (1:ℤ) else -1)*indicator _ _=_
   by_cases h : a=b <;> by_cases hy : y ∈ (unitTerm u q).progression.points <;>
-    simp only [Term.value,unitTerm,indicator,mem,h,hy,true_and,false_and,if_true,if_false,mul_zero,a] at *
+    simp only [Term.value,unitTerm,indicator,mem,h,hy,true_and,false_and,if_true,if_false,mul_zero,a] at * <;> rfl
 
 private def residueTerms (P : ProgressionSum) {q : ℕ} (b : ZMod q) :=
   subProgressions (fun i : Fin P.length => unitTerm (P.get i) q) (univ.filter (fun i => ((P.get i).progression.first:ZMod q)=b))

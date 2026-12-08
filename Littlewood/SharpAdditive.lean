@@ -75,7 +75,7 @@ theorem sharp_additive_lower (gr : PrimeGreenRuzsa) :
   intro A f t hA hf ht err
   generalize hk : ⌊(A.card:ℝ)/t⌋₊=k
   induction k using Nat.strong_induction_on generalizing f t with
-  | h k ih =>
+  | ind k ih =>
     have ht₀ := zero_lt_one.trans_le ht
     have npos : (0:ℝ)<A.card := by exact_mod_cast Finset.card_pos.mpr hA
     by_cases small : (A.card:ℝ)/t ≤ 2

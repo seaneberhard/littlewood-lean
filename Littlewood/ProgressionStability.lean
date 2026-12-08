@@ -47,7 +47,7 @@ private theorem log_distance_at_scale {r t T : ℝ} (hr : 0 ≤ r) (ht : 0<t) (h
     exact h.trans (le_add_of_nonneg_right (le_max_left ..))
   have rp := hp.trans (lt_of_not_ge small)
   have h := log_le_log h₂ (by linarith only [hratio,div_le_div_of_nonneg_right (le_of_not_ge small) ht.le] : 1+r/t ≤ 2*(r/t))
-  rw [show 2*(r/t)=(2*(T/t))*(r/T) by field_simp; ring,log_mul (by positivity) (div_pos rp hp).ne',log_mul (by norm_num) (div_pos hp ht).ne'] at h
+  rw [show 2*(r/t)=(2*(T/t))*(r/T) by field_simp,log_mul (by positivity) (div_pos rp hp).ne',log_mul (by norm_num) (div_pos hp ht).ne'] at h
   exact h.trans (add_le_add_right (le_max_right ..) _)
 
 /-- Theorem 4.5 follows from the stability term of Proposition 2.27. -/
@@ -107,7 +107,7 @@ theorem short_progression_distance (A : Finset ℤ) :
   have v : q.points \ A ⊆ A ∆ q.points := fun x hx => mem_symmDiff.mpr (Or.inr (mem_sdiff.mp hx))
   have hl := (le_card_sdiff A q.points).trans (card_le_card v)
   have hn := (card_le_card u).trans (card_union_le ..)
-  rw [card_sdiff sub,q.card_points,p.card_points,hq] at hn
+  rw [card_sdiff_of_subset sub,q.card_points,p.card_points,hq] at hn
   rw [q.card_points,hq] at hl
   refine ⟨p,min_le_left ..,?_⟩
   change _ ≤ _ + (q.length-min A.card q.length) at hn

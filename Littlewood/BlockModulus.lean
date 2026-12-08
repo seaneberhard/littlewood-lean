@@ -13,14 +13,14 @@ namespace Littlewood
 
 theorem variation_translate (a : Coefficients) (s : ℤ) :
     coeffVariation (a.embDomain (Equiv.addRight s).toEmbedding) = coeffVariation a := by
-  simp only [coeffVariation,Finsupp.support_embDomain,sum_map,Finsupp.embDomain_apply]
+  simp only [coeffVariation,Finsupp.support_embDomain,sum_map,Finsupp.embDomain_apply_self]
 
 theorem variation_sum_shifts (a : Coefficients) (s t : ℤ) :
     coeffVariation (coeffDiff (s+t) a) ≤ coeffVariation (coeffDiff s a)+coeffVariation (coeffDiff t a) := by
   let b := coeffDiff t a
   have e : coeffDiff (s+t) a = coeffDiff s a + b.embDomain (Equiv.addRight s).toEmbedding := by
     ext x
-    have H := Finsupp.embDomain_apply (Equiv.addRight s).toEmbedding b (x-s)
+    have H := Finsupp.embDomain_apply_self (Equiv.addRight s).toEmbedding b (x-s)
     change b.embDomain _ (x-s+s) = _ at H; rw [sub_add_cancel] at H
     simp [H,b,difference,sub_add_eq_sub_sub]
   rw [e]; exact (coeffVariation_add_le ..).trans_eq (by rw [variation_translate])
@@ -78,7 +78,7 @@ theorem block_modulus {ι : Type*} [DecidableEq ι] (I : Finset ι) (d : ι → 
     exact (h.trans H).trans (by nlinarith only [Nat.mul_le_mul_right (2*M) (card_le_card hE)])
   · intro x hx i hi
     have hz : x ∉ F i := fun h => hx (mem_biUnion.mpr ⟨i,hi,h⟩)
-    have e := Finsupp.not_mem_support_iff.mp hz
+    have e := Finsupp.notMem_support_iff.mp hz
     change coeffDiff (Q:ℤ) (f i) x = 0 at e
     simpa [f,termCoeffs,Term.value,difference,sub_eq_zero] using e
 

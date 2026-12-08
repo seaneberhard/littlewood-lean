@@ -53,7 +53,7 @@ theorem counterexample_windows (gr : PrimeGreenRuzsa) (hfail : ¬ OneScaleRecons
   let H := List.ofFn (h n)
   have hlen : H.length = D.heavy.card := List.length_ofFn
   obtain ⟨m,X,hX,hprev,hlo,hhi,heq,hcard⟩ := first_difference_cutoff ((A ∘ d) (D.σ n)) H
-    (by simpa only [hlen] using hscale) hn.1
+    (by simpa only [hlen,Function.comp_apply] using hscale) hn.1
   exact ⟨m,X,hX,hprev,heq.symm ▸ hlo,heq.symm ▸ hhi,hcard,
     by simpa only [hlen] using D.approximation n H m hhi,hn.2.1,
     by simpa only [hlen] using hrem H X hcard,hn.2.2⟩

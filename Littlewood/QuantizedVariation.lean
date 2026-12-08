@@ -57,11 +57,11 @@ theorem total_quantized_variation (a : Coefficients) (s : ℤ) {H : ℕ} (hH : 0
   have hs (u : ℕ) (hu : u ∈ range H) : (J u).support ⊆ d.support := by
     intro x hx; apply Classical.byContradiction; intro h
     have he : a x = a (x-s) := by
-      have hz := Finsupp.not_mem_support_iff.mp h
+      have hz := Finsupp.notMem_support_iff.mp h
       change coeffDiff s a x = 0 at hz; apply sub_eq_zero.mp; simpa only [coeffDiff_apply,difference] using hz
     exact Finsupp.mem_support_iff.mp hx (by simp [eq u hu,he])
   have ex (u : ℕ) (hu : u ∈ range H) : coeffVariation (J u) = ∑ x ∈ d.support, (J u x).natAbs := by
-    exact sum_subset (hs u hu) (fun x _ hx => by simp [Finsupp.not_mem_support_iff.mp hx])
+    exact sum_subset (hs u hu) (fun x _ hx => by simp [Finsupp.notMem_support_iff.mp hx])
   change (∑ u ∈ range H, coeffVariation (J u)) = _
   rw [sum_congr rfl ex,sum_comm]
   apply sum_congr rfl; intro x _
@@ -71,7 +71,7 @@ theorem total_quantized_variation (a : Coefficients) (s : ℤ) {H : ℕ} (hH : 0
 theorem quantized_error {H u : ℕ} (hu : u < H) (z : ℤ) :
     |((H:ℤ)*((z+u)/H)-z)| < H := by
   have hp : 0 < (H:ℤ) := by exact_mod_cast (show 0 < H by omega)
-  have he := Int.ediv_add_emod (z+(u:ℤ)) H
+  have he := Int.mul_ediv_add_emod (z+(u:ℤ)) H
   have h₁ := Int.emod_nonneg (z+(u:ℤ)) hp.ne'
   have h₂ := Int.emod_lt_of_pos (z+(u:ℤ)) hp
   rw [abs_lt]; omega

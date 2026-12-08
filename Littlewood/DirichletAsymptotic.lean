@@ -27,7 +27,7 @@ private theorem chord_comparison {x : ℝ} (hx : 0 ≤ x) (hx' : x ≤ 1/2) :
   rcases hx.eq_or_lt with rfl|hxp
   · simp [unitChord]
   have hy := mul_pos pi_pos hxp
-  have ht := (sin_gt_sub_cube hy (le_of_not_ge large)).le
+  have ht := (sin_gt_sub_cube hy).le
   have cube : (π*x)^3 ≤ (π*x)^2 := by nlinarith only [mul_le_mul_of_nonneg_right (le_of_not_ge large) (sq_nonneg (π*x))]
   have factor := mul_le_mul_of_nonneg_right pi_lt_four.le (by positivity : 0 ≤ π*x^2)
   nlinarith only [ht,hsin,cube,factor,mul_le_mul_of_nonneg_left hl hy.le, mul_nonneg (mul_nonneg pi_pos.le hx) hx]
