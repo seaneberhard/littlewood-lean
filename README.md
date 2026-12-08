@@ -4,7 +4,7 @@ This repository contains a partial Lean 4 formalization of Abdulaziz E. Alsalem�
 
 **Conjectures 1.1 and 1.2 are formalized in Lean 4.36.0.** `Littlewood.strongAsymptotic` proves the sharp asymptotic lower bound, and `Littlewood.inverseLittlewood` proves the inverse theorem. Both use a Lean proof of the prime-cyclic Green–Ruzsa input. The proof applies Gabriel Dahia’s formalization of Chang’s integer Freiman theorem to least representatives and reduces the resulting progression modulo the prime. [Main theorems](Littlewood/MainTheorems.lean) · [Prime-cyclic statement](Littlewood/PrimeGreenRuzsa.lean) · [Proof](Littlewood/GreenRuzsaProof.lean) · [Dahia’s theorem](https://github.com/gdahia/ChangFreimanRuzsa/blob/dfa8b875201637ab9718569c180468a8fabf9eae/ChangFreimanRuzsa/Explicit.lean#L185)
 
-**Theorem 4.1 remains conditional.** `Littlewood.exactGap_of_positive_diagrams` proves it assuming that every noninterval diagram has strictly positive energy. The project proves several estimates towards Proposition 4.9. The outstanding estimates, the independent Roth discrepancy input for one application, and other omissions are listed below. [Remaining diagram estimates](#remaining-diagram-estimates) · [Other omissions](#other-omissions-and-variants)
+**Theorem 4.1 remains conditional.** `Littlewood.exactGap_of_positive_diagrams` proves it assuming that every noninterval diagram has strictly positive energy. The project proves Proposition 4.13 and reduces the remaining work to the simple-ray estimates, one equal-chord integral, and two single-scale bounds. The outstanding estimates, the independent Roth discrepancy input for one application, and other omissions are listed below. [Remaining diagram estimates](#remaining-diagram-estimates) · [Other omissions](#other-omissions-and-variants)
 
 ## Main results and their dependencies
 
@@ -15,10 +15,10 @@ The prime-cyclic Green–Ruzsa theorem places each nonempty set of doubling at m
 | Lean theorem | Conclusion | Mathematical inputs still needed |
 | --- | --- | --- |
 | [inverse_power_bound](Littlewood/InverseTheorem.lean#L100), [powerInverse_of_greenRuzsa](Littlewood/InverseTheorem.lean#L95) | Theorem 3.15. For K > 0 and 0 < η ≤ 1, a nonempty set with F(A) ≤ K log N admits at most m(K,η) signed terms, each of length ≤ N. The exceptional count is at most the squared error, which is at most N^η. | None. |
-| [inverseLittlewood](Littlewood/MainTheorems.lean#L13) | Conjecture 1.2 and Corollary 3.16. At most m(K) terms suffice with o(N) exceptions. Lean chooses m before the allowable exceptional proportion. | None. |
+| [inverseLittlewood](Littlewood/MainTheorems.lean#L15) | Conjecture 1.2 and Corollary 3.16. At most m(K) terms suffice with o(N) exceptions. Lean chooses m before the allowable exceptional proportion. | None. |
 | [inverse_boolean_approximation](Littlewood/InverseCorollaries.lean#L44), [inverse_dense_progression](Littlewood/InverseCorollaries.lean#L129) | Corollary 3.17(a–c). The approximant is an actual set whose indicator has at most 3^m signed terms. Some progression of length at most N meets A in at least (N−√N)/m points. Every dissociated subset B of that intersection satisfies 2^&#124;B&#124; ≤ (N+1)³. | None. |
 | [generalReconstruction_of_primeGreenRuzsa](Littlewood/GeneralReconstruction.lean#L91) | Theorem 3.1. Given B ≥ 1, choose ν ≥ 2. At any t ≥ ν, an L² function with squared Fourier fit at most t/ν and local maximal average at most B yields at most ν signed terms of length ≤ N and squared error ≤ νt. | None. |
-| [strongAsymptotic](Littlewood/MainTheorems.lean#L17) | Conjecture 1.1 and Corollary 4.4. For every ε > 0, F(A) ≥ (4/π² − ε) log N for all sufficiently large N. | None. |
+| [strongAsymptotic](Littlewood/MainTheorems.lean#L19) | Conjecture 1.1 and Corollary 4.4. For every ε > 0, F(A) ≥ (4/π² − ε) log N for all sufficiently large N. | None. |
 | [sharp_additive_lower](Littlewood/SharpAdditive.lean#L66), [strong_additive_of_primeGreenRuzsa](Littlewood/SharpAdditive.lean#L102) | Proposition 4.3. For any L² function within squared error t ≥ 1 of the exponential sum, its L¹ norm is at least (4/π²) log(N/t) − D, with one absolute D. In particular F(A) ≥ (4/π²) log N − D. | None. |
 | [inverse_colour_discrepancy](Littlewood/ColourDiscrepancy.lean#L59) | Proposition 3.23, upper bound. If a colouring has discrepancy at most CN^(1/4) on every subprogression of an ambient progression of length N, it has discrepancy at most (Cm+1)N^(1/4) on each eligible small-norm subset. | None. |
 | [small_norm_discrepancy_optimal](Littlewood/DiscrepancyOptimal.lean#L21) | Proposition 3.23, optimality. For K > 4/π², any α < 1/4 and any M, every sign colouring of a sufficiently large interval has a subprogression P with F(P) ≤ K log(card P) and discrepancy > MN^α. | `RothDiscrepancy`, Roth’s classical lower bound, is an explicit hypothesis of this application alone. |
@@ -29,25 +29,26 @@ The prime-cyclic Green–Ruzsa theorem places each nonempty set of doubling at m
 | [subsequential_torus_law](Littlewood/LimitTorus.lean#L120) | For any sequence of integer frequency vectors in a fixed finite dimension, one subsequence and one integral matrix realize the stabilized relations and give the weak limit of all continuous complex test integrals against a product of normalized Haar measures. | None. |
 | [DefectSequence.limit_excess](Littlewood/DefectLimit.lean#L46), [nonpositive_diagram_of_no_gap](Littlewood/DiagramEnergy.lean#L118) | From failure of the uniform gap, construct a sequence, its limit torus and a two-variable diagram of nonpositive energy. The proof justifies the singular limit (4.3), identifies both endpoint coordinates jointly as Haar, and projects away nonresonant frequencies by conditional Jensen. | None. The limit theorem applies to any such defect sequence. |
 | [Diagrams.Diagram.layer_energy](Littlewood/ExcessLayer.lean#L59) | The two-dimensional energy of Definition 4.8 has the absolutely convergent logarithmic layer representation (4.2), including at the pole of the interval model. | None. |
-| [exactGap_of_positive_diagrams](Littlewood/MainTheorems.lean#L21) | Theorem 4.1 follows from strict positivity at every individual noninterval diagram. The compactness argument, interval equality case and specialization to integer sets are proved. | Pointwise strict positivity for noninterval diagrams in Proposition 4.9. |
+| [exactGap_of_positive_diagrams](Littlewood/MainTheorems.lean#L23) | Theorem 4.1 follows from strict positivity at every individual noninterval diagram. The compactness argument, interval equality case and specialization to integer sets are proved. | Pointwise strict positivity for noninterval diagrams in Proposition 4.9. |
 | [Diagrams.uniform_diagram_gap](Littlewood/DiagramBounds.lean#L52), [Diagrams.exact_gap_of_scale_bounds](Littlewood/DiagramBounds.lean#L73) | A common positive energy gap for every noninterval diagram, and Theorem 4.1 for integer sets. The dichotomy uses the Newton polygon from Definition 4.12 and the actual low-scale and tail integrals. | Lemma 4.11 (simple rays), the low-scale bound in 4.14, and the wide bisection bound in 4.15. |
+| [exactGap_of_model_estimates](Littlewood/MainTheorems.lean) | Theorem 4.1 reduced to the three estimates stated below. | Simple rays, one fixed integral, and two single-scale bounds. |
 | [exact_minimum_of_gap](Littlewood/Progressions.lean#L95) | Corollary 4.2 with its equality cases. For all sufficiently large N, the minimum is the interval norm, with equality precisely for progressions. | `ExactGap`, the conclusion of Theorem 4.1. |
 
 The proof of general reconstruction compares the scale density of the exact exponential sum to twice that of the L² input, with an integrated perturbation cost of at most twice the logarithmic interval length. The proof of Proposition 4.3 uses a soft amplitude cutoff and induction on ⌊N/t⌋. The constants are existential, as in the manuscript.
 
 ## Remaining diagram estimates
 
-For **Theorem 4.1**, it suffices to prove that every noninterval diagram G has energy E(G) > 0. The compactness argument gives a uniform gap for integer sets from this pointwise hypothesis using the formalized Green–Ruzsa theorem. **Proposition 4.9** also asserts a uniform gap over all noninterval diagrams. The dyadic induction proves this stronger diagram estimate from the three hypotheses below. [Pointwise reduction](Littlewood/GapFromDiagrams.lean) · [Uniform diagram reduction](Littlewood/DiagramLowMahler.lean)
+Theorem 4.1 asserts an absolute positive gap above the interval norm for every sufficiently large finite integer set that is not an arithmetic progression. Lean proves that pointwise positivity of the energy of noninterval diagrams suffices. The more specific theorem `Littlewood.exactGap_of_model_estimates` reduces the conclusion to the three hypotheses below. [Integer-set theorem](Littlewood/MainTheorems.lean) · [Uniform diagram gap](Littlewood/DiagramModelEstimates.lean)
 
-Here Ψ is the interval model, μ = M(G)², and J is the integral of L_G on [1,2]. The quantities low(G) and tail(G) are the integrals of L_G − L_Ψ over (0,1] and (1,∞), respectively. [Definitions and normalization](Littlewood/DiagramBounds.lean)
+Write M for the geometric mean with respect to normalized Haar measure, μ = M(G)², and J = ∫₁² L_G(t) dt. The quantities low(G) and tail(G) integrate L_G − L_Ψ over (0,1] and (1,∞), respectively. [Definitions](Littlewood/DiagramBounds.lean)
 
-| Hypothesis of `Diagrams.uniform_gap_of_remaining_estimates` | What still needs a proof |
+| Hypothesis | What remains to be proved in Lean |
 | --- | --- |
-| `simple` (Lemma 4.11) | Every diagram with simple rays has tail(G) ≥ −1/14. There must also be a single c > 0 such that E(G) ≥ c for every noninterval diagram with simple rays. |
-| `low` (Lemma 4.14) | There is a single c > 0 such that low(G) ≥ 1/14 + c for every wide diagram with μ < 1.8. |
-| `band` (Lemma 4.15) | For every wide diagram with μ < 3.1, either exp(J) ≥ 2.408, or both exp(J) ≥ 2.395 and μ ≥ 1.8. |
+| `Diagrams.SimpleRayBounds` (Lemma 4.11) | Every diagram with simple rays satisfies tail(G) ≥ −1/14. There is a uniform c > 0 with E(G) ≥ c for every noninterval diagram with simple rays. The weighted coefficient inequalities (4.4) are proved. The use of the inverse-layer estimates of Lemma 2.34 remains open. [Simple rays](Littlewood/SimpleRayRows.lean) |
+| `Diagrams.EqualChordLowEstimate` (Lemma 4.14) | The integral of `equalChordLowIntegrand` over (0,1] exceeds 1/14. The integrand uses only the fixed chord ℓ(v) = abs(1 − exp(2πiv)), the equal-chord two-term mean, its positive remainder, and the interval layer. There are no free diagram or face parameters. The two other model cases are proved. [Exact integral and reduction](Littlewood/DiagramModelLow.lean) |
+| `Diagrams.AuxiliaryScaleBounds` (Lemma 4.16) | For each diagram H, M(1/4 + abs(H)²) ≥ 1.85 and M(1 + abs(H)²) ≥ 3.2. Only the auxiliary diagram in a direct equal-chord or chord-and-one comparison needs its corresponding inequality. The band estimate for every interior-term case is proved. [Scale bounds and band reduction](Littlewood/DiagramModelEstimates.lean) |
 
-The simple-ray proof still needs the passage from the weighted row inequalities (4.4) to the integrated bounds via Lemma 2.34. For wide diagrams the code constructs the exposed faces and the auxiliary diagram and proves its evaluation identity. The analytic comparisons of Proposition 4.13 and their application to the small-Mahler cases remain to be formalized. Equation (4.11) and its numerical margins are available for that application. The theorem `Diagrams.exact_gap_of_remaining_estimates` applied to `Littlewood.primeGreenRuzsa` needs precisely the three displayed estimates. [Auxiliary diagram](Littlewood/DiagramFacePolynomial.lean) · [Quadrature](Littlewood/MahlerQuadrature.lean) · [Final implication](Littlewood/DiagramLowMahler.lean)
+For each wide diagram Lean constructs an auxiliary diagram H and signed face polynomials P and Q. Their constant coefficients are ±1, every nonzero coefficient is ±1, and Q has at least two terms. Proposition 4.13 reduces their joint moduli to three model pairs, the chord paired with one, itself, or the complementary chord abs(1 + exp(2πiv)). A single pair gives the Mahler bounds at every positive scale. [Exposed faces](Littlewood/DiagramFaceSupport.lean) · [Model comparison](Littlewood/DiagramModelComparison.lean)
 
 ## Formalized parts of Proposition 4.9
 
@@ -60,6 +61,13 @@ The following results about diagrams use normalized Haar measure and require no 
 | [Diagram.low_mahler_bound](Littlewood/DiagramLowMahler.lean#L61) | For every diagram, the integral of L_G − L_Ψ over (0,1] is at least (2/3)log μ + (1/3)log(μ+1) − 2/π. In particular μ ≥ 1.8 gives a strict gain above 1/14 + 0.0075 in Lemma 4.14. |
 | [Diagram.band_margin_of_thresholds](Littlewood/DiagramTail.lean#L127), [Diagram.band_of_large_mahler](Littlewood/DiagramLowMahler.lean#L119) | The wide-diagram conclusion of Lemma 4.15 follows if exp J ≥ 2.408, or if exp J ≥ 2.395 and μ ≥ 1.8. Every diagram with μ ≥ 3.1 meets the first threshold. |
 | [Diagram.exposed_edge](Littlewood/DiagramExposedEdge.lean#L82), [primitive_coordinates](Littlewood/DiagramExposedEdge.lean#L117), [Diagram.jump_unit](Littlewood/DiagramExposedEdge.lean#L133), [Diagram.edgeTransfer_formula](Littlewood/DiagramEdgeTransfer.lean#L63) | The supporting lines in Proposition 4.13 have primitive normal (p,q), p > 0, and width greater than p in that direction. There are two distinct upper terms and a lower term. A complementary coordinate gives determinant one. Every jump has coefficient ±1. The two coefficient replacements in 4.13(a) yield a genuine diagram. The identity in `Diagram.edgeTransfer_eval` expresses its two-torus evaluation as G minus the lower face plus the translated upper face. |
+| [Diagram.wide_edge_comparison](Littlewood/DiagramFaceSupport.lean) | Proposition 4.13(a), including the signed supporting polynomials, the auxiliary diagram, both squared scales and a measurable weight subject to the paper’s almost-everywhere budget. The change of coordinates, the fibrewise endpoint estimate and the two-variable geometric mean are all proved. |
+| [SignedFace.model_alternative and Diagram.wide_model_floors](Littlewood/DiagramModelComparison.lean) | Proposition 4.13(b,c). The moduli either have the model law directly or their two-term mean dominates the model mean plus a positive remainder. The interior coefficient survives in the residual polynomial. [Interior-term proof](Littlewood/DiagramFacePencil.lean) |
+| [FaceComparison.positive_floor and mahler_floor](Littlewood/DiagramFaceFloors.lean) | At positive squared scale T the lower bound retains the term M(T/(T+(a+b)²)). At zero scale, μ ≥ M(max(a,b)²) for the actual face moduli. |
+| [FaceComparison.mixed_low and spread_bounds](Littlewood/DiagramMixedFaces.lean) | A monomial and a binomial imply μ ≥ 1.8 and low(G) > 1/14 + 0.0075. If a²+b² ≥ 4 everywhere, then μ ≥ 2 and exp(J) > 2.408. Complementary chords satisfy this criterion. |
+| [Diagram.band_two_scales](Littlewood/DiagramBandQuadrature.lean) | Equation (4.9) for G at the two geometric mean times 27/(8e) and 128/(27e). Combining it with the single-scale floor gives exp(J) ≥ 2.395 for μ ≥ 2.95 and exp(J) ≥ 2.408 for μ ≥ 3. |
+| [FaceComparison.chord_signal and chord_band](Littlewood/DiagramChordBand.lean) | Equation (4.10) for the equal-chord and chord-and-one cases at squared scales T > 1. The two numerical certificates give the band thresholds under the corresponding single-scale lower bound on H. |
+| [FaceComparison.interior_band](Littlewood/DiagramInteriorBand.lean) | Both noncomplementary models in the interior-term branch meet their band thresholds. The proof keeps the positive remainders at both sampling times in (4.9). |
 | [pure_row_gain](Littlewood/SimpleRayRows.lean#L109), [mixed_row_gain](Littlewood/SimpleRayRows.lean#L164) | Both weighted coefficient estimates in (4.4), for the finite Laurent polynomials of the stated forms. This includes the exceptional polynomial 1−w+w² and the leading-row margin 2−6/π. |
 | [Diagram.tangent_bound](Littlewood/DiagramPhase.lean#L127), [Diagram.energy_pos_opposite_sites](Littlewood/DiagramPhase.lean#L155) | Pairing each finite defect with the phase of Ψ gives a rational lower bound after scaling by π²/4. Every nonempty family of added sites in the union of {k ≥ 0, m < 0} and {k < 0, m > 1} has strictly positive energy. |
 
@@ -89,9 +97,9 @@ lake build
 lake env lean Audit.lean
 ```
 
-The audit checked 2,555 project theorem declarations, including private and compiler-generated lemmas. Their proofs depend only on `propext`, `Classical.choice` and `Quot.sound`. The command fails if it finds another axiom and prints the dependencies of the main results. Explicit mathematical hypotheses, such as diagram positivity in Theorem 4.1, appear in the theorem statements. [Audit](Audit.lean)
+The audit checked 2,754 project theorem declarations, including private and compiler-generated lemmas. Their proofs depend only on `propext`, `Classical.choice` and `Quot.sound`. The command fails if it finds another axiom and prints the dependencies of the main results. Explicit mathematical hypotheses, such as diagram positivity in Theorem 4.1, appear in the theorem statements. [Audit](Audit.lean)
 
-To inspect the two conjectures and the remaining hypothesis of Theorem 4.1 after building, run
+To inspect the two conjectures and the remaining hypotheses of Theorem 4.1 after building, run
 
 ```sh
 lake env lean --stdin <<'LEAN'
@@ -100,7 +108,10 @@ import Littlewood.MainTheorems
 #print Littlewood.InverseLittleO
 #check Littlewood.strongAsymptotic
 #print Littlewood.StrongAsymptotic
-#check Littlewood.exactGap_of_positive_diagrams
+#check Littlewood.exactGap_of_model_estimates
+#print Littlewood.Diagrams.SimpleRayBounds
+#print Littlewood.Diagrams.EqualChordLowEstimate
+#print Littlewood.Diagrams.AuxiliaryScaleBounds
 LEAN
 ```
 

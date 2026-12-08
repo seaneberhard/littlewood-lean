@@ -38,6 +38,9 @@ theorem time_sq_gt_one (later : Bool) : 1<(time later)^2 := by
   apply lt_of_lt_of_le _ (scale_bounds later).1
   cases later <;> norm_num [TL]
 
+theorem time_sq_upper (later : Bool) : (time later)^2 ≤ if later then 3.042 else 1.542 :=
+  (scale_bounds later).2.trans (by cases later <;> norm_num [TU])
+
 private def dUpper (equal : Bool) (later : Bool) : ℝ :=
   (if equal then (if later then 9.630164 else 7.718653) else (if later then 9.585143 else 8.028916))
 
@@ -100,6 +103,13 @@ private theorem lower_bound (e b l : Bool) : lower e b l ≤ correctedZeta e b l
       cases e <;> norm_num [extra]
   apply le_trans _ (add_le_add frac term)
   cases e <;> cases b <;> cases l <;> norm_num [lower,rootLower,TU,dUpper,extra]
+
+theorem correctedZeta_nonneg (e b i : Bool) : 0 ≤ correctedZeta e b i :=
+  (show 0 ≤ lower e b i by cases e <;> cases b <;> cases i <;> norm_num [lower]).trans (lower_bound e b i)
+
+theorem unboosted_zeta_lower (e i : Bool) :
+    (if e then (if i then (1.9344:ℝ) else 2.62856) else (if i then 1.83972 else 2.55998)) ≤ zeta e false ((time i)^2) := by
+  simpa only [lower,correctedZeta,ite_false,zero_div,add_zero,Bool.false_eq_true,ite_false] using lower_bound e false i
 
 /-- The four geometric means on the two halves of [1,2] exceed the
 paper's strict decimal thresholds, for b′=ℓ and b′=1 respectively. -/

@@ -4,6 +4,8 @@ public import Littlewood.GreenRuzsaProof
 public import Littlewood.InverseTheorem
 public import Littlewood.StrongAsymptotic
 public import Littlewood.GapFromDiagrams
+public import Littlewood.DiagramModelEstimates
+public import Littlewood.DiagramGapEstimates
 
 @[expose] public section
 
@@ -21,5 +23,17 @@ theorem strongAsymptotic : StrongAsymptotic :=
 theorem exactGap_of_positive_diagrams
     (positive : ∀ G : Diagrams.Diagram, ¬G.IsInterval → 0 < G.energy) : ExactGap :=
   exact_gap_of_diagram_positivity primeGreenRuzsa positive
+
+/-- Theorem 4.1 with the remaining simple-ray and wide-face estimates explicit. -/
+theorem exactGap_of_remaining_faces (simple : Diagrams.SimpleRayBounds)
+    (low : Diagrams.RemainingFaceLow) (band : Diagrams.RemainingFaceBand) : ExactGap := by
+  obtain ⟨c,pos,bound⟩ := Diagrams.uniform_gap_of_remaining_faces simple low band
+  exact exactGap_of_positive_diagrams fun G h => pos.trans_le (bound G h)
+
+/-- Theorem 4.1 with the model cases of Proposition 4.13 discharged. -/
+theorem exactGap_of_model_estimates (simple : Diagrams.SimpleRayBounds)
+    (low : Diagrams.EqualChordLowEstimate) (aux : Diagrams.AuxiliaryScaleBounds) : ExactGap := by
+  obtain ⟨c,pos,bound⟩ := Diagrams.uniform_gap_of_model_estimates simple low aux
+  exact exactGap_of_positive_diagrams fun G h => pos.trans_le (bound G h)
 
 end Littlewood

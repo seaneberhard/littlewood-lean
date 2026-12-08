@@ -35,6 +35,17 @@ theorem bisection_margins :
   · linarith [threshold_upper]
   constructor <;> norm_num <;> linarith [threshold_upper]
 
+/-- A smaller uniform margin suffices to lower the Mahler cutoff to 7/4. -/
+theorem low_seven_quarters_margin :
+    (1/14+1/1000 : ℝ) < (2/3)*log 1.75+(1/3)*log 2.75-2/π := by
+  have h₁ : (0.5595:ℝ) < log 1.75 := by
+    apply log_lower <;> norm_num [Finset.sum_range_succ,Nat.factorial]
+  have h₂ : (0.3184:ℝ) < log 1.375 := by
+    apply log_lower <;> norm_num [Finset.sum_range_succ,Nat.factorial]
+  have l : log 2.75=log 2+log 1.375 := by rw [← log_mul (by norm_num) (by norm_num)]; norm_num
+  have pi : 2/π < (0.637:ℝ) := (div_lt_iff₀ pi_pos).mpr (by linarith only [pi_gt_d6])
+  rw [l]; linarith only [h₁,h₂,log_two_gt_d9,pi]
+
 /-- Both lower estimates in Lemma 4.14 exceed 1/14 + 0.0075. -/
 theorem low_scale_margins :
     (1/14+0.0075 : ℝ) < (2/3)*log 1.8 + (1/3)*log 2.8 - 2/π ∧

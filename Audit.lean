@@ -214,3 +214,23 @@ run_cmd do
 #check Littlewood.Diagrams.exact_gap_of_remaining_estimates
 #print axioms Littlewood.Diagrams.exact_gap_of_remaining_estimates
 #print axioms Littlewood.Diagrams.Diagram.edgeTransfer_eval
+
+#print axioms Littlewood.Diagrams.Diagram.wide_edge_comparison
+#print axioms Littlewood.Diagrams.FaceComparison.positive_floor
+#print axioms Littlewood.Diagrams.FaceComparison.mahler_floor
+#print axioms Littlewood.Diagrams.FaceComparison.mixed_low
+#print axioms Littlewood.Diagrams.FaceComparison.spread_bounds
+#print axioms Littlewood.Diagrams.FaceComparison.chord_band
+#print axioms Littlewood.Diagrams.Diagram.band_two_scales
+#print axioms Littlewood.Diagrams.Diagram.band_mahler_cutoffs
+#check Littlewood.exactGap_of_remaining_faces
+#print axioms Littlewood.exactGap_of_remaining_faces
+
+#print axioms Littlewood.Diagrams.pencil_interior_estimate
+#print axioms Littlewood.Diagrams.SignedFace.model_alternative
+#print axioms Littlewood.Diagrams.Diagram.wide_model_floors
+#print axioms Littlewood.Diagrams.wide_low_of_equal_chord
+#print axioms Littlewood.Diagrams.FaceComparison.interior_band
+#print axioms Littlewood.Diagrams.Diagram.wide_band_of_auxiliary
+#check Littlewood.exactGap_of_model_estimates
+#print axioms Littlewood.exactGap_of_model_estimates

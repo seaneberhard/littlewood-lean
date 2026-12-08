@@ -19,7 +19,7 @@ theorem twoTerm_root (T a b : ℝ) : twoTerm T a b=largeRoot (T+a^2+b^2) ((a*b)^
   unfold twoTerm largeRoot
   rw [show (T+(a+b)^2)*(T+(a-b)^2)=(T+a^2+b^2)^2-4*(a*b)^2 by ring]
 
-private theorem twoTerm_at_zero {a b : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) : twoTerm 0 a b=(max a b)^2 := by
+theorem twoTerm_at_zero {a b : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) : twoTerm 0 a b=(max a b)^2 := by
   simp only [twoTerm,zero_add,sqrt_mul (sq_nonneg (a+b)),sqrt_sq_eq_abs,abs_of_nonneg (add_nonneg ha hb)]
   rcases le_total b a with h|h
   · rw [max_eq_left h,abs_of_nonneg (sub_nonneg.mpr h)]; ring
