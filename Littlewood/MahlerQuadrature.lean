@@ -72,7 +72,7 @@ theorem geometric_mean_quadrature (e b later : Bool) :
   have ip : 0 < inflation := by unfold inflation root4; positivity
   have rp : 0<root8 (∏ j,V j) := by dsimp [root8]; positivity
   have lr : log (root8 (∏ j,V j))=(∑ j,log (V j))/8 := by
-    dsimp only [root8]; rw [log_sqrt (sqrt_nonneg _),log_sqrt (sqrt_nonneg _),log_sqrt pp.le,log_prod _ _ (fun j _ => (vp j).ne')]; ring
+    dsimp only [root8]; rw [log_sqrt (sqrt_nonneg _),log_sqrt (sqrt_nonneg _),log_sqrt pp.le,log_prod (fun j _ => (vp j).ne')]; ring
   have il : log inflation=log (1+(2/3:ℝ)^16)/4 := by
     dsimp only [inflation,root4]; rw [log_sqrt (sqrt_nonneg _),log_sqrt (by positivity)]; ring
   change root8 (∏ j,V j)/(T*dMean e T*inflation) ≤ exp (∫ x,log (yValue e b T (u x)) ∂torusHaar)/T

@@ -45,7 +45,7 @@ theorem term_fibre_value {q : ℕ} [NeZero q] (u : Term) (hs : u.progression.ste
   by_cases h : a=b <;> by_cases hy : y ∈ (unitTerm u q).progression.points <;>
     simp only [Term.value,unitTerm,indicator,mem,h,hy,true_and,false_and,if_true,if_false,mul_zero,a] at * <;> rfl
 
-private def residueTerms (P : ProgressionSum) {q : ℕ} (b : ZMod q) :=
+def residueTerms (P : ProgressionSum) {q : ℕ} (b : ZMod q) :=
   subProgressions (fun i : Fin P.length => unitTerm (P.get i) q) (univ.filter (fun i => ((P.get i).progression.first:ZMod q)=b))
 
 private theorem residue_value (P : ProgressionSum) {q : ℕ} [NeZero q] (b : ZMod q) (y : ℤ)

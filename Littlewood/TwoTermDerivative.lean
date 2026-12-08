@@ -39,7 +39,7 @@ theorem monotone_twoTermSlope (a b : ℝ) : MonotoneOn (fun T => twoTermSlope T 
   have form (T : ℝ) (tp : 0<T) : twoTermSlope T a b =
       1/√((1+(a+b)^2/T)*(1+(a-b)^2/T)) := by
     dsimp only [twoTermSlope]
-    rw [show (T+(a+b)^2)*(T+(a-b)^2)=T^2*((1+(a+b)^2/T)*(1+(a-b)^2/T)) by field_simp; ring,
+    rw [show (T+(a+b)^2)*(T+(a-b)^2)=T^2*((1+(a+b)^2/T)*(1+(a-b)^2/T)) by field_simp,
       sqrt_mul (sq_nonneg _),sqrt_sq tp.le]
     field_simp
   intro s hs t ht st; change twoTermSlope s a b ≤ twoTermSlope t a b; rw [form s hs,form t ht]

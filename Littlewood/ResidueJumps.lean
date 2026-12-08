@@ -21,6 +21,12 @@ def endpointRow (P : ProgressionSum) (q : ℕ) (i : EndIndex P) : ℤ :=
 
 def endpointResidue (P : ProgressionSum) (q : ℕ) (i : EndIndex P) : ZMod q := (P.get i.1).progression.first
 
+private theorem signed_interval_indicator (u v t c : ℤ) (huv : u ≤ v)
+    (p : Prop) [Decidable p] :
+    (if p ∧ v ≤ t then -c else 0) + (if p ∧ u ≤ t then c else 0) =
+      (if p then c * (if u ≤ t ∧ t < v then 1 else 0) else 0) := by
+  split_ifs <;> simp_all <;> omega
+
 theorem residuePrefix_eq_value (P : ProgressionSum) {q : ℕ} [NeZero q] (hs : ∀ u ∈ P,u.progression.step=q)
     (x : ℤ) : residuePrefix (intervalJump P) (endpointRow P q) (endpointResidue P q) x=value P x := by
   rw [residuePrefix,Fintype.sum_prod_type,value,← Fin.sum_univ_fun_getElem P (fun u => u.value x)]
@@ -34,11 +40,8 @@ theorem residuePrefix_eq_value (P : ProgressionSum) {q : ℕ} [NeZero q] (hs : �
   have n : (0:ℤ) ≤ (P.get i).progression.length := by positivity
   simp only [Fintype.sum_bool,endpointRow,endpointResidue,intervalJump,Bool.false_eq_true,if_true,if_false,Term.value,indicator,eq]
   simp only [unitTerm]
-  by_cases res : ((P.get i).progression.first : ZMod q) = (x : ZMod q) <;>
-    by_cases lo : (P.get i).progression.first/q ≤ x/q <;>
-    by_cases hi : x/q < (P.get i).progression.first/q + (P.get i).progression.length <;>
-    cases sign : (P.get i).positive <;>
-    simp_all [not_lt, not_le] <;> omega
+  apply signed_interval_indicator
+  omega
 
 def residueMass {ι : Type*} [Fintype ι] {q : ℕ} (w r : ι → ℤ) (b : ι → ZMod q)
     (j : ℤ) (a : ZMod q) := ∑ i,if r i=j ∧ b i=a then w i else 0

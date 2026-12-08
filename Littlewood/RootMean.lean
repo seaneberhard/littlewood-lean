@@ -51,7 +51,7 @@ theorem mean_log_small_character {c : ℂ} (hc : ‖c‖<1) (k : ℤ) (hk : k �
       intro x
       apply Or.inl
       have h := (Complex.re_le_norm (c*fourier k x)).trans_lt ((hn x).trans_lt hc)
-      simpa only [Complex.sub_re,Complex.one_re,sub_pos] using h
+      simpa only [Pi.sub_apply,Pi.mul_apply,Complex.sub_re,Complex.one_re,sub_pos] using h
     exact cont.integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)
   have re := (integral_re it).trans (show (∫ x,f x ∂torusHaar).re=0 by rw [i]; rfl)
   change (∫ x,(f x).re ∂torusHaar)=0 at re
@@ -73,6 +73,6 @@ theorem jensen_single_root {a : ℂ} (ha : ‖a‖ ≠ 1) :
       rw [show fourier 1 x-a=(-a)*(1-a⁻¹*fourier 1 x) by field_simp; ring,norm_mul,norm_neg,log_mul (norm_ne_zero_iff.mpr az) (norm_ne_zero_iff.mpr (nz x))]
     have it := (((continuous_const.sub (continuous_const.mul (fourier (T := (1:ℝ)) 1).continuous)).norm.log
       (fun x => norm_ne_zero_iff.mpr (nz x))).integrable_of_hasCompactSupport (μ := torusHaar) (HasCompactSupport.of_compactSpace _))
-    simp_rw [point]; rw [integral_add (integrable_const _) it,mean_log_small_character ai _ (by decide),max_eq_right big.le]; simp
+    simp_rw [point]; rw [integral_add (f := fun _ : Torus => log ‖a‖) (g := fun x => log ‖1-a⁻¹*fourier 1 x‖) (integrable_const _) it,mean_log_small_character ai _ (by decide),max_eq_right big.le]; simp
 
 end Littlewood

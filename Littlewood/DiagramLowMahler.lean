@@ -37,6 +37,7 @@ private theorem interval_logs :
   have eq := integral_pullback (g := fun x => log ‖intervalModel x‖) swap_preserves h.2.1.aestronglyMeasurable
   simp only [interval_swap,norm_inv,log_inv,integral_neg] at eq; linarith only [eq]
 
+set_option maxHeartbeats 700000 in
 theorem intervalLayer_reciprocal {t : ℝ} (ht : 0<t) :
     intervalLayer t+2*log t=intervalLayer t⁻¹ := by
   obtain ⟨nz,hi,mean⟩ := interval_logs

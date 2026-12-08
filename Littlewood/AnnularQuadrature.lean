@@ -17,8 +17,8 @@ theorem nodes_card : quadraturePoints.card=16 := by
   change (X^16-C (-1) : ℂ[X]).roots.card=16
   calc
     _ = (X^16-C (-1) : ℂ[X]).natDegree := by
-      simpa only [map_id] using (natDegree_eq_card_roots (IsAlgClosed.splits (X^16-C (-1) : ℂ[X]))).symm
-    _ = 16 := Polynomial.natDegree_X_pow_sub_C
+      exact (IsAlgClosed.splits (X^16-C (-1) : ℂ[X])).natDegree_eq_card_roots.symm
+    _ = 16 := Polynomial.natDegree_X_pow_sub_C (-1 : ℂ)
 
 theorem norm_at_node (x : ℂ) (hx : x ∈ quadraturePoints) : ‖x‖=1 := by
   have eq := (mem_nthRoots (by decide : 0<16)).mp hx
@@ -43,8 +43,8 @@ private theorem root_quadrature (a : ℂ) (ann : ‖a‖ ≤ 2/3 ∨ 3/2 ≤ ‖
   have nz (x) (hx : x ∈ quadraturePoints) : a-x ≠ 0 := fun e => ne ((congrArg norm (sub_eq_zero.mp e)).trans (norm_at_node _ hx))
   have rootProd : (quadraturePoints.map fun x => a-x).prod=a^16+1 := by
     let p : ℂ[X] := X^16-C (-1)
-    have h := eval_eq_prod_roots_sub_of_monic_of_splits_id (monic_X_pow_sub_C (-1:ℂ) (by decide : 16≠0)) (IsAlgClosed.splits _) a
-    simpa [quadraturePoints,nthRoots] using h.symm
+    have h := (IsAlgClosed.splits p).eval_eq_prod_roots_of_monic (monic_X_pow_sub_C (-1:ℂ) (by decide : 16≠0)) a
+    simpa [p,quadraturePoints,nthRoots] using h.symm
   have sum : (quadraturePoints.map fun x => log ‖x-a‖).sum=log ‖a^16+1‖ := by
     rw [← rootProd,log_product _ _ nz]; congr 1; congr 1; funext x; rw [norm_sub_rev]
   have scaled : ‖a^16+1‖ ≤ (max 1 ‖a‖)^16*(1+(2/3:ℝ)^16) := by
@@ -108,7 +108,7 @@ theorem annular_quartic_bound (p : ℂ[X]) (hp : p ≠ 0) (deg : p.natDegree ≤
     (quadraturePoints.map fun x => log ‖p.eval x‖).sum/16 ≤
       (∫ x : Torus,log ‖p.eval (fourier 1 x)‖ ∂torusHaar)+log (1+(2/3:ℝ)^16)/4 := by
   have h := root_list_bound p.roots p.leadingCoeff (leadingCoeff_ne_zero.mpr hp) ann
-  have eq (z : ℂ) := eval_eq_prod_roots_sub_of_splits_id (IsAlgClosed.splits p) z
+  have eq (z : ℂ) := (IsAlgClosed.splits p).eval_eq_prod_roots z
   change quad (fun z => p.leadingCoeff*_ ) ≤ 16*circleLog _+_ at h
   simp_rw [← eq] at h
   have r : (p.roots.card:ℝ) ≤ 4 := by exact_mod_cast (card_roots' p).trans deg

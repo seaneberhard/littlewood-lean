@@ -102,11 +102,13 @@ theorem kernel_window_with_excess (f : Torus → ℂ) (hf : MemLp f 2 torusHaar)
   have cI : Integrable (fun x => min ‖f x‖ T) torusHaar := by
     apply (hf.integrable (by norm_num)).norm.mono' (hm.norm.min measurable_const).aestronglyMeasurable
     exact Filter.Eventually.of_forall fun x => by rw [Real.norm_eq_abs,abs_of_nonneg (le_min (norm_nonneg _) hp.le)]; exact min_le_left ..
-  have point := integral_mono hpK.integral_prod_left ((cI.const_mul π).add (hI.integral_prod_left.const_mul 2))
+  have leadingI := cI.const_mul π
+  have tailI := hI.integral_prod_left.const_mul (2 : ℝ)
+  have point := integral_mono hpK.integral_prod_left (leadingI.fun_add tailI)
     (fun x => kernel_tail_majorant (norm_nonneg (f x)) ht hT)
   rw [← integral_integral_swap (f := fun x s => kernel ‖f x‖ s) hpK]
   change (∫ x,(∫ s in Icc t T,kernel ‖f x‖ s) ∂torusHaar) ≤ ∫ x,π*min ‖f x‖ T+2*(∫ u,min ‖f x‖ (T*u)*tailWeight u ∂m) ∂torusHaar at point
-  rw [integral_add (cI.const_mul _) (hI.integral_prod_left.const_mul _),integral_const_mul,integral_const_mul,swap] at point
+  rw [integral_add (f := fun x => π*min ‖f x‖ T) (g := fun x => 2*(∫ u,min ‖f x‖ (T*u)*tailWeight u ∂m)) leadingI tailI,integral_const_mul,integral_const_mul,swap] at point
   simp_rw [integral_mul_const] at point
   let D := 1+S+log (T/t)
   have hD : 1 ≤ D := by dsimp only [D]; linarith only [hS,log_nonneg ((one_le_div ht).mpr hT)]
@@ -122,14 +124,14 @@ theorem kernel_window_with_excess (f : Torus → ℂ) (hf : MemLp f 2 torusHaar)
     rw [← e,← add_mul]
     exact mul_le_mul_of_nonneg_right (by dsimp [D]; linarith only [le,lu]) (rpow_nonneg hu₀.le _)
   have rhsI : Integrable (fun u => D*tailWeight u+2*u^(-(3/2):ℝ)) m :=
-    (tailWeight_I.const_mul D).add (hR.const_mul 2)
+    (tailWeight_I.const_mul D).fun_add (hR.const_mul 2)
   have wi : Integrable (fun u => clippedMass f (T*u)*tailWeight u) m := by
     have ae := hI.integral_prod_right
     change Integrable (fun u => ∫ x,min ‖f x‖ (T*u)*tailWeight u ∂torusHaar) m at ae
     simpa only [integral_mul_const,clippedMass] using ae
   have bd := setIntegral_mono_on wi rhsI measurableSet_Ioi weight
   change _ ≤ ∫ u in Ioi (1:ℝ),D*tailWeight u+2*u^(-(3/2):ℝ) at bd
-  rw [integral_add (tailWeight_I.const_mul _) (hR.const_mul _),integral_const_mul,integral_const_mul,tailWeight_int,
+  rw [integral_add (f := fun u => D*tailWeight u) (g := fun u => 2*u^(-(3/2):ℝ)) (tailWeight_I.const_mul _) (hR.const_mul _),integral_const_mul,integral_const_mul,tailWeight_int,
     integral_Ioi_rpow_of_lt (by norm_num : (-(3/2):ℝ) < -1) one_pos] at bd
   norm_num at bd
   change _ ≤ π*clippedMass f T+2*(∫ u,clippedMass f (T*u)*tailWeight u ∂m) at point

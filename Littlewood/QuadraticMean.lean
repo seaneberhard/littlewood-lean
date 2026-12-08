@@ -43,7 +43,7 @@ theorem log_affine_mean {S : ℝ} {c : ℂ} (pos : 2*‖c‖<S) :
     change (S:ℂ)+c*w+conj c/w=(L:ℂ)*((‖1-k*w‖^2:ℝ):ℂ)
     rw [← Complex.normSq_eq_norm_sq,← Complex.mul_conj,div_eq_mul_inv,inv]
     simp only [k,map_sub,map_one,map_mul,map_div₀,map_neg,Complex.conj_ofReal]
-    field_simp [nz]; linear_combination -(L:ℂ)*q - c*conj c*(L:ℂ)*(wc-1)
+    field_simp [nz]; linear_combination -q - c*conj c*(wc-1)
   have n (y : Torus) : 1-k*fourier 1 y ≠ 0 := by
     intro h; have e := congrArg norm (sub_eq_zero.mp h); rw [norm_one,norm_mul,norm_character,mul_one] at e; linarith
   have eval (y : Torus) : log ‖affineLaurent S c (fourier 1 y)‖=log L+2*log ‖1-k*fourier 1 y‖ := by

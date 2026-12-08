@@ -30,7 +30,7 @@ theorem conjugateReflect_eval {n : ℕ} {p : ℂ[X]} (hn : p.natDegree ≤ n) {w
   rw [invOf_eq_inv,inv_inv] at h
   change (conjugateReflect n p).eval w*w⁻¹^n=(p.map (starRingEnd ℂ)).eval w⁻¹ at h
   have right : (p.map (starRingEnd ℂ)).eval w⁻¹=conj (p.eval w) := by rw [inv,eval_map,eval₂_at_apply]
-  rw [right] at h; rw [← h]; field_simp
+  rw [right] at h; rw [← h, inv_pow]; field_simp [pow_ne_zero n nz]
 
 def polynomialSquare (p : ℂ[X]) (x : Torus) := ‖p.eval (fourier 1 x)‖^2
 

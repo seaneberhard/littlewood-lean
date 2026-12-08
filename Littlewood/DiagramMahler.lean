@@ -68,7 +68,7 @@ private theorem cleared_norm (G : Diagram) (n : ℕ)
       rw [mul_sum]; apply sum_congr rfl; intro p h
       rw [shift p.1 _ (hn _ h).1,shift p.2 _ (hn _ h).2]
       dsimp [mon,z,w]; ring
-    rw [hs]; change 1-z ≠ 0 at hp; field_simp; ring
+    rw [hs]; change 1-z ≠ 0 at hp; field_simp
   rw [e,norm_mul,norm_mul,norm_mul,norm_pow,norm_pow,norm_character,norm_character]
   simp [z,w]
 

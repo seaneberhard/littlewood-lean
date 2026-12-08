@@ -60,7 +60,7 @@ private theorem weighted_test (F : Torus → ℂ) (hf : Continuous F) (k : ℤ) 
   have r : (∫ x : Torus,((rowWeight x:ℂ)*fourier (-k) x*F x).re ∂torusHaar) = (∫ x : Torus,(rowWeight x:ℂ)*fourier (-k) x*F x ∂torusHaar).re := integral_re i
   rw [← r]
   apply integral_mono i.re (c.integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _))
-  intro x; change ((rowWeight x:ℂ)*fourier (-k) x*F x).re ≤ _; apply (Complex.re_le_norm _).trans; simp only [norm_mul,Complex.norm_real,Real.norm_eq_abs,abs_of_nonneg (weight_nn x),norm_character,mul_one,le_refl]
+  intro x; change ((rowWeight x:ℂ)*fourier (-k) x*F x).re ≤ _; apply (Complex.re_le_norm _).trans; simp only [norm_mul,Complex.norm_real,Real.norm_eq_abs,abs_of_nonneg (weight_nn x),norm_character,mul_one,Pi.mul_apply,le_refl]
 
 private theorem rowSum_c (S : Finset ℤ) : Continuous (rowSum S) := continuous_finsetSum _ fun m _ => (fourier m).continuous
 
@@ -82,21 +82,29 @@ private theorem weight_chord_mean :
     (∫ x : Torus,rowWeight x*chord x ∂torusHaar)=4/π-1 := by
   have ch : (∫ x : Torus,chord x ∂torusHaar)=4/π := by
     have h := chord_distribution (fun u => u); rw [intervalIntegral.integral_const_mul,integral_sin] at h
-    convert h using 1 <;> norm_num [chord]
+    change (∫ x : Torus,chord x ∂torusHaar) = _ at h
+    rw [h,Real.cos_zero,Real.cos_pi]; ring
   have sqr : (∫ x : Torus,chord x^2 ∂torusHaar)=2 := by
     have h := chord_distribution (fun u => u^2)
     simp only [mul_pow] at h
     rw [intervalIntegral.integral_const_mul,integral_sin_sq] at h
     change (∫ x : Torus,chord x^2 ∂torusHaar)=_ at h
-    rw [h]; field_simp; ring
+    rw [h]; simp only [Real.sin_zero,Real.sin_pi,zero_mul]; field_simp; ring
   have eq (x) : rowWeight x*chord x=chord x-(1/2)*chord x^2 := by unfold rowWeight; ring
-  have ci (f : Torus → ℝ) (hf : Continuous f) := hf.integrable_of_hasCompactSupport (μ := torusHaar) (HasCompactSupport.of_compactSpace _)
-  simp_rw [eq]; rw [integral_sub (ci chord chord_c) ((ci _ (chord_c.pow 2)).const_mul (1/2)),integral_const_mul,ch,sqr]; ring
+  have cI : Integrable chord torusHaar :=
+    chord_c.integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)
+  have c2I : Integrable (fun x => chord x^2) torusHaar :=
+    ((continuous_pow 2).comp chord_c).integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)
+  calc
+    _ = ∫ x : Torus,chord x-(1/2)*chord x^2 ∂torusHaar := integral_congr_ae (.of_forall eq)
+    _ = (∫ x : Torus,chord x ∂torusHaar)-(∫ x : Torus,(1/2)*chord x^2 ∂torusHaar) :=
+      integral_sub (f := chord) (g := fun x => (1/2)*chord x^2) cI (c2I.const_mul _)
+    _ = _ := by rw [ch,integral_const_mul,sqr]; ring
 
 private theorem weighted_gain (F : Torus → ℂ) (hf : Continuous F) :
     (∫ x : Torus,rowWeight x*(‖F x‖-chord x) ∂torusHaar)=(∫ x : Torus,rowWeight x*‖F x‖ ∂torusHaar)-(4/π-1) := by
   have ci (f : Torus → ℝ) (h : Continuous f) := h.integrable_of_hasCompactSupport (μ := torusHaar) (HasCompactSupport.of_compactSpace _)
-  simp_rw [mul_sub]; rw [integral_sub (ci _ (weight_c.mul hf.norm)) (ci _ (weight_c.mul chord_c)),weight_chord_mean]
+  simp_rw [mul_sub]; rw [integral_sub (f := fun x => rowWeight x * ‖F x‖) (g := fun x => rowWeight x * chord x) (ci _ (weight_c.mul hf.norm)) (ci _ (weight_c.mul chord_c)),weight_chord_mean]
 
 theorem pure_row_gain (S : Finset ℤ) (hn : S.Nonempty) :
     2-6/π ≤ ∫ x : Torus,rowWeight x*(‖rowSum S x‖-chord x) ∂torusHaar := by

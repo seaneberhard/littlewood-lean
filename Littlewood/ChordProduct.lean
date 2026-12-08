@@ -42,15 +42,17 @@ theorem chord_product (k d : ℤ) (hk : k ≠ 0) (a b : ℂ) (ha : ‖a‖=1) (h
   let F (x : UnitAddTorus Bool) := ‖a+b*fourier k (x false)‖*‖1-fourier 1 (x true)‖
   have cf : Continuous F := ((continuous_const.add (continuous_const.mul ((fourier k).continuous.comp (continuous_apply false)))).norm).mul
     (continuous_const.sub ((fourier 1).continuous.comp (continuous_apply true))).norm
-  have eq : (∫ x,L x*W x ∂productHaar Bool)=∫ x,F x ∂productHaar Bool :=
-    integral_pullback (Diagrams.shear_preserving d) cf.aestronglyMeasurable
+  have leftCoord (x : UnitAddTorus Bool) : Diagrams.shear d x false = x false := rfl
+  have eq : (∫ x,L x*W x ∂productHaar Bool)=∫ x,F x ∂productHaar Bool := by
+    simpa only [L,W,F,leftCoord] using
+      integral_pullback (g := F) (Diagrams.shear_preserving d) cf.aestronglyMeasurable
   rw [eq]
   let f (i : Bool) (y : Torus) := if i then ‖1-fourier 1 y‖ else ‖a+b*fourier k y‖
   have sp (x : UnitAddTorus Bool) : F x=∏ i : Bool,f i (x i) := by simp [f,F,Fintype.prod_bool,mul_comm]
   have base : (∫ x : Torus,‖1-fourier 1 x‖ ∂torusHaar)=4/π := by
-    simpa using chord_mean_frequency 1 (by decide) 1 (-1) (by simp) (by simp)
+    simpa [sub_eq_add_neg] using chord_mean_frequency 1 (by decide) 1 (-1) (by simp) (by simp)
   simp_rw [sp]
-  have product := integral_fintype_prod_eq_prod Bool (E := fun _ => Torus) f
+  have product := integral_fintype_prod_eq_prod (E := fun _ : Bool => Torus) f (μ := fun _ => torusHaar)
   rw [Fintype.prod_bool] at product
   apply product.trans
   change (∫ x : Torus,‖1-fourier 1 x‖ ∂torusHaar)*(∫ x : Torus,‖a+b*fourier k x‖ ∂torusHaar)=_

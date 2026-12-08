@@ -18,7 +18,7 @@ theorem circle_root (a : ℂ) :
   · let t : Torus := ((a.arg/(2*π):ℝ):Torus)
     have phase : fourier 1 t=a := by
       have eq : fourier 1 t=Complex.exp ((a.arg:ℂ)*Complex.I) := by
-        dsimp only [t]; rw [fourier_coe_apply]; congr 1; push_cast; field_simp [Complex.ofReal_ne_zero.mpr pi_ne_zero]; ring
+        dsimp only [t]; rw [fourier_coe_apply]; congr 1; push_cast; field_simp [Complex.ofReal_ne_zero.mpr pi_ne_zero]
       have h := Complex.norm_mul_exp_arg_mul_I a
       simpa only [eq,ha,Complex.ofReal_one,one_mul] using h
     have add (x y : Torus) : fourier 1 (x+y)=fourier 1 x*fourier 1 y := by
@@ -65,7 +65,7 @@ theorem polynomial_log_mean (p : ℂ[X]) (hp : p ≠ 0) :
       log ‖p.leadingCoeff‖+(p.roots.map fun a => log (max 1 ‖a‖)).sum := by
   have h := factors_mean p.roots p.leadingCoeff (leadingCoeff_ne_zero.mpr hp)
   dsimp only at h
-  simpa only [← fun x : Torus => eval_eq_prod_roots_sub_of_splits_id (IsAlgClosed.splits p) (fourier 1 x)] using h
+  simpa only [← fun x : Torus => (IsAlgClosed.splits p).eval_eq_prod_roots (fourier 1 x)] using h
 
 theorem extreme_coefficients_le_mahler (p : ℂ[X]) (hp : p ≠ 0) :
     max ‖p.leadingCoeff‖ ‖p.coeff 0‖ ≤ exp (∫ x : Torus,log ‖p.eval (fourier 1 x)‖ ∂torusHaar) := by
@@ -80,7 +80,7 @@ theorem extreme_coefficients_le_mahler (p : ℂ[X]) (hp : p ≠ 0) :
       exact ⟨one_le_mul_of_one_le_of_one_le (le_max_left ..) ih.1,mul_le_mul (le_max_right ..) (by simpa only [zero_sub] using ih.2) (norm_nonneg _) (zero_le_one.trans (le_max_left ..))⟩
   apply max_le
   · exact le_mul_of_one_le_right (norm_nonneg _) (cap p.roots).1
-  · rw [coeff_zero_eq_eval_zero,eval_eq_prod_roots_sub_of_splits_id (IsAlgClosed.splits p),norm_mul]
+  · rw [coeff_zero_eq_eval_zero,(IsAlgClosed.splits p).eval_eq_prod_roots,norm_mul]
     exact mul_le_mul_of_nonneg_left (cap p.roots).2 (norm_nonneg _)
 
 theorem laurent_extreme_coefficients (k : ℤ) (p : ℂ[X]) (hp : p ≠ 0) :

@@ -48,6 +48,7 @@ theorem weighted_alignment {a b r : ℕ} (M : DefectIndex a b → Fin r → ℤ)
     apply (MemLp.of_bound (p := (1:ENNReal))
       (((mFourier _).continuous.measurable.mul (mv.comp (torusMatrix_continuous B).measurable)).aestronglyMeasurable)
       ‖h‖ (.of_forall fun x => ?_)).integrable le_rfl
+    change ‖mFourier (w s) x * v (u x)‖ ≤ ‖h‖
     rw [norm_mul,show ‖mFourier (w s) x‖=1 by simp [mFourier,norm_prod,fourier_apply,Circle.norm_coe],one_mul]; exact cap _
   have zero (s) (hs : s ∈ I) : (∫ x,T s x ∂productHaar (Fin r))=0 := off_lattice_mean_zero B mp _ (off s hs) v lp
   let F (x : UnitAddTorus (Fin r)) := ∑ s ∈ I,siteWeight s*T s x

@@ -72,7 +72,7 @@ theorem chord_moment (k : ℤ) :
     by_cases hu : u=0
     · simp [hu]
     rw [normPhase,map_div₀,Complex.conj_conj,Complex.conj_ofReal,div_mul_eq_mul_div,Complex.mul_conj,Complex.normSq_eq_norm_sq]
-    push_cast; field_simp [norm_ne_zero_iff.mpr hu]; ring
+    push_cast; field_simp [norm_ne_zero_iff.mpr hu]
   have pt (x : Torus) : (‖1-fourier 1 x‖:ℂ)*fourier k x=
       chordPhase x*fourier k x-chordPhase x*fourier (k-1) x := by
     rw [← polar,sub_eq_add_neg (a := k),fourier_add,fourier_neg,map_sub,map_one]
@@ -86,10 +86,9 @@ theorem chord_moment (k : ℤ) :
   apply congrArg Complex.ofReal
   have a : 2*(k:ℝ)+1≠0 := by exact_mod_cast (by omega : 2*k+1≠0)
   have b : 2*((k:ℝ)-1)+1≠0 := by exact_mod_cast (by omega : 2*(k-1)+1≠0)
-  have d : 1-4*(k:ℝ)^2 ≠ 0 := by
-    rw [show 1-4*(k:ℝ)^2 = -(2*(k:ℝ)+1)*(2*((k:ℝ)-1)+1) by ring]
-    exact mul_ne_zero (neg_ne_zero.mpr a) b
-  push_cast; field_simp [pi_ne_zero,a,b,d]; ring
+  push_cast
+  rw [show 1-4*(k:ℝ)^2 = -(2*(k:ℝ)+1)*(2*((k:ℝ)-1)+1) by ring]
+  field_simp [pi_ne_zero,a,b] <;> ring
 
 private theorem normPhase_div (a b : ℂ) : normPhase (a/b)=normPhase a*conj (normPhase b) := by
   by_cases hb : b=0
@@ -100,7 +99,7 @@ private theorem normPhase_div (a b : ℂ) : normPhase (a/b)=normPhase a*conj (no
   simp only [normPhase,map_div₀,norm_div,Complex.ofReal_div,Complex.conj_conj,Complex.conj_ofReal]
   field_simp [(map_ne_zero (starRingEnd ℂ)).mpr hb,Complex.ofReal_ne_zero.mpr (norm_ne_zero_iff.mpr hb),
     Complex.ofReal_ne_zero.mpr (norm_ne_zero_iff.mpr ha)]
-  linear_combination -(conj a)*(‖a‖:ℂ)*prod
+  rw [← prod]; ring
 
 private theorem phase_pair (k m : ℤ) :
     (∫ x : UnitAddTorus Bool,normPhase (intervalModel x)*mFourier (exponent (k,m)) x ∂productHaar Bool) =
@@ -114,7 +113,7 @@ private theorem phase_pair (k m : ℤ) :
   simp_rw [point]
   letI : MeasureSpace Torus := ⟨torusHaar⟩
   letI : IsProbabilityMeasure (volume : Measure Torus) := inferInstanceAs (IsProbabilityMeasure torusHaar)
-  have prod := integral_fintype_prod_eq_prod Bool (E := fun _ => Torus) f
+  have prod := integral_fintype_prod_eq_prod (E := fun _ : Bool => Torus) f (μ := fun _ => torusHaar)
   rw [Fintype.prod_bool] at prod
   apply prod.trans
   change (∫ x : Torus, f true x ∂torusHaar)*(∫ x : Torus, f false x ∂torusHaar) = _

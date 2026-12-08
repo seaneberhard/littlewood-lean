@@ -68,7 +68,7 @@ theorem groupedMean_le_gridMass (P : ProgressionSum) {q : ℕ} [NeZero q] (hs : 
       ((ac.continuousOn.div continuousOn_id den).intervalIntegrable)
       (((continuous_const.mul (Fc j)).add continuous_const).intervalIntegrable ..) pt
     change (∫ s in (1:ℝ)..2,A s/s) ≤ ∫ s in (1:ℝ)..2,2*π*y*F j s+4*π*W*E at inte
-    rw [intervalIntegral.integral_add ((continuous_const.mul (Fc j)).intervalIntegrable ..) intervalIntegrable_const,
+    rw [intervalIntegral.integral_add (f := fun s => 2*π*y*F j s) (g := fun _ => 4*π*W*E) ((continuous_const.mul (Fc j)).intervalIntegrable ..) intervalIntegrable_const,
       intervalIntegral.integral_const_mul,intervalIntegral.integral_const] at inte
     norm_num only [show (2:ℝ)-1=1 by norm_num,one_smul] at inte
     have cW := mul_le_mul_of_nonneg_left (residueMass_weight P r R j) cpos
@@ -81,6 +81,6 @@ theorem groupedMean_le_gridMass (P : ProgressionSum) {q : ℕ} [NeZero q] (hs : 
   change _=(2*π*y/log 2)*(∫ s in (1:ℝ)..2,(q:ℝ)⁻¹*∑ j,F j s)+_
   rw [intervalIntegral.integral_const_mul,intervalIntegral.integral_finsetSum (fun j _ => (Fc j).intervalIntegrable ..),
     mul_add]
-  field_simp [np,hlog.ne']; ring
+  field_simp [np,hlog.ne']
 
 end Littlewood

@@ -74,7 +74,7 @@ theorem sumset_volume (Q : ThickProgression) {n : ℕ} (hn : 0 < n) :
   obtain ⟨m,rfl⟩ := Nat.exists_eq_succ_of_ne_zero hn.ne'
   let φ : ℝ →+ Torus :=
     { toFun := fun x => (x : Torus), map_zero' := AddCircle.coe_zero 1, map_add' := AddCircle.coe_add 1 }
-  have hφ : (φ : ℝ → Torus) = fun x => (x : Torus) := rfl
+  have hφ : (φ : ℝ → Torus) = fun x : ℝ => (x : Torus) := rfl
   obtain ⟨F,hF,hs⟩ := cover_add_sets (interval_cover φ Q.radius m) (steps_cover Q.steps m)
   apply (measureReal_mono (μ := torusHaar) (by simpa only [carrier,nsmul_add,hφ] using hs)).trans
   apply (finite_translates_volume F Q.carrier).trans

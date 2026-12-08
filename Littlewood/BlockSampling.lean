@@ -12,7 +12,7 @@ namespace Littlewood
 
 def blockPos (q H : ℕ) (x : ℤ) : ℤ := (x/q)%H
 
-private theorem pos_bounds {H : ℕ} (hH : 0 < H) (q : ℕ) (x : ℤ) :
+theorem blockPos_bounds {H : ℕ} (hH : 0 < H) (q : ℕ) (x : ℤ) :
     0 ≤ blockPos q H x ∧ blockPos q H x < H := by
   have hp : (0:ℤ) < H := by exact_mod_cast hH
   exact ⟨Int.emod_nonneg _ hp.ne',Int.emod_lt_of_pos _ hp⟩
@@ -24,7 +24,7 @@ theorem blockPos_add {q : ℕ} (hq : 0 < q) (H : ℕ) (x z : ℤ) :
 def blockSample (a : Coefficients) (q H : ℕ) (hH : 0 < H) (u : ℤ) : Coefficients :=
   Finsupp.onFinset ((Ico (0:ℤ) H).biUnion (fun j => shiftSet a.support ((j-u)*q)))
     (fun x => a (x+(u-blockPos q H x)*q)) (by
-      intro x hx; obtain ⟨hm,hl⟩ := pos_bounds hH q x
+      intro x hx; obtain ⟨hm,hl⟩ := blockPos_bounds hH q x
       apply mem_biUnion.mpr; refine ⟨blockPos q H x,mem_Ico.mpr ⟨hm,hl⟩,(mem_shiftSet ..).mpr ?_⟩
       rw [show x-(blockPos q H x-u)*q = x+(u-blockPos q H x)*q by ring]; exact Finsupp.mem_support_iff.mpr hx)
 
@@ -33,7 +33,7 @@ theorem blockSample_jump (a : Coefficients) {q H : ℕ} (hq : 0 < q) (hH : 0 < H
       if blockPos q H x = 0 then coeffDiff ((H:ℤ)*q) a (x+u*q) else 0 := by
   have h := blockPos_add hq H x (-1)
   simp only [neg_one_mul,← sub_eq_add_neg,Int.reduceNeg] at h
-  obtain ⟨hm,hl⟩ := pos_bounds hH q x
+  obtain ⟨hm,hl⟩ := blockPos_bounds hH q x
   by_cases hz : blockPos q H x = 0
   · have h0 : blockPos q H (x-q) = (H:ℤ)-1 := by
       have hp : (0:ℤ) < H := by exact_mod_cast hH
@@ -98,7 +98,7 @@ theorem blockSample_total_error (a : Coefficients) {q H : ℕ} (hH : 0 < H) :
     subst v; rfl
   have h := sum_injection X Y f (fun p => ((g p.1 p.2:ℤ):ℝ)^2) (fun _ => sq_nonneg _) inj (by
     intro p hp; obtain ⟨hl,hu⟩ := mem_Ico.mp (mem_sigma.mp hp).1
-    have hpos := pos_bounds hH q p.2
+    have hpos := blockPos_bounds hH q p.2
     exact mem_sigma.mpr ⟨mem_Icc.mpr ⟨by dsimp [f]; omega,by dsimp [f]; omega⟩,Finsupp.mem_support_iff.mpr ((eq p) ▸ Finsupp.mem_support_iff.mp (mem_sigma.mp hp).2)⟩)
   change (∑ u ∈ U, ∑ x ∈ (J u).support, ((J u x:ℤ):ℝ)^2) ≤ ∑ z ∈ _, ∑ x ∈ (g z).support, ((g z x:ℤ):ℝ)^2
   rw [sum_sigma',sum_sigma']; exact (sum_congr rfl (fun p _ => by rw [eq p])).le.trans h

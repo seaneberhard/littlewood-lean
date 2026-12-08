@@ -10,7 +10,7 @@ noncomputable section
 open Finset
 namespace Littlewood
 
-private theorem exits_bad (V : Finset ℤ) (x s : ℤ) (hs : 0 < s) :
+theorem exists_exit_backward (V : Finset ℤ) (x s : ℤ) (hs : 0 < s) :
     ∃ n : ℕ, n ≤ V.card ∧ x-(n:ℤ)*s ∉ V := by
   by_contra! h
   have b := card_le_card_of_injOn (s := range (V.card+1)) (t := V) (fun i : ℕ => x-(i:ℤ)*s)
@@ -19,7 +19,7 @@ private theorem exits_bad (V : Finset ℤ) (x s : ℤ) (hs : 0 < s) :
   simp at b
 
 def backwardLength (V : Finset ℤ) (x s : ℤ) (hs : 0 < s) :=
-  Nat.find (show ∃ n : ℕ, x-(n:ℤ)*s ∉ V from (exits_bad V x s hs).imp (fun _ h => h.2))
+  Nat.find (show ∃ n : ℕ, x-(n:ℤ)*s ∉ V from (exists_exit_backward V x s hs).imp (fun _ h => h.2))
 
 def backAnchor (V : Finset ℤ) (x s : ℤ) (hs : 0 < s) := x-(backwardLength V x s hs:ℤ)*s
 
@@ -27,7 +27,7 @@ theorem backAnchor_good (V : Finset ℤ) (x s : ℤ) (hs : 0 < s) : backAnchor V
   unfold backAnchor backwardLength; exact Nat.find_spec (p := fun n : ℕ => x-(n:ℤ)*s ∉ V) _
 
 theorem backwardLength_bound (V : Finset ℤ) (x s : ℤ) (hs : 0 < s) : backwardLength V x s hs ≤ V.card := by
-  obtain ⟨n,hn,he⟩ := exits_bad V x s hs; exact (Nat.find_min' _ he).trans hn
+  obtain ⟨n,hn,he⟩ := exists_exit_backward V x s hs; exact (Nat.find_min' _ he).trans hn
 
 theorem backAnchor_at_good (V : Finset ℤ) {x s : ℤ} (hs : 0 < s) (hx : x ∉ V) :
     backAnchor V x s hs = x := by

@@ -12,16 +12,16 @@ open MeasureTheory Finset Real
 open scoped symmDiff Classical
 namespace Littlewood
 
-private theorem distance_exists (A : Finset ℤ) : ∃ d : ℕ, ∃ p : AP,(A ∆ p.points).card=d :=
+theorem progressionDistance_exists (A : Finset ℤ) : ∃ d : ℕ, ∃ p : AP,(A ∆ p.points).card=d :=
   ⟨_,⟨0,1,by decide,0⟩,rfl⟩
 
-def progressionDistance (A : Finset ℤ) : ℕ := Nat.find (distance_exists A)
+def progressionDistance (A : Finset ℤ) : ℕ := Nat.find (progressionDistance_exists A)
 
 theorem progressionDistance_attained (A : Finset ℤ) :
-    ∃ p : AP,(A ∆ p.points).card=progressionDistance A := Nat.find_spec (distance_exists A)
+    ∃ p : AP,(A ∆ p.points).card=progressionDistance A := Nat.find_spec (progressionDistance_exists A)
 
 theorem progressionDistance_le (A : Finset ℤ) (p : AP) :
-    progressionDistance A ≤ (A ∆ p.points).card := Nat.find_min' (distance_exists A) ⟨p,rfl⟩
+    progressionDistance A ≤ (A ∆ p.points).card := Nat.find_min' (progressionDistance_exists A) ⟨p,rfl⟩
 
 /-- The full conclusion of Proposition 2.27 for a fixed positive coefficient. -/
 def StableProgressionLower (γ : ℝ) : Prop :=

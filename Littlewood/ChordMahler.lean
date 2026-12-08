@@ -30,7 +30,7 @@ theorem mean_inv_affine_chord {p q : ℝ} (hp : 0<p) (hq : 0 ≤ q) :
   have inside (s : ℝ) (hs : s ∈ ball p (p/2)) : p/2<s := by
     rw [mem_ball,Real.dist_eq,abs_lt] at hs; linarith only [hs.1]
   have D := hasDerivAt_integral_of_dominated_loc_of_deriv_le (μ := torusHaar) (x₀ := p) (F := F) (F' := V)
-    (bound := fun _ => (p/2)⁻¹) (half_pos hp)
+    (bound := fun _ => (p/2)⁻¹) (Metric.ball_mem_nhds p (half_pos hp))
     (Eventually.of_forall fun s => (Real.measurable_log.comp (continuous_const.add cont).measurable).aestronglyMeasurable)
     (((continuous_const.add cont).log fun x => (add_pos_of_pos_of_nonneg hp (nn x)).ne').integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _))
     ((continuous_const.add cont).measurable.inv.aestronglyMeasurable)
@@ -49,7 +49,7 @@ theorem mean_inv_affine_chord {p q : ℝ} (hp : 0<p) (hq : 0 ≤ q) :
       (((1+(1*(p+4*q)+p*1)/(2*d))/2)/((p+2*q+d)/2)) p := by
     apply HasDerivAt.log _ (by change (p+2*q+d)/2 ≠ 0; positivity)
     apply HasDerivAt.div_const
-    exact ((hasDerivAt_id p).add_const (2*q)).add (((hasDerivAt_id p).mul ((hasDerivAt_id p).add_const (4*q))).sqrt (by positivity))
+    exact ((hasDerivAt_id p).add_const (2*q)).add (((hasDerivAt_id p).mul ((hasDerivAt_id p).add_const (4*q))).sqrt (by change p*(p+4*q) ≠ 0; positivity))
   have eq : (fun s => ∫ x,F s x ∂torusHaar) =ᶠ[𝓝 p] fun s => log ((s+2*q+√(s*(s+4*q)))/2) := by
     filter_upwards [lt_mem_nhds hp] with s hs using log_mean_affine_chord hs hq
   have h := (D.2.congr_of_eventuallyEq eq.symm).unique der

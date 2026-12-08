@@ -18,7 +18,7 @@ private theorem integrable_of_finite_means {Ω : Type*} [MeasurableSpace Ω] {μ
     (pt : ∀ᵐ x ∂μ,Tendsto (fun n => f n x) atTop (𝓝 (g x)))
     (mv : Tendsto (fun n => ∫ x,f n x ∂μ) atTop (𝓝 L)) : Integrable g μ := by
   refine ⟨gm,(hasFiniteIntegral_iff_ofReal gp).mpr ?_⟩
-  have fat := lintegral_liminf_le' (μ := μ) (f := fun n x => ENNReal.ofReal (f n x))
+  have fat := lintegral_liminf_le' (μ := μ) (u := atTop) (f := fun n x => ENNReal.ofReal (f n x))
     (fun n => ENNReal.continuous_ofReal.measurable.comp_aemeasurable (hi n).aemeasurable)
   have eq : (∫⁻ x,ENNReal.ofReal (g x) ∂μ)=(∫⁻ x,liminf (fun n => ENNReal.ofReal (f n x)) atTop ∂μ) := by
     apply lintegral_congr_ae
@@ -63,7 +63,7 @@ theorem log_chord_integrable_mean :
     have t₁ := (mc.continuousAt.tendsto.comp rt).log (show M 0 ≠ 0 by rw [m0]; norm_num)
     have id (n) : (∫ x,f n x ∂torusHaar)=log 5-log (M (r n)) := by
       rw [show (∫ x,f n x ∂torusHaar)=_ from integral_sub (integrable_const (log 5)) (fi n),ev]; simp
-    simp_rw [id]; simpa only [m0,log_one,sub_zero] using (tendsto_const_nhds (x := log 5)).sub t₁
+    simp_rw [id]; simpa only [Function.comp_apply,m0,log_one,sub_zero] using (tendsto_const_nhds (x := log 5)).sub t₁
   have it : Integrable g torusHaar := integrable_of_finite_means ip fp (measurable_const.sub (measurable_log.comp uc.measurable)).aestronglyMeasurable gp pt mv
   have mono : ∀ᵐ x ∂torusHaar,Monotone fun n => f n x := by
     apply Eventually.of_forall

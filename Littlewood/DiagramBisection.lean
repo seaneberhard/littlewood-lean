@@ -66,6 +66,7 @@ private theorem exp_log_mean_le {X : Type*} [MeasurableSpace X] {μ : Measure X}
   simp only [integral_const,probReal_univ,one_smul,show (∫ x,log (r x) ∂μ)=m from rfl,sub_self,zero_add] at M
   simpa using (le_div_iff₀ (exp_pos m)).mp M
 
+set_option maxHeartbeats 700000 in
 /-- Equation (4.8) with the parent Mahler term written as
 μ² / (2 t⁴ exp(2 L_G(t))). -/
 theorem Diagram.bisection_at_scale (G : Diagram) {t : ℝ} (ht : 0<t) :
@@ -107,10 +108,11 @@ theorem Diagram.bisection_at_scale (G : Diagram) {t : ℝ} (ht : 0<t) :
     have plain (s : ℝ) : kernel s t=log (1+s^2/t^2) := by rw [kernel,div_pow]
     dsimp only [L,C,r,f,U]; rw [plus,minus,layer,layer,plain,plain]
     simpa only [a,bn] using paired_log a b (sq_pos_of_pos ht)
-  have M := integral_mono_ae (((ci 0).add (ci 1)).div_const 2 |>.add ri) (li.add ((mp.integrable_comp li.aestronglyMeasurable).mpr li)) point
+  have M := integral_mono_ae (f := fun x => (C 0 x+C 1 x)/2+r x) (g := fun x => L x+L (shift x))
+    (((ci 0).fun_add (ci 1)).div_const 2 |>.fun_add ri) (li.fun_add ((mp.integrable_comp li.aestronglyMeasurable).mpr li)) point
   change (∫ x,(C 0 x+C 1 x)/2+r x ∂μ) ≤ ∫ x,L x+L (shift x) ∂μ at M
-  rw [integral_add (f := fun x => (C 0 x+C 1 x)/2) (((ci 0).add (ci 1)).div_const 2) ri,integral_div,integral_add (ci 0) (ci 1),
-    cs,cs,integral_add (g := fun x => L (shift x)) li ((mp.integrable_comp li.aestronglyMeasurable).mpr li),integral_pull mp li] at M
+  rw [integral_add (f := fun x => (C 0 x+C 1 x)/2) (((ci 0).fun_add (ci 1)).div_const 2) ri,integral_div,integral_add (ci 0) (ci 1),
+    cs,cs,integral_add (g := fun x => L (shift x)) li ((mp.integrable_comp li.aestronglyMeasurable).mpr li),integral_pull (g := L) mp li] at M
   obtain ⟨nz,gi,_⟩ := G.mahler_bound
   have fp : ∀ᵐ x ∂μ,0<f x := nz.mono fun x hx =>
     div_pos (div_pos (sq_pos_of_pos (norm_pos_iff.mpr hx)) (sq_pos_of_pos ht)) (by linarith only [ui x])
@@ -119,14 +121,14 @@ theorem Diagram.bisection_at_scale (G : Diagram) {t : ℝ} (ht : 0<t) :
     have hp := norm_pos_iff.mpr hx
     dsimp only [f,U,L,kernel]; rw [log_div (by positivity) (by positivity),log_div (by positivity) (by positivity),
       log_pow,div_pow]; norm_num
-  have lf := (((gi.const_mul 2).sub (integrable_const (log (t^2)))).sub li).congr fid.symm
+  have lf : Integrable (fun x => log (f x)) μ := (((gi.const_mul 2).sub (integrable_const (log (t^2)))).sub li).congr fid.symm
   have fs : (∫ x,log (f x) ∂μ)=2*(∫ x,log ‖G.eval x‖ ∂μ)-log (t^2)-G.logLayer t := by
     rw [integral_congr_ae fid,integral_sub (f := fun x => 2*log ‖G.eval x‖-log (t^2)) ((gi.const_mul 2).sub (integrable_const _)) li,
-      integral_sub (gi.const_mul 2) (integrable_const _),integral_const_mul]
+      integral_sub (f := fun x => 2*log ‖G.eval x‖) (g := fun _ => log (t^2)) (gi.const_mul 2) (integrable_const _),integral_const_mul]
     simp only [integral_const,probReal_univ,one_smul]; rfl
   have logprod : (fun x => log (r x)) =ᵐ[μ] fun x => log (f x)+log (f (shift x)) := by
     filter_upwards [fp,mp.quasiMeasurePreserving.ae fp] with x h k using log_mul h.ne' k.ne'
-  have av := exp_log_mean_le ((fp.and (mp.quasiMeasurePreserving.ae fp)).mono fun _ h => mul_pos h.1 h.2)
+  have av := exp_log_mean_le (r := r) ((fp.and (mp.quasiMeasurePreserving.ae fp)).mono fun _ h => mul_pos h.1 h.2)
       ((lf.add ((mp.integrable_comp lf.aestronglyMeasurable).mpr lf)).congr logprod.symm) ri
   rw [integral_congr_ae logprod,integral_add (g := fun x => log (f (shift x))) lf ((mp.integrable_comp lf.aestronglyMeasurable).mpr lf),integral_pull (g := fun x => log (f x)) mp lf,
     fs,exp_add,exp_sub,exp_sub,exp_log (sq_pos_of_pos ht)] at av

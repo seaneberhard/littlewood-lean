@@ -26,7 +26,7 @@ theorem zero_integral_of_truncated_norm_law {Ω : Type*} [MeasurableSpace Ω]
     apply tendsto_integral_of_dominated_convergence (fun x => |‖f x‖-‖g x‖|)
       (fun k => ((int f mf k).sub (int g mg k)).aestronglyMeasurable) diff.abs
     · intro k; apply ae_of_all; intro x
-      simpa only [S,Real.norm_eq_abs,sub_self,abs_zero,max_eq_left (abs_nonneg (‖f x‖-‖g x‖))] using
+      simpa only [S,Pi.sub_apply,Real.norm_eq_abs,sub_self,abs_zero,max_eq_left (abs_nonneg (‖f x‖-‖g x‖))] using
         abs_min_sub_min_le_max ‖f x‖ (k:ℝ) ‖g x‖ (k:ℝ)
     · apply ae_of_all; intro x
       obtain ⟨n,hn⟩ := exists_nat_ge (max ‖f x‖ ‖g x‖)

@@ -18,7 +18,7 @@ def modulatedError (P : ProgressionSum) (p : AP) (ε u : ℤ) : ℤ :=
 theorem modulatedError_nonneg (P : ProgressionSum) (p : AP) (ε u : ℤ) : 0 ≤ modulatedError P p ε u :=
   sum_nonneg (fun _ _ => sq_nonneg _)
 
-private theorem signedDistance_exists (P : ProgressionSum) :
+theorem signedDistance_exists (P : ProgressionSum) :
     ∃ d : ℕ, ∃ (p : AP) (ε u : ℤ),|ε|=1 ∧ |u|=1 ∧ (d:ℤ)=modulatedError P p ε u := by
   let p : AP := ⟨0,1,by decide,0⟩
   exact ⟨(modulatedError P p 1 1).toNat,p,1,1,by decide,by decide,Int.toNat_of_nonneg (modulatedError_nonneg ..)⟩

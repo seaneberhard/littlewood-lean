@@ -15,24 +15,24 @@ namespace Littlewood.Diagrams
 
 def level (p q k m : ℤ) : ℤ := p*k+q*m
 
-private def sourceColumn (p q lo hi k m : ℤ) : ℤ :=
+def sourceColumn (p q lo hi k m : ℤ) : ℤ :=
   if level p q k m=lo then k-1 else if level p q k m=hi-p then k+1 else k
 
-private theorem source_near (p q lo hi k m : ℤ) :
+theorem source_near (p q lo hi k m : ℤ) :
     k-1 ≤ sourceColumn p q lo hi k m ∧ sourceColumn p q lo hi k m ≤ k+1 := by
   unfold sourceColumn; split_ifs <;> omega
 
-private def Ray.copyColumns (r : Ray) (p q lo hi m : ℤ) : Ray where
+def Ray.copyColumns (r : Ray) (p q lo hi m : ℤ) : Ray where
   coeff k := r.coeff (sourceColumn p q lo hi k m)
   left := r.left-1
   right := r.right+1
   below := by intro k hk; apply r.below; have := source_near p q lo hi k m; omega
   above := by intro k hk; apply r.above; have := source_near p q lo hi k m; omega
 
-private def shiftedCandidates (S : Finset (ℤ×ℤ)) : Finset (ℤ×ℤ) :=
+def shiftedCandidates (S : Finset (ℤ×ℤ)) : Finset (ℤ×ℤ) :=
   S ∪ S.image (fun v => (v.1+1,v.2)) ∪ S.image (fun v => (v.1-1,v.2))
 
-private theorem source_candidate {S : Finset (ℤ×ℤ)} {p q lo hi k m : ℤ}
+theorem source_candidate {S : Finset (ℤ×ℤ)} {p q lo hi k m : ℤ}
     (h : (sourceColumn p q lo hi k m,m) ∈ S) : (k,m) ∈ shiftedCandidates S := by
   unfold sourceColumn at h; unfold shiftedCandidates
   split_ifs at h with h1 h2

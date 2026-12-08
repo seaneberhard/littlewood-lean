@@ -11,10 +11,10 @@ open Finset
 open scoped symmDiff
 namespace Littlewood
 
-private def bit (A : Finset ℤ) (x : ℤ) : ℕ := if x ∈ A then 1 else 0
+def indicatorBit (A : Finset ℤ) (x : ℤ) : ℕ := if x ∈ A then 1 else 0
 
 def windowCount (A : Finset ℤ) (q H : ℕ) (x : ℤ) : ℕ :=
-  ∑ i ∈ range H, bit A (x-(i:ℤ)*q)
+  ∑ i ∈ range H, indicatorBit A (x-(i:ℤ)*q)
 
 def windowLayer (A : Finset ℤ) (q H k : ℕ) : Finset ℤ :=
   ((range H).biUnion (fun i => shiftSet A ((i:ℤ)*q))).filter (fun x => k < windowCount A q H x)
@@ -24,13 +24,13 @@ theorem mem_windowLayer (A : Finset ℤ) (q H k : ℕ) (x : ℤ) :
   constructor
   · exact fun h => (mem_filter.mp h).2
   · intro hx; apply mem_filter.mpr; refine ⟨?_,hx⟩
-    by_contra hn; have he (i : ℕ) (hi : i ∈ range H) : bit A (x-(i:ℤ)*q) = 0 := by
+    by_contra hn; have he (i : ℕ) (hi : i ∈ range H) : indicatorBit A (x-(i:ℤ)*q) = 0 := by
       apply if_neg; intro h; exact hn (mem_biUnion.mpr ⟨i,hi,(mem_shiftSet ..).mpr h⟩)
     have hz : windowCount A q H x = 0 := sum_eq_zero he; omega
 
 theorem window_shift_identity (A : Finset ℤ) (q H : ℕ) (x : ℤ) :
-    windowCount A q H x+bit A (x-(H:ℤ)*q) = windowCount A q H (x-q)+bit A x := by
-  have h := sum_range_succ' (fun i : ℕ => bit A (x-(i:ℤ)*q)) H
+    windowCount A q H x+indicatorBit A (x-(H:ℤ)*q) = windowCount A q H (x-q)+indicatorBit A x := by
+  have h := sum_range_succ' (fun i : ℕ => indicatorBit A (x-(i:ℤ)*q)) H
   rw [sum_range_succ] at h
   simp only [Nat.cast_zero,zero_mul,sub_zero,Nat.cast_succ,add_mul,one_mul] at h
   simpa only [windowCount,show ∀ y : ℤ, x-(y*q+q) = x-q-y*q by intro; ring] using h
@@ -40,7 +40,7 @@ private theorem layer_change {A : Finset ℤ} {q H k : ℕ} {x : ℤ}
     x ∈ A ∆ shiftSet A ((H:ℤ)*q) ∧ k = min (windowCount A q H x) (windowCount A q H (x-q)) := by
   simp only [mem_symmDiff,mem_shiftSet,mem_windowLayer] at hx ⊢
   have h := window_shift_identity A q H x
-  unfold bit at h
+  unfold indicatorBit at h
   by_cases ha : x ∈ A <;> by_cases hb : x-(H:ℤ)*q ∈ A <;> simp [ha,hb] at h ⊢ <;> omega
 
 theorem window_total_changes (A : Finset ℤ) (q H : ℕ) (J : Finset ℕ) :
@@ -68,13 +68,13 @@ theorem window_layer_error (A : Finset ℤ) (q h k : ℕ) (hk₁ : h ≤ k) (hk�
     simp only [mem_symmDiff,mem_windowLayer] at hx
     by_cases ha : x ∈ A
     · have hw : windowCount A q H x ≤ k := by apply le_of_not_gt; tauto
-      have he (i : ℕ) : (if x ∈ F i then (1:ℕ) else 0) + bit A (x-(i:ℤ)*q) = 1 := by
-        by_cases hs : x-(i:ℤ)*q ∈ A <;> simp [F,mem_symmDiff,bit,mem_shiftSet,ha,hs]
+      have he (i : ℕ) : (if x ∈ F i then (1:ℕ) else 0) + indicatorBit A (x-(i:ℤ)*q) = 1 := by
+        by_cases hs : x-(i:ℤ)*q ∈ A <;> simp [F,mem_symmDiff,indicatorBit,mem_shiftSet,ha,hs]
       have H' := sum_congr (s₁ := range H) rfl (fun i _ => he i)
       simp only [sum_add_distrib,sum_const,card_range,smul_eq_mul,mul_one] at H'
       change _ + windowCount A q H x = H at H'; have hH : H = 4*h := rfl; omega
     · have hw : k < windowCount A q H x := by tauto
-      have he (i : ℕ) : (if x ∈ F i then (1:ℕ) else 0) = bit A (x-(i:ℤ)*q) := by simp [F,mem_symmDiff,bit,mem_shiftSet,ha]
+      have he (i : ℕ) : (if x ∈ F i then (1:ℕ) else 0) = indicatorBit A (x-(i:ℤ)*q) := by simp [F,mem_symmDiff,indicatorBit,mem_shiftSet,ha]
       simp_rw [he]; exact hk₁.trans hw.le
   have H₁ := sum_le_sum pt
   simp only [sum_const,nsmul_eq_mul] at H₁; rw [sum_comm] at H₁

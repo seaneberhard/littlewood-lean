@@ -61,8 +61,8 @@ def LocalDeficitBound (A : Finset ℤ) (D t : ℝ) : Prop :=
     (∫ x,‖positiveSum A x-g x‖^2 ∂torusHaar) ≤ u →
     sharpConstant*log ((A.card:ℝ)/u)-D ≤ ∫ x,‖g x‖ ∂torusHaar
 
-/-- A bound on excess mass controls all truncated first moments. -/
 set_option maxHeartbeats 750000 in
+/-- A bound on excess mass controls all truncated first moments. -/
 theorem clippedMass_of_excess (A : Finset ℤ) (hA : A.Nonempty) (f : Torus → ℂ) (hf : MemLp f 2 torusHaar)
     {D t S : ℝ} (ht : 0<t) (he : (∫ x, ‖positiveSum A x-f x‖^2 ∂torusHaar) ≤ t)
     (bad : (∫ x, ‖f x‖ ∂torusHaar) ≤ sharpConstant*log ((A.card:ℝ)/t)-D+S)
@@ -79,13 +79,15 @@ theorem clippedMass_of_excess (A : Finset ℤ) (hA : A.Nonempty) (f : Torus → 
     have iA : Integrable (fun x => ‖positiveSum A x-f x‖^2) torusHaar := ((cm_l2 _).sub hf).integrable_norm_pow (p := 2) (by decide)
     have iB : Integrable (fun x => ‖f x-g x‖^2) torusHaar := (hf.sub hg).integrable_norm_pow (p := 2) (by decide)
     have iG : Integrable (fun x => ‖positiveSum A x-g x‖^2) torusHaar := ((cm_l2 _).sub hg).integrable_norm_pow (p := 2) (by decide)
-    have h := integral_mono iG ((iA.const_mul 2).add (iB.const_mul 2)) (fun x => by
+    have leftI := iA.const_mul (2 : ℝ)
+    have rightI := iB.const_mul (2 : ℝ)
+    have sumI := leftI.fun_add rightI
+    have h := integral_mono iG sumI (fun x => by
       have tri := norm_add_le (positiveSum A x-f x) (f x-g x)
       rw [sub_add_sub_cancel] at tri
       change ‖positiveSum A x-g x‖^2 ≤ 2*‖positiveSum A x-f x‖^2+2*‖f x-g x‖^2
       nlinarith only [pow_le_pow_left₀ (norm_nonneg _) tri 2,sq_nonneg (‖positiveSum A x-f x‖-‖f x-g x‖)])
-    change _ ≤ ∫ x,2*‖positiveSum A x-f x‖^2+2*‖f x-g x‖^2 ∂torusHaar at h
-    rw [integral_add (iA.const_mul _) (iB.const_mul _),integral_const_mul,integral_const_mul] at h
+    rw [integral_add (f := fun x => 2*‖positiveSum A x-f x‖^2) (g := fun x => 2*‖f x-g x‖^2) leftI rightI,integral_const_mul,integral_const_mul] at h
     change _ ≤ r*L at en; dsimp only [u]; linarith only [h,he,en]
   have low := localB g u hg hu errG
   change (∫ x, ‖g x‖ ∂torusHaar)=(∫ x, ‖f x‖ ∂torusHaar)-L at mass

@@ -23,7 +23,7 @@ private theorem chord_slice {s : ℝ} (hs : 0 ≤ s) :
   let d (x : Torus) := ‖1-fourier 1 x‖
   have dc : Continuous d := (continuous_const.sub (fourier 1).continuous).norm
   let a (x : Torus) := log (s^2+d x^2)
-  have ac : Continuous a := (continuous_const.add (dc.pow 2)).log (fun x => by positivity)
+  have ac : Continuous a := (continuous_const.add (dc.pow 2)).log (fun x => (add_pos_of_pos_of_nonneg (sq_pos_of_pos h) (sq_nonneg (d x))).ne')
   have ai : Integrable a torusHaar := ac.integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)
   have eq : f =ᵐ[torusHaar] fun x => a x-2*log (d x) := by
     filter_upwards [nonzero_character_ae] with x hx
@@ -91,7 +91,7 @@ theorem intervalLayer_le {t : ℝ} (ht : 0<t) : intervalLayer t ≤ (4/π)/t := 
   let b (w : Torus) := ‖1-fourier 1 w‖/t
   have cm : (∫ w : Torus,b w ∂torusHaar)=(4/π)/t := by
     dsimp only [b]; rw [integral_div]; congr 1
-    simpa using chord_mean_frequency 1 (by decide) 1 (-1) (by simp) (by simp)
+    simpa [sub_eq_add_neg] using chord_mean_frequency 1 (by decide) 1 (-1) (by simp) (by simp)
   rw [← cm]
   have bc : Continuous b := by unfold b; fun_prop
   have cont : Continuous (fun w => 2*arsinh (b w/2)) := continuous_const.mul (continuous_arsinh.comp (bc.div_const 2))

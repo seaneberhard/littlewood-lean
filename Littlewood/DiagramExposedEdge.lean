@@ -14,11 +14,11 @@ open Finset Set
 open scoped Classical
 namespace Littlewood.Diagrams
 
-private def candidates (G : Diagram) : Finset (ℤ×ℤ) :=
+def jumpCandidates (G : Diagram) : Finset (ℤ×ℤ) :=
   { (0,0),(0,1) } ∪ G.sites ∪ G.sites.image (fun v => (v.1+1,v.2))
 
 def Diagram.jumps (G : Diagram) : Finset (ℤ×ℤ) :=
-  (candidates G).filter (fun v => G.rowValue v.1 v.2 ≠ G.rowValue (v.1-1) v.2)
+  (jumpCandidates G).filter (fun v => G.rowValue v.1 v.2 ≠ G.rowValue (v.1-1) v.2)
 
 theorem Diagram.mem_jumps (G : Diagram) (k m : ℤ) :
     (k,m) ∈ G.jumps ↔ G.rowValue k m ≠ G.rowValue (k-1) m := by
@@ -32,8 +32,8 @@ theorem Diagram.mem_jumps (G : Diagram) (k m : ℤ) :
   apply jump; rw [base k (Or.inl rfl),base (k-1) (Or.inr rfl)]
   by_cases hk : k=0
   · subst k
-    have z : m≠0 := by intro eq; subst m; apply h; simp [candidates]
-    have o : m≠1 := by intro eq; subst m; apply h; simp [candidates]
+    have z : m≠0 := by intro eq; subst m; apply h; simp [jumpCandidates]
+    have o : m≠1 := by intro eq; subst m; apply h; simp [jumpCandidates]
     simp [baselineRow,z,o]
   · have e : 0 ≤ k ↔ 0 ≤ k-1 := by omega
     simp only [baselineRow,e]

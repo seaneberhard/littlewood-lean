@@ -53,7 +53,7 @@ theorem double_cover (Q : ThickProgression) :
     ∃ F : Finset Torus, F.card ≤ 2^(Q.steps.length+1) ∧ Q.carrier+Q.carrier ⊆ (F:Set Torus)+Q.carrier := by
   let φ : ℝ →+ Torus :=
     { toFun := fun x => (x : Torus), map_zero' := AddCircle.coe_zero 1, map_add' := AddCircle.coe_add 1 }
-  have hφ : (φ : ℝ → Torus) = fun x => (x : Torus) := rfl
+  have hφ : (φ : ℝ → Torus) = fun x : ℝ => (x : Torus) := rfl
   simpa only [Cover,carrier,hφ,pow_succ,mul_comm] using cover_add (cover_interval φ Q.radius) (cover_offsets Q.steps)
 
 theorem translate_volume (a : Torus) (S : Set Torus) :

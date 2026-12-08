@@ -69,11 +69,11 @@ theorem cleared_endpoint_estimate {n : ℕ} (V W : ℂ[X]) (hv : V.natDegree ≤
     let w := fourier 1 x
     have ww : ‖W.eval w‖=‖W'.eval w‖ := by rw [conjugateReflect_eval hw.le (norm_character 1 x),norm_mul,norm_pow,norm_character,one_pow,one_mul,Complex.norm_conj]
     have kval : z₀*W.eval w+z₁*W'.eval w=K.eval w := by simp only [K,endpointPart,eval_add,eval_mul,eval_C,z₀,z₁,W']
-    have rec : R.eval w+K.eval w=V.eval w := by change (V-K).eval w+K.eval w=V.eval w; rw [eval_sub,sub_add_cancel]
+    have reconstruct : R.eval w+K.eval w=V.eval w := by change (V-K).eval w+K.eval w=V.eval w; rw [eval_sub,sub_add_cancel]
     have ae : A.eval w=R.eval w+K.eval w/(H:ℂ) := by dsimp only [A]; rw [eval_add,eval_mul,eval_C]; ring
     have be : B.eval w=f.a*W.eval w+f.b*W'.eval w := by simp only [B,eval_add,eval_mul,eval_C]
     have h := f.identity ul (R.eval w) (W.eval w) (W'.eval w) ww
-    dsimp only at h; rw [kval,rec,← be] at h
+    dsimp only at h; rw [kval,reconstruct,← be] at h
     change u*(S*‖W.eval w‖^2+‖R.eval w‖^2)+H*(‖A.eval w‖^2+‖B.eval w‖^2)=T*‖W.eval w‖^2+‖V.eval w‖^2
     rw [ae]; exact h.symm
   have cont (p : ℂ[X]) : Continuous (polynomialSquare p) := ((p.continuous.comp (fourier 1).continuous).norm).pow 2

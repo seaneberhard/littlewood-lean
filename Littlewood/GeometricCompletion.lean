@@ -31,7 +31,7 @@ theorem scalar_factor {R : ℝ} {c : ℂ} (h : 2*‖c‖ ≤ R) :
   refine ⟨(a:ℂ),(b:ℂ)*conj c/‖c‖,?_,?_⟩
   · simp only [map_div₀,map_mul,Complex.conj_ofReal,Complex.conj_conj]
     have eq : (a:ℂ)*b=(‖c‖:ℂ) := by exact_mod_cast ab
-    field_simp [Complex.ofReal_ne_zero.mpr nz]; linear_combination c*eq
+    rw [← mul_div_assoc, ← mul_assoc, eq, mul_div_cancel_left₀ _ (Complex.ofReal_ne_zero.mpr nz)]
   · simp only [norm_div,norm_mul,Complex.norm_conj,Complex.norm_real,Real.norm_eq_abs,abs_of_nonneg (norm_nonneg c),mul_div_cancel_right₀ _ nz,sq_abs,both]
 
 
@@ -54,7 +54,7 @@ theorem square_completion {T S u : ℝ} {z₀ z₁ : ℂ} (up : 0 ≤ u) (ul : u
   have nc : ‖C‖=β*‖z₀‖*‖z₁‖ := by dsimp only [C]; rw [norm_mul,norm_mul,norm_neg,Complex.norm_real,Real.norm_eq_abs,abs_of_nonneg bp,Complex.norm_conj]
   have ok : 2*‖C‖ ≤ R := by
     rw [nc]; dsimp only [R,β]
-    have eq : (T-u*S)/H-u/H^2*(‖z₀‖^2+‖z₁‖^2)=((T-u*S)*H-u*(‖z₀‖^2+‖z₁‖^2))/H^2 := by field_simp; ring
+    have eq : (T-u*S)/H-u/H^2*(‖z₀‖^2+‖z₁‖^2)=((T-u*S)*H-u*(‖z₀‖^2+‖z₁‖^2))/H^2 := by field_simp
     rw [eq,show 2*(u/H^2*‖z₀‖*‖z₁‖)=(2*u*‖z₀‖*‖z₁‖)/H^2 by ring,div_le_div_iff_of_pos_right (pow_pos hp 2)]
     dsimp only [H]; linarith only [budget]
   obtain ⟨a,b,hc,hl⟩ := scalar_factor ok
@@ -90,7 +90,7 @@ theorem SquareCompletion.identity {T S u : ℝ} {z₀ z₁ : ℂ} (C : SquareCom
   rw [balance]
   change T*‖w‖^2+‖q+k‖^2=u*(S*‖w‖^2+‖q‖^2)+H*(‖q+k/(H:ℂ)‖^2+(r*‖w‖^2-β*‖k‖^2))
   have hr : H*r=T-u*S := by dsimp only [r]; field_simp
-  have hb : H*β=u/H := by dsimp only [β]; field_simp; ring
+  have hb : H*β=u/H := by dsimp only [β]; field_simp
   linear_combination shift-‖w‖^2*hr+‖k‖^2*hb
 
 end Littlewood

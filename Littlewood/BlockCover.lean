@@ -96,7 +96,7 @@ theorem exceptional_block_cover {q H : ℕ} (hq : 0 < q) (hH : 0 < H)
     have hlt : ((b y ∩ X) ∪ U).card < (b y).card := by
       rw [hb]; apply lt_of_le_of_lt (card_union_le ..)
       exact_mod_cast (show ((b y ∩ X).card:ℝ)+(U.card:ℝ) < H by linarith)
-    obtain ⟨x,hb',hmissing⟩ := exists_mem_not_mem_of_card_lt_card hlt
+    obtain ⟨x,hb',hmissing⟩ := exists_mem_notMem_of_card_lt_card hlt
     refine ⟨x,hb',fun he => hmissing (mem_union_left _ (mem_inter.mpr ⟨hb',he⟩)),?_⟩
     intro p hp hit
     exact hmissing (mem_union_right _ (mem_biUnion.mpr ⟨p,List.mem_toFinset.mpr hp,mem_inter.mpr ⟨hb',hit⟩⟩))
