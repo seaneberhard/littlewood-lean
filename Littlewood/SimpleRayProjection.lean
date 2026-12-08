@@ -71,7 +71,7 @@ theorem chord_weighted_excess (X : Finset (ℤ×ℤ)) (off : ∀ p ∈ X, p.2 �
   rw [← mean]; exact integral_mono (regular (Complex.continuous_re.comp tc))
     (regular (((continuous_const.sub (fourier 1).continuous).norm.div_const 2).mul ec)) bound
 
-private theorem presentation (G : Diagram) {a b : ℤ}
+theorem presentation (G : Diagram) {a b : ℤ}
     (ha : ∀ k,G.α.coeff k=true ↔ a ≤ k) (hb : ∀ k,G.β.coeff k=true ↔ b ≤ k) :
     let transform := fun p : ℤ×ℤ => (p.1+(a-b)*p.2-a,p.2)
     let X := G.extra.image transform

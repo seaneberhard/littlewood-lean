@@ -14,7 +14,7 @@ namespace Littlewood.Diagrams
 
 def intervalLayer (t : ℝ) := ∫ x,kernel ‖intervalModel x‖ t ∂productHaar Bool
 
-private theorem chord_slice {s : ℝ} (hs : 0 ≤ s) :
+theorem chord_slice {s : ℝ} (hs : 0 ≤ s) :
     let f (x : Torus) := log (1+(s/‖1-fourier 1 x‖)^2)
     Integrable f torusHaar ∧ (∫ x,f x ∂torusHaar) = 2*arsinh (s/2) := by
   intro f

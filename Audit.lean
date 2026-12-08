@@ -259,3 +259,17 @@ run_cmd do
 #print axioms Littlewood.Diagrams.Diagram.nonwide_low_bound
 #print axioms Littlewood.Diagrams.Diagram.noninterval_low_bound
 #print axioms Littlewood.Diagrams.uniform_gap_of_nonwide_tail
+
+#print axioms Littlewood.InverseLayer.Series.coefficient_layer
+#print axioms Littlewood.InverseLayer.Series.integrated_lower
+#print axioms Littlewood.InverseLayer.Series.weighted_coefficients_le_excess
+#print axioms Littlewood.InverseLayer.Series.tail_lower
+#print axioms Littlewood.Diagrams.Diagram.simple_ray_energy_gap
+#print axioms Littlewood.Diagrams.Diagram.simple_ray_tail_bound
+#print axioms Littlewood.Diagrams.simpleRayBounds_proved
+#print axioms Littlewood.Diagrams.Diagram.noninterval_energy_gap
+#print axioms Littlewood.Diagrams.Diagram.energy_rigidity
+#check Littlewood.exactGap
+#print axioms Littlewood.exactGap
+#check Littlewood.exactMinimum
+#print axioms Littlewood.exactMinimum

@@ -4,7 +4,7 @@ public import Littlewood.GreenRuzsaProof
 public import Littlewood.InverseTheorem
 public import Littlewood.StrongAsymptotic
 public import Littlewood.GapFromDiagrams
-public import Littlewood.DiagramSimpleEstimates
+public import Littlewood.SimpleRayBounds
 
 @[expose] public section
 
@@ -45,5 +45,19 @@ theorem exactGap_of_nonwide_tail
     (tail : ∀ G : Diagrams.Diagram, ¬G.Wide → ¬G.IsInterval → -(1/14) ≤ G.tail) : ExactGap :=
   exactGap_of_positive_diagrams fun G ni => (by positivity : (0:ℝ)<31/(42000*Real.pi)).trans_le
     (Diagrams.uniform_gap_of_nonwide_tail tail G ni)
+
+/-- Theorem 4.1. Every sufficiently large nonprogression has a uniform
+positive excess over the interval of the same cardinality. -/
+theorem exactGap : ExactGap :=
+  exactGap_of_positive_diagrams fun G ni => (by positivity : (0:ℝ)<31/(42000*Real.pi)).trans_le
+    (G.noninterval_energy_gap ni)
+
+/-- Corollary 4.2, including all equality cases. -/
+theorem exactMinimum :
+    ∃ N₀ : ℕ, 1 ≤ N₀ ∧ ∀ A : Finset ℤ, N₀ ≤ A.card →
+      fourierL1 (interval A.card) ≤ fourierL1 A ∧
+        (fourierL1 (interval A.card) = fourierL1 A ↔ IsProgression A) := by
+  obtain ⟨N,hN⟩ := exact_minimum_of_gap exactGap
+  exact ⟨max 1 N,le_max_left ..,fun A hA => hN A ((le_max_right ..).trans hA)⟩
 
 end Littlewood
