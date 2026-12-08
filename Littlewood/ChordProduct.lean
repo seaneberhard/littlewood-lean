@@ -1,5 +1,9 @@
-import Littlewood.IntervalEnergy
-import Littlewood.EndpointMean
+module
+
+public import Littlewood.IntervalEnergy
+public import Littlewood.EndpointMean
+
+@[expose] public section
 
 /-! An endpoint test for the interval equality case. The modulus of two
 monomials in a single step coset depends only on z. Against a sheared

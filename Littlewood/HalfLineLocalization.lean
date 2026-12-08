@@ -1,4 +1,8 @@
-import Littlewood.StoppingTree
+module
+
+public import Littlewood.StoppingTree
+
+@[expose] public section
 
 /-! Proposition 2.13. Localizing the sharp Fourier half-line at a dilation
 of a thick progression. -/
@@ -42,9 +46,9 @@ private theorem far_pairing (Q : ThickProgression) {ε Γ L M : ℝ} (hε : 0 < 
     change ‖∫ x, ⟪f x,u x⟫_ℂ ∂torusHaar‖ ≤ _
     have he : arcPair f u univ = ∫ x, ⟪f x,u x⟫_ℂ ∂torusHaar := by simp [arcPair]
     rw [← he]; apply h.trans
-    apply add_le_add_right; apply mul_le_mul _ (Real.sqrt_le_sqrt hu) (Real.sqrt_nonneg _) (Real.sqrt_nonneg _)
+    apply add_le_add_left; apply mul_le_mul _ (Real.sqrt_le_sqrt hu) (Real.sqrt_nonneg _) (Real.sqrt_nonneg _)
     apply Real.sqrt_le_sqrt
-    simpa [cellCost,A] using add_le_add_right (mul_le_mul_of_nonneg_left (ENNReal.toReal_lt_of_lt_ofReal hextra).le (sq_nonneg L)) A
+    simpa [cellCost,A] using add_le_add_left (mul_le_mul_of_nonneg_left (ENNReal.toReal_lt_of_lt_ofReal hextra).le (sq_nonneg L)) A
   have hc : Continuous (fun δ : ℝ => Real.sqrt (A+L^2*δ)*B+C) := by fun_prop
   have lim := (hc.continuousAt (x := 0)).tendsto.mono_left (nhdsWithin_le_nhds (s := Ioi (0:ℝ)))
   simpa only [mul_zero,add_zero] using ge_of_tendsto lim (Filter.mem_of_superset self_mem_nhdsWithin each)
@@ -61,7 +65,7 @@ private theorem zero_localization (Q : ThickProgression) {ε Γ L M : ℝ} (hε 
     dsimp [D,localizationDilation]; rw [ThickProgression.sumset_carrier_dilate]; exact (Q.dilate _).compact_carrier.measurableSet
   let v := lowerProjection f hf 0
   let g' := Dᶜ.indicator g
-  have hg' : MemLp g' 2 torusHaar := hg.indicator hm.compl
+  have hg' : MemLp g' 2 torusHaar := hg.indicator hm.compl.nullMeasurableSet
   have hs : Disjoint (Function.support g') D := disjoint_compl_left.mono_left (support_indicator_subset ..)
   have hB (x : Torus) : ‖g' x‖ ≤ M := by by_cases hx : x ∈ D <;> simp [g',hx,hgB,hM]
   have H := far_pairing Q hε hε' hΓ hL hM hsmall hf hg' hfs hfB hs hB

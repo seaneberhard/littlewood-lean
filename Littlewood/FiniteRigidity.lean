@@ -1,4 +1,8 @@
-import Mathlib
+module
+
+public import Mathlib.Analysis.Fourier.ZMod
+
+@[expose] public section
 
 /-! Lemma 2.24: an integer-valued function on a finite cyclic group whose
 normalized Fourier norm is below 9/8 is a signed character on a coset.
@@ -24,31 +28,31 @@ private theorem fourTerm_bound (x y : ℂ) (hx : ‖x‖ = 1) (hy : ‖y‖ = 1)
   nlinarith [sq_nonneg (‖1+x‖ - ‖3-x‖), norm_nonneg (1+x), norm_nonneg (3-x)]
 
 variable {N : ℕ} [NeZero N]
-private def coeff (v : ZMod N → ℤ) (j : ZMod N) : ℂ :=
+def cyclicFourierCoeff (v : ZMod N → ℤ) (j : ZMod N) : ℂ :=
   (N : ℂ)⁻¹ * ZMod.dft (fun n => (v n : ℂ)) j
 
-def cyclicNorm (v : ZMod N → ℤ) : ℝ := ∑ j, ‖coeff v j‖
+def cyclicNorm (v : ZMod N → ℤ) : ℝ := ∑ j, ‖cyclicFourierCoeff v j‖
 
 theorem cyclicNorm_eq (v : ZMod N → ℤ) :
     cyclicNorm v = (N : ℝ)⁻¹ * ∑ j, ‖ZMod.dft (fun n => (v n : ℂ)) j‖ := by
-  simp [cyclicNorm, coeff, norm_mul, Finset.mul_sum]
+  simp [cyclicNorm, cyclicFourierCoeff, norm_mul, Finset.mul_sum]
 
 private theorem synth (v : ZMod N → ℤ) (t : ZMod N) :
-    (v t : ℂ) = ∑ j, coeff v j * ZMod.stdAddChar (j*t) := by
+    (v t : ℂ) = ∑ j, cyclicFourierCoeff v j * ZMod.stdAddChar (j*t) := by
   have h := congrFun (ZMod.dft.symm_apply_apply (fun n => (v n : ℂ))) t
   change (ZMod.dft.symm (ZMod.dft (fun n => (v n : ℂ)))) t = _ at h
   rw [ZMod.invDFT_apply] at h
   rw [← h, smul_eq_mul, Finset.mul_sum]
   apply Finset.sum_congr rfl
   intro j _
-  simp only [coeff, smul_eq_mul]
+  simp only [cyclicFourierCoeff, smul_eq_mul]
   ring
 
 private theorem abs_le_cyclicNorm (v : ZMod N → ℤ) (t : ZMod N) :
     (|v t| : ℝ) ≤ cyclicNorm v := by
   calc
     (|v t| : ℝ) = ‖(v t : ℂ)‖ := by simp [Complex.norm_intCast]
-    _ ≤ ∑ j, ‖coeff v j * ZMod.stdAddChar (j*t)‖ := by
+    _ ≤ ∑ j, ‖cyclicFourierCoeff v j * ZMod.stdAddChar (j*t)‖ := by
       rw [synth]; exact norm_sum_le _ _
     _ = _ := by simp [cyclicNorm, norm_mul]
 
@@ -68,7 +72,7 @@ private theorem dual_bound (v : ZMod N → ℤ) (t x y : ZMod N) (s r : ℤ)
   let W (j : ZMod N) := 3 + 3*((s:ℂ)*χ j x) + 3*((r:ℂ)*χ j y) -
     ((s:ℂ)*χ j x)*((r:ℂ)*χ j y)
   have he : ((3*v t + 3*s*v (t+x) + 3*r*v (t+y) - s*r*v (t+x+y) : ℤ) : ℂ) =
-      ∑ j, coeff v j * χ j t * W j := by
+      ∑ j, cyclicFourierCoeff v j * χ j t * W j := by
     push_cast
     rw [synth v t, synth v (t+x), synth v (t+y), synth v (t+x+y)]
     simp only [Finset.mul_sum, ← Finset.sum_add_distrib, ← Finset.sum_sub_distrib]
@@ -83,8 +87,8 @@ private theorem dual_bound (v : ZMod N → ℤ) (t x y : ZMod N) (s r : ℤ)
       rw [Complex.norm_intCast]
       push_cast
       rfl
-    _ ≤ ∑ j, ‖coeff v j * χ j t * W j‖ := he ▸ norm_sum_le _ _
-    _ ≤ ∑ j, 8 * ‖coeff v j‖ := by
+    _ ≤ ∑ j, ‖cyclicFourierCoeff v j * χ j t * W j‖ := he ▸ norm_sum_le _ _
+    _ ≤ ∑ j, 8 * ‖cyclicFourierCoeff v j‖ := by
       apply Finset.sum_le_sum
       intro j _
       rw [norm_mul, norm_mul, hχnorm, mul_one, mul_comm]

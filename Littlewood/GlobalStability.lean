@@ -1,4 +1,8 @@
-import Littlewood.ClassDistance
+module
+
+public import Littlewood.ClassDistance
+
+@[expose] public section
 
 /-! Proposition 2.27, Theorem 4.5 and Corollary 4.6. The linked classes
 supply the unstructured part of the symmetric difference and the largest
@@ -40,7 +44,7 @@ theorem stableProgressionLower_proved : ∃ γ : ℝ,0<γ ∧ StableProgressionL
   have geo : (progressionDistance A:ℝ) ≤ (errorEnergy A P:ℝ)+R+∑ i ∈ I.erase w,n i := by
     dsimp only [R,n,Q]; exact_mod_cast distance_class_cover A P I Q hw split
   have logfit := distance_class_logs (I.erase w) n (Nat.cast_nonneg (progressionDistance A)) (s := R) (Nat.cast_nonneg _) tp
-    (fun _ _ => Nat.cast_nonneg _) (geo.trans (add_le_add_right (add_le_add_right he _) _))
+    (fun _ _ => Nat.cast_nonneg _) (geo.trans (add_le_add_left (add_le_add_left he _) _))
   have card : ((I.erase w).card:ℝ)+2 ≤ K := by
     have h : ((I.erase w).card:ℝ) ≤ (m:ℝ)+1 := by exact_mod_cast (card_le_card (erase_subset w I)).trans hcard
     dsimp only [K]; linarith only [h]

@@ -1,5 +1,9 @@
-import Littlewood.TwoFrequencies
-import Littlewood.CauchyKernel
+module
+
+public import Littlewood.TwoFrequencies
+public import Littlewood.CauchyKernel
+
+@[expose] public section
 
 /-! Apply the reciprocal-kernel estimate of Lemma 2.26 to the actual
 Fourier sums of progressions, including at zeros of the denominators. -/

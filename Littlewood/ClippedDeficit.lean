@@ -1,4 +1,9 @@
-import Littlewood.InverseTheorem
+module
+
+public import Littlewood.InverseTheorem
+public import Mathlib.Analysis.Real.Pi.Bounds
+
+@[expose] public section
 
 /-! Removing the first r units of amplitude gives a comparison function
 for the induction on N/t in Proposition 4.3. -/

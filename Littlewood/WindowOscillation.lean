@@ -1,4 +1,8 @@
-import Littlewood.SingleDirection
+module
+
+public import Littlewood.SingleDirection
+
+@[expose] public section
 
 /-! The averaging identity and oscillation estimate (2.4) in the
 multi-directional induction of Lemma 2.20. -/

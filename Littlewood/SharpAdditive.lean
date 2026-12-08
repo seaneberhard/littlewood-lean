@@ -1,7 +1,11 @@
-import Littlewood.StrongAsymptotic
-import Littlewood.GeneralReconstruction
-import Littlewood.ClippedScales
-import Littlewood.LocalScaleChoice
+module
+
+public import Littlewood.StrongAsymptotic
+public import Littlewood.GeneralReconstruction
+public import Littlewood.ClippedScales
+public import Littlewood.LocalScaleChoice
+
+@[expose] public section
 
 /-! Proposition 4.3. Induction on the integer part of N/t implements
 the minimal-counterexample argument without a compactness assumption
@@ -87,11 +91,11 @@ theorem sharp_additive_lower (gr : PrimeGreenRuzsa) :
         rw [Nat.cast_add_one]; linarith only [half,hfloor,lt_of_not_ge small]
       have less : ⌊(A.card:ℝ)/u⌋₊ < k := by rw [← hk]; exact (Nat.le_floor hr : _+1 ≤ _)
       exact ih _ less g u hg (by linarith) he rfl
-    let g := hf.1.mk f
-    have he : f =ᵐ[torusHaar] g := hf.1.ae_eq_mk
+    let g := hf.aestronglyMeasurable.mk f
+    have he : f =ᵐ[torusHaar] g := hf.aestronglyMeasurable.ae_eq_mk
     have ee : (∫ x,‖positiveSum A x-g x‖^2 ∂torusHaar)=(∫ x,‖positiveSum A x-f x‖^2 ∂torusHaar) :=
       integral_congr_ae (he.symm.mono (fun _ e => by simp only [e]))
-    have lb := additive_induction_step ν hv rec (le_max_left ..) low A hA g (hf.ae_eq he) hf.1.stronglyMeasurable_mk.measurable ht (ee.le.trans err) localB
+    have lb := additive_induction_step ν hv rec (le_max_left ..) low A hA g (hf.ae_eq he) hf.aestronglyMeasurable.stronglyMeasurable_mk.measurable ht (ee.le.trans err) localB
     exact lb.trans_eq (integral_congr_ae (he.symm.mono (fun _ e => by simp only [e])))
 
 /-- In particular there is a uniform additive error for all finite integer sets. -/

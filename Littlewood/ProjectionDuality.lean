@@ -1,5 +1,9 @@
-import Littlewood.AbelProjection
-import Littlewood.AtomTail
+module
+
+public import Littlewood.AbelProjection
+public import Littlewood.AtomTail
+
+@[expose] public section
 
 /-! Sharp half-line projection, its adjoint formula, and off-arc testing. -/
 noncomputable section

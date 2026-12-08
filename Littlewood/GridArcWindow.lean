@@ -1,5 +1,9 @@
-import Littlewood.ScaleSpectrum
-import Littlewood.StrongAsymptotic
+module
+
+public import Littlewood.ScaleSpectrum
+public import Littlewood.StrongAsymptotic
+
+@[expose] public section
 
 /-! Averaging over the q translated arcs recovers the whole common-step
 window, including the factor of two from reflection. -/

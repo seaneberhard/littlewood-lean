@@ -1,5 +1,9 @@
-import Littlewood.DirichletLower
-import Littlewood.StrongReduction
+module
+
+public import Littlewood.DirichletLower
+public import Littlewood.StrongReduction
+
+@[expose] public section
 
 /-! The single-progression case of Lemma 2.25 with its sharp coefficient
 and an explicit uniform additive loss. -/

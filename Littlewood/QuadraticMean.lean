@@ -1,4 +1,8 @@
-import Littlewood.QuadratureAnnulus
+module
+
+public import Littlewood.QuadratureAnnulus
+
+@[expose] public section
 
 /-! The logarithmic mean of a strictly positive three-term Laurent
 polynomial. This is the quadratic-root identity from Proposition 2.31(c). -/

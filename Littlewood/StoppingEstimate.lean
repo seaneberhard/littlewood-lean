@@ -1,5 +1,9 @@
-import Littlewood.StoppingArcs
-import Littlewood.ProjectionDuality
+module
+
+public import Littlewood.StoppingArcs
+public import Littlewood.ProjectionDuality
+
+@[expose] public section
 
 /-! Local integral bounds at the leaves of the stopping-time decomposition. -/
 noncomputable section
@@ -23,7 +27,7 @@ theorem arcMass_le {f : Torus → ℂ} {Q I : Set Torus} (hQ : MeasurableSet Q)
   have h (x : Torus) : ‖f x‖ ≤ Q.indicator (fun _ => L) x := by
     by_cases hx : x ∈ Q
     · rw [indicator_of_mem hx]; exact hL x
-    · rw [indicator_of_not_mem hx,show f x = 0 from not_ne_iff.mp (fun h => hx (hs h)),norm_zero]
+    · rw [indicator_of_notMem hx,show f x = 0 from not_ne_iff.mp (fun h => hx (hs h)),norm_zero]
   apply (integral_mono hf.norm.integrableOn ((integrable_const L).indicator hQ).integrableOn h).trans_eq
   rw [setIntegral_indicator hQ,setIntegral_const]; simp [inter_comm,mul_comm]
 
@@ -33,7 +37,7 @@ theorem arcEnergy_le {f : Torus → ℂ} {Q I : Set Torus} (hQ : MeasurableSet Q
   have h (x : Torus) : ‖f x‖^2 ≤ Q.indicator (fun _ => L^2) x := by
     by_cases hx : x ∈ Q
     · rw [indicator_of_mem hx]; exact pow_le_pow_left₀ (norm_nonneg _) (hL x) 2
-    · rw [indicator_of_not_mem hx,show f x = 0 from not_ne_iff.mp (fun h => hx (hs h)),norm_zero]; norm_num
+    · rw [indicator_of_notMem hx,show f x = 0 from not_ne_iff.mp (fun h => hx (hs h)),norm_zero]; norm_num
   apply (integral_mono (hf.integrable_norm_pow (p := 2) (by decide)).integrableOn ((integrable_const _).indicator hQ).integrableOn h).trans_eq
   rw [setIntegral_indicator hQ,setIntegral_const]; simp [inter_comm,mul_comm]
 
@@ -58,7 +62,7 @@ theorem dense_leaf_pairing {I : Set Torus} (hI : MeasurableSet I) (hv : 0 < toru
     dsimp only [z]; rw [norm_div,Complex.norm_real,Real.norm_eq_abs,abs_of_pos hv,mul_div_cancel₀ _ hv.ne']
     exact norm_integral_le_integral_norm _
   have hz' : ‖z‖ ≤ 2*ε*L := (le_of_mul_le_mul_right (by linarith only [hz,hmass] : ‖z‖*v ≤ (2*ε*L)*v) hv)
-  have hB : MemLp B 2 torusHaar := (hf.sub (memLp_const z)).indicator hI
+  have hB : MemLp B 2 torusHaar := (hf.sub (memLp_const z)).indicator hI.nullMeasurableSet
   have hzero : ∫ y, B y ∂torusHaar = 0 := by
     rw [show B = _ from rfl,integral_indicator hI,integral_sub hi.integrableOn (integrable_const _),setIntegral_const,Complex.real_smul]
     change _ - (v:ℂ)*((∫ y in I, f y ∂torusHaar)/(v:ℂ)) = 0

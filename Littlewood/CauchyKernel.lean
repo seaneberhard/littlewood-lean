@@ -1,5 +1,9 @@
-import Littlewood.ShiftKernel
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
+module
+
+public import Littlewood.ShiftKernel
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
+
+@[expose] public section
 
 /-! The chord metric and the cancellation estimate for the Abel-regularized
 nonpositive Fourier projection on the circle. -/
@@ -37,7 +41,7 @@ theorem fourier_chord_bounds (z : Torus) :
   have hlo := Real.mul_abs_le_abs_sin (x := Real.pi*(t:ℝ)) (by rw [habs]; nlinarith [Real.pi_pos])
   have hhi := Real.abs_sin_le_abs (x := Real.pi*(t:ℝ))
   rw [habs] at hlo hhi
-  rw [show 2/Real.pi*(Real.pi*|(t:ℝ)|) = 2*|(t:ℝ)| by field_simp; ring] at hlo
+  rw [show 2/Real.pi*(Real.pi*|(t:ℝ)|) = 2*|(t:ℝ)| by field_simp] at hlo
   constructor
   · nlinarith [Real.pi_pos]
   · linarith

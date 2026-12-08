@@ -1,5 +1,9 @@
-import Littlewood.FiniteRigidity
-import Littlewood.APGeometry
+module
+
+public import Littlewood.FiniteRigidity
+public import Littlewood.APGeometry
+
+@[expose] public section
 
 /-! Lifting the two surviving opposite residue jumps in Lemma 2.25.
 The inverse Fourier norm threshold produces a genuinely signed or
@@ -15,8 +19,15 @@ def AP.modulated (p : AP) (ε u : ℤ) (x : ℤ) :=
 private theorem subgroup_period {N : ℕ} [NeZero N] (H : AddSubgroup (ZMod N)) :
     ∃ d : ℕ,0<d ∧ ∀ x : ℤ,(x:ZMod N) ∈ H ↔ (d:ℤ) ∣ x := by
   let J := H.comap (Int.castAddHom (ZMod N))
-  obtain ⟨a,ha⟩ := Int.subgroup_cyclic J
-  rw [← AddSubgroup.zmultiples_eq_closure] at ha
+  obtain ⟨⟨a, haJ⟩, gen⟩ := Int.subgroup_cyclic J
+  have ha : J = AddSubgroup.zmultiples a := by
+    ext x
+    constructor
+    · intro hx
+      obtain ⟨k, hk⟩ := gen ⟨x, hx⟩
+      exact ⟨k, congrArg Subtype.val hk⟩
+    · rintro ⟨k, rfl⟩
+      exact J.zsmul_mem haJ k
   have mem (x : ℤ) : (x:ZMod N) ∈ H ↔ (a.natAbs:ℤ) ∣ x := by
     change x ∈ J ↔ _; rw [ha,← Int.zmultiples_natAbs a,Int.mem_zmultiples_iff]
   have hn := (mem (N:ℤ)).mp (by simpa using H.zero_mem)

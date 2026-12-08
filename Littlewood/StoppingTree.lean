@@ -1,4 +1,8 @@
-import Littlewood.StoppingEstimate
+module
+
+public import Littlewood.StoppingEstimate
+
+@[expose] public section
 
 /-! Bisection to a finite mesh. The error at the finest scale is charged to
 an open neighbourhood minus the compact progression. -/
@@ -71,7 +75,7 @@ theorem stopping_tree_estimate (Q : ThickProgression) {ε Γ L M mesh : ℝ} (h�
       have hm' := (arcMass_le hQ (hf.integrable (by norm_num)) hfs hfB (I := I)).trans (mul_le_mul_of_nonneg_left hupper hL)
       have H := dense_leaf_pairing hI (hv.symm ▸ sub_pos.mpr hab) hf hg hM hd hΓ
         (by linarith only [hm'] : arcMass f I ≤ 2*ε*L*torusHaar.real I) circleCell_in_ball hfar hgB
-      apply H.trans; apply add_le_add_right; apply mul_le_mul_of_nonneg_right _ (Real.sqrt_nonneg _)
+      apply H.trans; apply add_le_add_left; apply mul_le_mul_of_nonneg_right _ (Real.sqrt_nonneg _)
       exact Real.sqrt_le_sqrt (le_add_of_nonneg_right (mul_nonneg (sq_nonneg L) measureReal_nonneg))
     push_neg at hden
   ·

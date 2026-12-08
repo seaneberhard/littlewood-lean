@@ -1,5 +1,9 @@
-import Littlewood.APSieve
-import Littlewood.Representations
+module
+
+public import Littlewood.APSieve
+public import Littlewood.Representations
+
+@[expose] public section
 
 /-! A signed short-progression representation for a Boolean cell consisting of
 one progression with finitely many progression holes removed. If a hole is sparse,

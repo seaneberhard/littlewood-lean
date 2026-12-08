@@ -1,4 +1,10 @@
-import Mathlib
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Basic
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+public import Mathlib.Tactic.Positivity
+
+@[expose] public section
 
 /-! The pointwise logarithmic inequality behind (4.8), including the
 positive quartic remainder. Distinct terms of the product account for the

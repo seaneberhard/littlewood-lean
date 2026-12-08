@@ -1,4 +1,8 @@
-import Littlewood.ClassSums
+module
+
+public import Littlewood.ClassSums
+
+@[expose] public section
 
 /-! The controlled class sums and translate-uniform separation of their
 positive integral dilates in Lemma 3.10. -/
@@ -101,7 +105,7 @@ theorem controlled_class_sum (P : ℕ → ThickProgression) (qs : ℕ → List T
   apply hK _ _ _ (ht n).le hn.1 hp hq.1
   intro q hq'
   refine ⟨(hq.2 q hq').1,?_⟩
-  apply (mul_le_mul_left (ht n)).mp
+  apply (mul_le_mul_iff_right₀ (ht n)).mp
   have hdc : B ≤ D*c := (div_le_iff₀ hc).mp (Nat.le_ceil _)
   nlinarith only [(hq.2 q hq').2,hdc,mul_le_mul_of_nonneg_left hn.2 (Nat.cast_nonneg D)]
 

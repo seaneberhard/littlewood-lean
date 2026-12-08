@@ -1,5 +1,9 @@
-import Littlewood.BlockExtension
-import Littlewood.Overlap
+module
+
+public import Littlewood.BlockExtension
+public import Littlewood.Overlap
+
+@[expose] public section
 
 /-! Count the exceptional lattice blocks of the deterministic inverse proof
 and choose, on every other block, a point avoiding both the residual set

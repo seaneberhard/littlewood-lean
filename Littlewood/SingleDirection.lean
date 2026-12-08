@@ -1,5 +1,9 @@
-import Littlewood.BlockSampling
-import Littlewood.MixedDifferences
+module
+
+public import Littlewood.BlockSampling
+public import Littlewood.MixedDifferences
+
+@[expose] public section
 
 /-! The deterministic one-direction inverse theorem for arbitrary integer
 coefficients, followed by its one-random-shift consequence. -/

@@ -1,4 +1,8 @@
-import Littlewood.PrefixMultiplier
+module
+
+public import Littlewood.PrefixMultiplier
+
+@[expose] public section
 
 /-! Exact Fourier truncations containing any prescribed finite set converge
 in L¹, and the logarithmic scale mass is 1-Lipschitz in that norm. -/
@@ -28,17 +32,17 @@ theorem partial_sum_approx {f : Torus → ℂ} (hf : MemLp f 2 torusHaar) (T : F
   have hd : MemLp D 2 torusHaar := (cm_l2 P).sub hf
   have hdiff : (⇑(G-F) : Torus → ℂ) =ᵐ[torusHaar] D :=
     (Lp.coeFn_sub G F).trans (((ContinuousMap.coeFn_toLp (p := 2) torusHaar P).sub hf.coeFn_toLp))
-  have h₁ := eLpNorm_le_eLpNorm_of_exponent_le (by norm_num : (1:ENNReal) ≤ 2) hd.1
-  have hI := ofReal_integral_norm_eq_lintegral_enorm (hd.integrable (by norm_num))
-  rw [← eLpNorm_one_eq_lintegral_enorm] at hI
+  have h₁ := eLpNorm_le_eLpNorm_of_exponent_le (f := D) (μ := torusHaar) (by norm_num : (1:ENNReal) ≤ 2)
+  have hI := ofReal_integral_norm_eq_lintegral_eNorm (hd.integrable (by norm_num))
+  rw [← eLpNorm_one_eq_lintegral_eNorm hd.aestronglyMeasurable] at hI
   rw [Lp.norm_def,eLpNorm_congr_ae hdiff] at hnear
-  exact ((ENNReal.ofReal_le_iff_le_toReal hd.2.ne).mp (hI.le.trans h₁)).trans_lt hnear
+  exact ((ENNReal.ofReal_le_iff_le_toReal hd.eLpNorm_ne_top).mp (hI.le.trans h₁)).trans_lt hnear
 
 private theorem kernel_deriv {s : ℝ} (hs : 0 < s) (a : ℝ) :
     HasDerivAt (fun x => kernel x s) (2*a/(s^2+a^2)) a := by
   have h := ((((hasDerivAt_id a).div_const s).pow 2).const_add 1).log (by dsimp; positivity)
-  convert h using 1
-  dsimp; field_simp; ring
+  change HasDerivAt (fun x => log (1 + (x / s)^2)) _ _
+  convert h using 1 <;> simp only [id_eq, Pi.pow_apply, Pi.div_apply, Pi.one_apply, Pi.add_apply, pow_one] <;> field_simp [hs.ne'] <;> ring
 
 theorem kernel_lipschitz {s : ℝ} (hs : 0 < s) (a b : ℝ) : |kernel a s-kernel b s| ≤ s⁻¹*|a-b| := by
   apply Convex.norm_image_sub_le_of_norm_hasDerivWithin_le (s := (univ : Set ℝ))
@@ -62,6 +66,6 @@ theorem scaleMass_upper_l1 {s : ℝ} (hs : 0 < s) {f g : Torus → ℂ}
   change _ ≤ ∫ x, kernel ‖f x‖ s + s⁻¹*‖g x-f x‖ ∂torusHaar at hI
   rw [integral_add hi (hd.const_mul _),integral_const_mul] at hI
   apply (mul_le_mul_of_nonneg_left hI hs.le).trans_eq
-  unfold scaleMass; field_simp; ring
+  unfold scaleMass; field_simp
 
 end Littlewood

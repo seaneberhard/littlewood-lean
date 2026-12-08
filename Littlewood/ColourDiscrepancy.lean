@@ -1,5 +1,9 @@
-import Littlewood.InverseCorollaries
-import Littlewood.DirichletAsymptotic
+module
+
+public import Littlewood.InverseCorollaries
+public import Littlewood.DirichletAsymptotic
+
+@[expose] public section
 
 /-! Transfer of arithmetic progression discrepancy to sets of small
 Fourier norm (Proposition 3.23). -/

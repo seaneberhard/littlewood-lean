@@ -1,5 +1,9 @@
-import Littlewood.ScaleFloor
-import Littlewood.FourierApprox
+module
+
+public import Littlewood.ScaleFloor
+public import Littlewood.FourierApprox
+
+@[expose] public section
 
 /-! The localized Littlewood inequality, Proposition 2.8. A finite test set
 T witnesses the energy lower bound. The prefix error tests all finite subsets
@@ -32,11 +36,11 @@ private theorem local_scale_floor_measurable {f : Torus → ℂ} (hf : MemLp f 2
 theorem local_scale_floor {f : Torus → ℂ} (hf : MemLp f 2 torusHaar)
     (b : ℤ → ℤ) (m : ℤ) (T : Finset ℤ) {α s : ℝ} (hfit : PrefixFit f b m α)
     (hs : 64*(1+α) ≤ s) (hE : s ≤ prefixEnergy T b m) : 1/64 ≤ scaleMass torusHaar f s := by
-  let g := hf.1.mk f
-  have he : f =ᵐ[torusHaar] g := hf.1.ae_eq_mk
+  let g := hf.aestronglyMeasurable.mk f
+  have he : f =ᵐ[torusHaar] g := hf.aestronglyMeasurable.ae_eq_mk
   have hg := hf.ae_eq he
   have hfit' : PrefixFit g b m α := by simpa only [PrefixFit,funext (coeff_ae he)] using hfit
-  have h := local_scale_floor_measurable hg hf.1.stronglyMeasurable_mk.measurable b m T hfit' hs hE
+  have h := local_scale_floor_measurable hg hf.aestronglyMeasurable.stronglyMeasurable_mk.measurable b m T hfit' hs hE
   exact h.trans_eq (congrArg (s*·) (integral_congr_ae (he.symm.mono fun _ e => by simp only [e])))
 
 private theorem integrated_floor (f : Torus → ℂ) (hf : MemLp f 2 torusHaar) (hm : Measurable f)
@@ -67,11 +71,11 @@ theorem local_littlewood_lower {f : Torus → ℂ} (hf : MemLp f 2 torusHaar)
     (hE : 64*(1+α) ≤ prefixEnergy T b m) :
     (1/(64*π))*log (prefixEnergy T b m/(64*(1+α))) ≤ ∫ x, ‖f x‖ ∂torusHaar := by
   have hα : 0 ≤ α := by simpa using hfit ∅ (by simp)
-  let g := hf.1.mk f
-  have he : f =ᵐ[torusHaar] g := hf.1.ae_eq_mk
+  let g := hf.aestronglyMeasurable.mk f
+  have he : f =ᵐ[torusHaar] g := hf.aestronglyMeasurable.ae_eq_mk
   have hg := hf.ae_eq he
   have hfit' : PrefixFit g b m α := by simpa only [PrefixFit,funext (coeff_ae he)] using hfit
-  have hh := integrated_floor g hg hf.1.stronglyMeasurable_mk.measurable (by positivity) hE
+  have hh := integrated_floor g hg hf.aestronglyMeasurable.stronglyMeasurable_mk.measurable (by positivity) hE
     (fun s hs => local_scale_floor hg b m T hfit' hs.1 hs.2)
   rw [show (∫ x, ‖g x‖ ∂torusHaar) = ∫ x, ‖f x‖ ∂torusHaar from integral_congr_ae (he.symm.mono fun _ e => by simp only [e])] at hh
   calc

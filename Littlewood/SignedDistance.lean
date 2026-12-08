@@ -1,5 +1,9 @@
-import Littlewood.SignedProgressionDistance
-import Littlewood.WindowOscillation
+module
+
+public import Littlewood.SignedProgressionDistance
+public import Littlewood.WindowOscillation
+
+@[expose] public section
 
 /-! Squared distance of a finite integer progression sum to a signed or
 alternating progression, including the zero function (an empty progression). -/

@@ -1,4 +1,8 @@
-import Littlewood.RuzsaCover
+module
+
+public import Littlewood.RuzsaCover
+
+@[expose] public section
 
 /-! Progression sums within a class and the uniform separation of distinct
 classes, as in Lemma 3.10. -/
@@ -84,7 +88,7 @@ theorem classSum_cover (P : ThickProgression) (qs : List ThickProgression) (D : 
   | cons q qs ih =>
     obtain ⟨F,hF,hcov⟩ := ih (fun p hp => hpair p (List.mem_cons_of_mem _ hp))
     obtain ⟨E,_,hE,he⟩ := ruzsa_cover q.carrier P.carrier P.compact_carrier hpos
-    have hED : E.card ≤ D := by exact_mod_cast (mul_le_mul_right hpos).mp (hE.trans (hpair q (by simp)))
+    have hED : E.card ≤ D := by exact_mod_cast (mul_le_mul_iff_left₀ hpos).mp (hE.trans (hpair q (by simp)))
     rw [sub_carriers] at he
     have hE' : q.carrier ⊆ ((E+G:Finset Torus):Set Torus)+P.carrier := by
       rw [Finset.coe_add,add_assoc]; exact he.trans (add_subset_add Subset.rfl hGG)
@@ -114,7 +118,7 @@ theorem uniform_overlap_decay (t : ℕ → ℝ) (A B U V : ℕ → Set Torus) {C
   let x := t n*torusHaar.real (A n-B n)
   have hx : 0 < x := (le_max_left ..).trans_lt hbig
   have hεx : C*D < ε*x := by rw [mul_comm ε x]; exact (div_lt_iff₀ hε).mp ((le_max_right ..).trans_lt hbig)
-  apply (mul_lt_mul_right hx).mp
+  apply (mul_lt_mul_iff_left₀ hx).mp
   have hr := ruzsa_intersection (A n) (B n) (U n) (V n) (hcomp n).1 (hcomp n).2.1 (hcomp n).2.2.1 (hcomp n).2.2.2 θ
   have hR := mul_le_mul h₁ h₂ (mul_nonneg (ht _) measureReal_nonneg) ((mul_nonneg (ht _) measureReal_nonneg).trans h₁)
   dsimp only [x] at *

@@ -1,5 +1,9 @@
-import Littlewood.PartitionShifts
-import Littlewood.DifferenceCutoff
+module
+
+public import Littlewood.PartitionShifts
+public import Littlewood.DifferenceCutoff
+
+@[expose] public section
 
 /-! The restricted squared mass of the damped residual and the
 actual threshold crossing in Lemma 3.13. -/
@@ -54,7 +58,7 @@ theorem remainder_on_window (hl : 0 < l) (ht : ∀ n, 0 < t n) :
   let s := t (D.σ n)
   have hs : 0 < s := ht _
   let f := remainder (List.ofFn (D.Q n)) (D.Y n)
-  have hL : MemLp f 2 torusHaar := (D.memLp n).indicator (covered_measurable _).compl
+  have hL : MemLp f 2 torusHaar := (D.memLp n).indicator (covered_measurable _).compl.nullMeasurableSet
   apply (difference_window_fourth f hL H X).trans
   have hb : (X.card:ℝ)*fourthMoment f ≤ (2*s/l^4)^2 := by
     apply (mul_le_mul hx hf (tsum_nonneg fun _ => pow_nonneg (norm_nonneg _) 4) (by positivity : 0 ≤ 2*s)).trans

@@ -1,4 +1,8 @@
-import Littlewood.RandomPeriodReduction
+module
+
+public import Littlewood.RandomPeriodReduction
+
+@[expose] public section
 
 /-! Lemma 2.21 for any number of independent random shifts, reduced to
 the deterministic inverse assertion of Lemma 2.20. -/

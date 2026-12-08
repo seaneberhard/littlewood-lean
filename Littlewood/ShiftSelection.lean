@@ -1,5 +1,9 @@
-import Littlewood.HeavyDamping
-import Littlewood.DifferenceCutoff
+module
+
+public import Littlewood.HeavyDamping
+public import Littlewood.DifferenceCutoff
+
+@[expose] public section
 
 /-! Conditioning one independent shift, and choosing a single tuple that
 retains integer energy, damps the heavy classes and meets a correlation budget. -/
@@ -29,7 +33,7 @@ private theorem markov_quarter {Ω : Type*} [MeasurableSpace Ω] {μ : Measure �
     simp [Measure.real,hm]
   · have hm := mul_meas_ge_le_integral_of_nonneg (ae_of_all _ hF) hi d
     apply (measureReal_mono (show {x | d < F x} ⊆ {x | d ≤ F x} from fun x hx => le_of_lt (show d < F x from hx))).trans
-    exact (mul_le_mul_left hpos).mp (by linarith only [hm,h] : d*μ.real {x | d ≤ F x} ≤ d*(1/4))
+    exact (mul_le_mul_iff_right₀ hpos).mp (by linarith only [hm,h] : d*μ.real {x | d ≤ F x} ≤ d*(1/4))
 
 theorem choose_with_energy {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} [IsProbabilityMeasure μ]
     (W D Z : Ω → ℝ) {t d z : ℝ} (hd : 0 ≤ d) (hz : 0 ≤ z)

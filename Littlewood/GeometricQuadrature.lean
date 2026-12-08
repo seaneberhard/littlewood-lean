@@ -1,5 +1,9 @@
-import Littlewood.QuadraturePairing
-import Littlewood.QuadratureSlices
+module
+
+public import Littlewood.QuadraturePairing
+public import Littlewood.QuadratureSlices
+
+@[expose] public section
 
 /-! Equation (4.11). Integrate the pointwise quartic quadrature in the
 auxiliary circle variable, and evaluate its slices by the quadratic formula. -/

@@ -1,6 +1,10 @@
-import Littlewood.GeometricQuadrature
-import Littlewood.ChordMahler
-import Littlewood.TwoTermMahler
+module
+
+public import Littlewood.GeometricQuadrature
+public import Littlewood.ChordMahler
+public import Littlewood.TwoTermMahler
+
+@[expose] public section
 
 /-! The geometric-mean form of equation (4.11), with its normalization
 by the exact circle mean d of the positive denominator D. -/

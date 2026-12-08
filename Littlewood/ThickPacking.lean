@@ -1,4 +1,8 @@
-import Littlewood.LocalApproximation
+module
+
+public import Littlewood.LocalApproximation
+
+@[expose] public section
 
 /-! Thick arithmetic progressions and maximal energy extraction (Lemma 3.7).
 The head of a packing is its most recently extracted progression. -/
@@ -62,8 +66,8 @@ theorem EnergyPacking.energy_bound {Y : Torus → ℂ} (hY : MemLp Y 2 torusHaar
   | nil => simp [covered,partEnergy]
   | cons q qs ih =>
     have heq : covered (q::qs) = (q.carrier \ covered qs) ∪ covered qs := by
-      change _ ∪ _ = _; ext x; simp
-    rw [heq,partEnergy,setIntegral_union (Set.disjoint_left.mpr (fun x hx h => hx.2 h))
+      change q.carrier ∪ covered qs = _; ext x; simp
+    rw [heq,partEnergy,setIntegral_union (Set.disjoint_sdiff_left)
       (covered_measurable qs) hi.integrableOn hi.integrableOn]
     have h₁ := h.2.1
     have h₂ := ih h.2.2
@@ -89,7 +93,7 @@ theorem maximal_energy_packing (Y : ℕ → Torus → ℂ) (t : ℕ → ℝ) {κ
     have h := (hen.energy_bound (hY n)).trans ((setIntegral_le_integral
       ((hY n).integrable_norm_pow (p := 2) (by decide)) (ae_of_all _ fun _ => sq_nonneg _)).trans (hM n))
     rw [hq,← mul_assoc] at h
-    exact (le_div_iff₀ hκ).mpr ((mul_le_mul_right (ht n)).mp h)
+    exact (le_div_iff₀ hκ).mpr ((mul_le_mul_iff_left₀ (ht n)).mp h)
   let K := ⌈M/κ⌉₊
   let T := (Finset.range (K+1)).filter possible
   have memT {k : ℕ} (h : possible k) : k ∈ T := by

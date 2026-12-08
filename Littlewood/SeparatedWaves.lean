@@ -1,5 +1,9 @@
-import Littlewood.FrequencyFilter
-import Littlewood.DyadicAveraging
+module
+
+public import Littlewood.FrequencyFilter
+public import Littlewood.DyadicAveraging
+
+@[expose] public section
 
 /-! Lemma 2.22 for arbitrary separated real frequencies. The finite
 set of indices need not be presented in increasing order. -/
@@ -70,7 +74,7 @@ theorem separated_frequency_average {ι : Type*} [DecidableEq ι] (S : Finset ι
   have per (s : ℝ) : Φ ((B*s:ℝ):Torus) ≤ avg s+σ/sqrt Γ := by
     let H := avg s+σ/(2*δ*L)
     have err : H ≤ avg s+σ/sqrt Γ := by
-      apply add_le_add_left
+      apply add_le_add_right
       simpa only [δ,σ,one_div,div_eq_mul_inv,one_mul] using mul_le_mul_of_nonneg_left herror hσ
     have ends : ‖z l+z r*wave (B*s)‖ ≤ H := by
       have filt := filtered_block S {l,r} z f hL hB hδ (a := f l) (insert_subset hl (singleton_subset_iff.mpr hr))
@@ -107,7 +111,7 @@ theorem separated_frequency_average {ι : Type*} [DecidableEq ι] (S : Finset ι
     · apply (norm_add_le _ _).trans; simpa only [norm_mul,norm_character,mul_one] using hpair
     · apply sup'_le; intro i hi; split_ifs; exact hσ; exact single_le_sum (fun j _ => norm_nonneg (z j)) hi
   have hgC : Continuous g := (waveSum_continuous S z f).norm
-  have hA : Continuous avg := (continuous_finset_sum _ (fun h _ => hgC.comp (continuous_id.add continuous_const))).div_const _
+  have hA : Continuous avg := (continuous_finsetSum _ (fun h _ => hgC.comp (continuous_id.add continuous_const))).div_const _
   have lower := dyadic_periodic_mean Φ hΦ hB hΦn hΦb
   have middle := dyadicIntegral_mono (hΦ.comp ((AddCircle.continuous_mk' (1:ℝ)).comp (continuous_const.mul continuous_id))) (hA.add continuous_const) per
   change dyadicIntegral (fun s : ℝ => Φ ((B*s:ℝ):Torus)) ≤ dyadicIntegral (fun s => avg s+σ/sqrt Γ) at middle
@@ -115,7 +119,7 @@ theorem separated_frequency_average {ι : Type*} [DecidableEq ι] (S : Finset ι
   have row (h : ℕ) (hh : h ∈ range L) :
       dyadicIntegral (fun s => g (s+h/B)) ≤ dyadicIntegral g+2*σ/sqrt Γ := by
     apply (dyadicIntegral_shift hgC (div_nonneg (Nat.cast_nonneg _) hB.le) (fun s => norm_nonneg _) (waveSum_norm_le S z f)).trans
-    apply add_le_add_left
+    apply add_le_add_right
     simpa only [δ,σ,one_div,div_eq_mul_inv,one_mul] using mul_le_mul_of_nonneg_left (hjL h hh) (mul_nonneg (by norm_num : (0:ℝ) ≤ 2) hσ)
   have upper : dyadicIntegral avg ≤ dyadicIntegral g+2*σ/sqrt Γ := by
     rw [show dyadicIntegral avg=(∑ h ∈ range L,dyadicIntegral (fun s : ℝ => g (s+h/B)))/(L:ℝ) from

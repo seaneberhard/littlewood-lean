@@ -1,5 +1,9 @@
-import Littlewood.GapFromDiagrams
-import Littlewood.WideDiagrams
+module
+
+public import Littlewood.GapFromDiagrams
+public import Littlewood.WideDiagrams
+
+@[expose] public section
 
 /-! Assembly of Proposition 4.9 from the estimates in Lemmas 4.11,
 4.14 and 4.15. The two-torus mean of the logarithmic difference

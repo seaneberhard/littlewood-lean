@@ -1,4 +1,8 @@
-import Littlewood.ProgressionOverlap
+module
+
+public import Littlewood.ProgressionOverlap
+
+@[expose] public section
 
 /-! The cross-class estimate in the proof of Proposition 2.27. A cap
 on the sum survives cancellations among arbitrarily long terms in a class. -/
@@ -65,7 +69,7 @@ theorem cross_class_window {ι κ : Type*} (I : Finset ι) (J : Finset κ) (a : 
     have integrableK := (cappedKernel_integrable p.step q.step hm).integrableOn (s := V)
     exact (integral_mono (hW i j) integrableK (small_bound _ _)).trans (two_frequency_integral V p.step_pos q.step_pos hm ht)
   have part (i) (hi : i ∈ I) (j) (hj : j ∈ J) : (∫ x in V, W i j x ∂torusHaar) ≤ t*torusHaar.real V+1/t+max 0 (log (m/t))/Λ := by
-    apply (bound i j).trans (add_le_add_left _ _)
+    apply (bound i j).trans (add_le_add_right _ _)
     have hd : 0 < ((max (a i).step (b j).step:ℕ):ℝ) := by exact_mod_cast ((a i).step_pos.trans_le (le_max_left ..))
     rw [div_eq_inv_mul (max 0 _)]
     apply mul_le_mul_of_nonneg_right _ (le_max_left ..)

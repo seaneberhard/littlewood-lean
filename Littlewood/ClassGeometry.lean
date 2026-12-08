@@ -1,4 +1,8 @@
-import Littlewood.Concentration
+module
+
+public import Littlewood.Concentration
+
+@[expose] public section
 
 /-! The common subsequence in Lemma 3.8 and the Haar-measure Ruzsa triangle
 inequality used to identify the classes in Lemmas 3.9–3.10. -/
@@ -46,7 +50,7 @@ theorem torus_ruzsa_triangle {U V W : Set Torus} (hU : IsCompact U) (hV : IsComp
     rw [← val hW,← integral_sub_left_eq_self (oneS W) torusHaar u]
     exact integral_mono_of_nonneg (ae_of_all _ fun y => nonneg W (u-y)) hci (ae_of_all _ fbound)
   have hiC := (hi (compact_sub hU hW)).integrable_convolution (ContinuousLinearMap.mul ℝ ℝ) (hi (compact_sub hW hV))
-  have hge := setIntegral_ge_of_const_le (compact_sub hU hV).measurableSet (measure_ne_top torusHaar _) bound hiC.integrableOn
+  have hge := setIntegral_ge_of_const_le_real (compact_sub hU hV).measurableSet (measure_ne_top torusHaar _) bound hiC.integrableOn
   have hle : (∫ x in U-V, conv x ∂torusHaar) ≤ ∫ x, conv x ∂torusHaar := setIntegral_le_integral hiC (ae_of_all _ fun x => integral_nonneg (fun y => mul_nonneg (nonneg A y) (nonneg B (x-y))))
   calc
     _ = torusHaar.real W*torusHaar.real (U-V) := mul_comm _ _

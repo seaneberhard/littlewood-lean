@@ -1,4 +1,8 @@
-import Littlewood.PolynomialMahler
+module
+
+public import Littlewood.PolynomialMahler
+
+@[expose] public section
 
 /-! Fubini step in the multivariate Jensen bound. A uniform upper bound
 and the logarithmic mean of the leading coefficient control the full

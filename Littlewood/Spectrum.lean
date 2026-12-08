@@ -1,5 +1,9 @@
-import Littlewood.OneSided
-import Littlewood.Bands
+module
+
+public import Littlewood.OneSided
+public import Littlewood.Bands
+
+@[expose] public section
 
 /-! Link the integer differences, the exponential sum on a real fundamental
 domain, and normalized Haar measure on the torus. -/
@@ -61,7 +65,7 @@ theorem positiveSum_differences (A : Finset ℤ) (H : List ℤ) (x : Torus) :
   have hsum := has_pointwise_sum_fourier_series_of_summable (summable_of_ne_finset_zero hout) x
   have hfin := hasSum_sum_of_ne_finset_zero (s := diffFrequencies A H)
     (f := fun n => fourierCoeff (f : Torus → ℂ) n • fourier n x)
-    (fun n hn => by dsimp only; rw [hout n hn,zero_smul])
+    (fun n hn => by rw [hout n hn,zero_smul])
   simpa only [trigPoly_apply,coeff,smul_eq_mul] using hsum.unique hfin
 
 end Littlewood

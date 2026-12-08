@@ -1,5 +1,9 @@
-import Littlewood.ResonantSites
-import Littlewood.ModulusProjection
+module
+
+public import Littlewood.ResonantSites
+public import Littlewood.ModulusProjection
+
+@[expose] public section
 
 /-! Projecting the actual limiting counterexample to the subgroup of
 the two endpoint characters gives a two-dimensional perturbation
@@ -83,7 +87,7 @@ theorem projection_decomposition {a b r : ℕ} (M : DefectIndex a b → Fin r �
   have pull : resonantExcess M=∫ x,H (u x) ∂productHaar (Fin r) := by
     have e := integral_map mp.measurable.aemeasurable (f := H) (by rw [mp.map_eq]; exact hi.aestronglyMeasurable)
     rwa [mp.map_eq] at e
-  have contV : Continuous V := continuous_finset_sum _ (fun s _ => continuous_const.mul (mFourier (M (.inr s))).continuous)
+  have contV : Continuous V := continuous_finsetSum _ (fun s _ => continuous_const.mul (mFourier (M (.inr s))).continuous)
   have vu := mg.comp (torusMatrix_continuous B).measurable
   have iV : Integrable (fun x => ‖g (u x)+V x‖-‖g (u x)‖) (productHaar (Fin r)) :=
     Integrable.mono' (integrable_const ‖(⟨V,contV⟩ : C(_,ℂ))‖) (((vu.add contV.measurable).norm.sub vu.norm).aestronglyMeasurable)

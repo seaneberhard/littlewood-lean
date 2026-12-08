@@ -1,5 +1,9 @@
-import Littlewood.BohrOverlap
-import Littlewood.OverlapIntegral
+module
+
+public import Littlewood.BohrOverlap
+public import Littlewood.OverlapIntegral
+
+@[expose] public section
 
 /-! Lemma 2.26. At common zeros of the denominators the truncated
 reciprocal kernel takes its cap value. -/

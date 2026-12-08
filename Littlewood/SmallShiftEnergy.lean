@@ -1,4 +1,9 @@
-import Littlewood.RandomPrefixes
+module
+
+public import Littlewood.RandomPrefixes
+public import Mathlib.Combinatorics.Additive.CauchyDavenport
+
+@[expose] public section
 
 /-! Telescoping approximate periods and the small-support branch of Lemma
 2.19. Count the shifts that carry each support point outside the support. -/
@@ -85,7 +90,7 @@ theorem many_shifts_energy (v : SpectralVector) (U X : Finset ℤ) (hs : ∀ i �
   simp only [sum_const,nsmul_eq_mul] at h₂
   have he : ‖v‖^2 = ∑ i ∈ U, ‖v i‖^2 := (vector_energy v).tsum_eq.symm.trans
     (tsum_eq_sum (fun i hi => by simp [hs i hi]))
-  rw [he]; apply (mul_le_mul_left (show 0 < (X.card:ℝ) by exact_mod_cast card_pos.mpr hx)).mp
+  rw [he]; apply (mul_le_mul_iff_right₀ (show 0 < (X.card:ℝ) by exact_mod_cast card_pos.mpr hx)).mp
   linarith only [h₁,h₂]
 
 /-- Lemma 2.19(ii), with β = 2⌈4α/c⌉²Λ for ct ≥ 2.

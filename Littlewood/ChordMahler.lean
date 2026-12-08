@@ -1,5 +1,9 @@
-import Littlewood.QuadratureSlices
-import Mathlib.Analysis.Calculus.ParametricIntegral
+module
+
+public import Littlewood.QuadratureSlices
+public import Mathlib.Analysis.Calculus.ParametricIntegral
+
+@[expose] public section
 
 /-! The two circle averages of Proposition 2.31(d). -/
 noncomputable section

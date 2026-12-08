@@ -1,5 +1,9 @@
-import Littlewood.CyclicGrid
-import Littlewood.AdditiveEnergy
+module
+
+public import Littlewood.CyclicGrid
+public import Littlewood.AdditiveEnergy
+
+@[expose] public section
 
 /-! Transfer of continuous additive energy to additive energy of the cell indices. -/
 noncomputable section

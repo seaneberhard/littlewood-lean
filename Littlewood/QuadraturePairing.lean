@@ -1,5 +1,9 @@
-import Littlewood.AnnularQuadrature
-import Littlewood.QuadratureNodes
+module
+
+public import Littlewood.AnnularQuadrature
+public import Littlewood.QuadratureNodes
+
+@[expose] public section
 
 /-! The sixteen complex roots are paired into the eight squared-chord
 nodes used for the numerical certificate. -/

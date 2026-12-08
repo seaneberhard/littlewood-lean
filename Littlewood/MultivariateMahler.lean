@@ -1,5 +1,10 @@
-import Littlewood.PolynomialSlices
-import Littlewood.CharacterProjection
+module
+
+public import Littlewood.PolynomialSlices
+public import Littlewood.CharacterProjection
+public import Mathlib.Topology.Algebra.MvPolynomial
+
+@[expose] public section
 
 /-! Proposition 2.31(b) on finite-dimensional tori. A monomial shift
 of an ordinary polynomial represents a Laurent polynomial, with unchanged

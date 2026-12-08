@@ -1,4 +1,8 @@
-import Littlewood.ColourDiscrepancy
+module
+
+public import Littlewood.ColourDiscrepancy
+
+@[expose] public section
 
 /-! The optimality assertion in Proposition 3.23, using Roth's classical
 progression discrepancy bound. -/

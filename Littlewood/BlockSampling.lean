@@ -1,4 +1,8 @@
-import Littlewood.IntegerRuns
+module
+
+public import Littlewood.IntegerRuns
+
+@[expose] public section
 
 /-! Sample one position in each length-H block of a q-lattice. Summing
 over the H possible offsets controls both error and total variation. -/

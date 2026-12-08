@@ -1,5 +1,9 @@
-import Littlewood.DeterministicStep
-import Littlewood.WindowReordering
+module
+
+public import Littlewood.DeterministicStep
+public import Littlewood.WindowReordering
+
+@[expose] public section
 
 /-! Lemmas 2.20 and 2.21, including the exact family of allowed lcm steps
 in the deterministic result. -/

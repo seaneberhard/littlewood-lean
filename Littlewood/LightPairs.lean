@@ -1,4 +1,8 @@
-import Littlewood.PartitionCorrelations
+module
+
+public import Littlewood.PartitionCorrelations
+
+@[expose] public section
 
 /-! Expected Fourier correlations of all light class and subset pairs
 for the actual partition. -/

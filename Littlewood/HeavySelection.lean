@@ -1,4 +1,8 @@
-import Littlewood.WinnerError
+module
+
+public import Littlewood.WinnerError
+
+@[expose] public section
 
 /-! Assemble the mixed fourth-moment estimate, the two prefix errors and
 Proposition 2.8 to produce the heavy class. -/

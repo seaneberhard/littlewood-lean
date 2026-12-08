@@ -1,4 +1,8 @@
-import Littlewood.ApproximatePeriods
+module
+
+public import Littlewood.ApproximatePeriods
+
+@[expose] public section
 
 /-! Finitely supported integer differences and their squared energy. -/
 noncomputable section

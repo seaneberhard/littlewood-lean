@@ -1,4 +1,8 @@
-import Littlewood.IntervalEnergy
+module
+
+public import Littlewood.IntervalEnergy
+
+@[expose] public section
 
 /-! The two extreme coefficients obtained by taking a first difference
 along the step character. In an off-lattice string both belong to the

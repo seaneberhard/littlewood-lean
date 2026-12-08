@@ -1,4 +1,8 @@
-import Littlewood.ShiftLaw
+module
+
+public import Littlewood.ShiftLaw
+
+@[expose] public section
 
 /-! The quadratic estimate for a random modulation in Lemma 3.12. Parseval
 turns the particular probability law of Proposition 2.11 into convolution
@@ -96,7 +100,7 @@ theorem shift_variance_bound {S V : Set Torus} (hV : MeasurableSet V)
     {a : Torus → ℂ} (ha : MemLp a 2 torusHaar) (hsupp : Function.support a ⊆ S)
     {δ : ℝ} (hδ : ∀ x, torusHaar.real (convFiber S V x) ≤ δ) :
     (∫ n, ‖fourierCoeff a n‖^2 ∂p.toMeasure) ≤ δ * ∫ y, ‖a y‖^2 ∂torusHaar := by
-  have hw : MemLp (setWave V) 2 torusHaar := (memLp_const (1:ℂ)).indicator hV
+  have hw : MemLp (setWave V) 2 torusHaar := (memLp_const (1:ℂ)).indicator hV.nullMeasurableSet
   have hws : Function.support (setWave V) ⊆ V := by
     intro x hx; by_contra hz; exact hx (by simp [setWave,hz])
   have hi : (∫ y, ‖setWave V y‖^2 ∂torusHaar) = torusHaar.real V := by

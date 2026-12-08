@@ -1,5 +1,9 @@
-import Littlewood.ProgressionVariation
-import Littlewood.BlockCover
+module
+
+public import Littlewood.ProgressionVariation
+public import Littlewood.BlockCover
+
+@[expose] public section
 
 /-! The selected modulus in Lemma 2.20 controls the changes of all
 selected progression indicators and makes every unselected one sparse. -/

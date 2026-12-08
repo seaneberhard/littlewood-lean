@@ -1,5 +1,9 @@
-import Littlewood.ScaleSeparation
-import Littlewood.IntervalReduction
+module
+
+public import Littlewood.ScaleSeparation
+public import Littlewood.IntervalReduction
+
+@[expose] public section
 
 /-! Grouping integer jumps at a frequency scale. Moving a jump from a to b
 can change the primitive at exactly the integers in [min(a,b),max(a,b)). -/

@@ -1,4 +1,8 @@
-import Littlewood.Relations
+module
+
+public import Littlewood.Relations
+
+@[expose] public section
 
 /-! Integral coordinates for the limiting torus of a sequence of
 integer frequency vectors in the proof of Theorem 4.1. -/

@@ -1,5 +1,9 @@
-import Littlewood.ProgressionStability
-import Littlewood.PeriodicRigidity
+module
+
+public import Littlewood.ProgressionStability
+public import Littlewood.PeriodicRigidity
+
+@[expose] public section
 
 /-! The positive sites of a signed or alternating progression form an
 ordinary progression. This relates the two distances in Definition 2.23. -/

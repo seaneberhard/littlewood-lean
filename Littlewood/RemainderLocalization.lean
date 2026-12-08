@@ -1,4 +1,8 @@
-import Littlewood.LocalizationDecay
+module
+
+public import Littlewood.LocalizationDecay
+
+@[expose] public section
 
 /-! The application of (3.1) to the damped remainder in Lemma 3.13(a). -/
 noncomputable section
@@ -11,8 +15,8 @@ def dampedRemainder (qs : List ThickProgression) (Y : Torus → ℂ) (H : List �
 
 theorem dampedRemainder_memLp {Y : Torus → ℂ} (hY : MemLp Y 2 torusHaar) (qs : List ThickProgression) (H : List ℤ) :
     MemLp (dampedRemainder qs Y H) 2 torusHaar := by
-  have hi := hY.indicator (covered_measurable qs).compl
-  apply hi.of_le_mul ((multiplier H).continuous.aestronglyMeasurable.mul hi.1) (c := (2:ℝ)^H.length)
+  have hi := hY.indicator (covered_measurable qs).compl.nullMeasurableSet
+  apply hi.of_le_mul ((multiplier H).continuous.aestronglyMeasurable.mul hi.aestronglyMeasurable) (c := (2:ℝ)^H.length)
   apply ae_of_all; intro x; change ‖multiplier H x*remainder qs Y x‖ ≤ _
   rw [norm_mul]; exact mul_le_mul_of_nonneg_right (multiplier_bound H x) (norm_nonneg _)
 

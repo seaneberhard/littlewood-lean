@@ -1,5 +1,9 @@
-import Littlewood.HeavyClass
-import Littlewood.Spectrum
+module
+
+public import Littlewood.HeavyClass
+public import Littlewood.Spectrum
+
+@[expose] public section
 
 /-! The first cutoff of the iterated difference in Lemma 3.13. -/
 noncomputable section

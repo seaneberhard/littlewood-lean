@@ -1,4 +1,8 @@
-import Littlewood.Basic
+module
+
+public import Littlewood.Basic
+
+@[expose] public section
 
 /-! Two algebraic and compactness steps from the proof of Theorem 4.1. -/
 noncomputable section
@@ -53,11 +57,11 @@ def monomial (a : ℤ) : IntegerLaurent := AddMonoidAlgebra.single a 1
 def setPolynomial (A : Finset ℤ) : IntegerLaurent := ∑ a ∈ A, monomial a
 
 theorem setPolynomial_apply (A : Finset ℤ) (a : ℤ) : (setPolynomial A).coeff a = indicator A a := by
-  simp [setPolynomial, monomial, AddMonoidAlgebra.coeff_sum, Finsupp.finset_sum_apply,
-    AddMonoidAlgebra.coeff_single_apply, indicator]
+  simp [setPolynomial, monomial, AddMonoidAlgebra.coeff_sum, Finsupp.finsetSum_apply,
+    Finsupp.single_apply, indicator]
 
 private theorem monomial_mul (a b : ℤ) : monomial a * monomial b = monomial (a+b) := by
-  simp [monomial, AddMonoidAlgebra.single_mul_single]
+  simp only [monomial, AddMonoidAlgebra.single_mul_single, mul_one]
 
 private theorem monomial_pow (a : ℤ) (n : ℕ) : monomial a ^ n = monomial (n*a) := by
   simp [monomial, AddMonoidAlgebra.single_pow, nsmul_eq_mul]
@@ -82,7 +86,7 @@ theorem progression_of_boundary (A : Finset ℤ) (p : AP)
     intro hzero
     have he := congrArg (fun f : IntegerLaurent => f.coeff 0) (sub_eq_zero.mp hzero)
     change (Finsupp.single (0:ℤ) (1:ℤ)) 0 = (Finsupp.single (p.step:ℤ) (1:ℤ)) 0 at he
-    rw [Finsupp.single_eq_same, Finsupp.single_eq_of_ne hd] at he
+    rw [Finsupp.single_eq_same, Finsupp.single_eq_of_ne hd.symm] at he
     exact one_ne_zero he
   have hpoly : setPolynomial A = setPolynomial p.points := by
     apply mul_left_cancel₀ hn

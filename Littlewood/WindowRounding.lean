@@ -1,4 +1,8 @@
-import Littlewood.BoundaryRuns
+module
+
+public import Littlewood.BoundaryRuns
+
+@[expose] public section
 
 /-! One-directional smoothing of an indicator. Among the middle thresholds
 of a sliding window, choose one with few changes along the lattice. -/

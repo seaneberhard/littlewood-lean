@@ -1,4 +1,8 @@
-import Littlewood.PrefixDecomposition
+module
+
+public import Littlewood.PrefixDecomposition
+
+@[expose] public section
 
 noncomputable section
 open MeasureTheory Finset Filter

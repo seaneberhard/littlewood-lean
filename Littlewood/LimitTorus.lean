@@ -1,5 +1,10 @@
-import Littlewood.LimitLattice
-import Littlewood.TorusRigidity
+module
+
+public import Littlewood.LimitLattice
+public import Littlewood.TorusRigidity
+public import Mathlib.Analysis.Fourier.AddCircleMulti
+
+@[expose] public section
 
 /-! Weak limits of the laws of integer frequency vectors. Every
 stabilized relation matrix parametrizes the limiting law by Haar
@@ -16,7 +21,7 @@ def torusMatrix {d e : Type*} [Fintype e] (M : d → e → ℤ) (x : UnitAddToru
   fun i => ∑ j,M i j • x j
 
 theorem torusMatrix_continuous {d e : Type*} [Fintype e] (M : d → e → ℤ) :
-    Continuous (torusMatrix M) := continuous_pi (fun _ => continuous_finset_sum _ (fun j _ => (continuous_apply j).zsmul _))
+    Continuous (torusMatrix M) := continuous_pi (fun _ => continuous_finsetSum _ (fun j _ => (continuous_apply j).zsmul _))
 
 private theorem char_sum {ι : Type*} (I : Finset ι) (a : ι → Torus) :
     fourier 1 (∑ i ∈ I,a i)=∏ i ∈ I,fourier 1 (a i) := by
@@ -45,8 +50,8 @@ theorem integral_matrix_char {d e : Type*} [Fintype d] [Fintype e] (M : d → e 
   classical
   simp_rw [torusMatrix_char]
   rw [mFourier,ContinuousMap.coe_mk]
-  change (∫ x : UnitAddTorus e,∏ j,fourier (∑ i,c i*M i j) (x j))=_
-  rw [integral_fintype_prod_eq_prod]
+  change (∫ x : UnitAddTorus e, (∏ j,fourier (∑ i,c i*M i j) (x j)) ∂Measure.pi (fun _ => AddCircle.haarAddCircle))=_
+  rw [integral_fintype_prod_eq_prod (fun j (x : Torus) => fourier (∑ i, c i * M i j) x) (μ := fun _ => AddCircle.haarAddCircle)]
   change (∏ j,(∫ x : Torus,fourier (∑ i,c i*M i j) x ∂AddCircle.haarAddCircle))=_
   simp_rw [integral_char]
   split_ifs with all

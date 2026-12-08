@@ -1,4 +1,8 @@
-import Littlewood.DirichletLower
+module
+
+public import Littlewood.DirichletLower
+
+@[expose] public section
 
 /-! Finite translation averages for separated real frequencies in
 Lemma 2.22. Averaging over a single interval of translates is enough
@@ -22,7 +26,7 @@ theorem wave_nat_mul (n : ℕ) (x : ℝ) : wave (n*x)=(wave x)^n := by
 def waveSum {ι : Type*} (S : Finset ι) (z : ι → ℂ) (f : ι → ℝ) (s : ℝ) := ∑ i ∈ S, z i*wave (f i*s)
 
 theorem waveSum_continuous {ι : Type*} (S : Finset ι) (z : ι → ℂ) (f : ι → ℝ) :
-    Continuous (waveSum S z f) := continuous_finset_sum _ (fun _ _ => continuous_const.mul
+    Continuous (waveSum S z f) := continuous_finsetSum _ (fun _ _ => continuous_const.mul
       (wave_continuous.comp (continuous_const.mul continuous_id)))
 
 theorem waveSum_norm_le {ι : Type*} (S : Finset ι) (z : ι → ℂ) (f : ι → ℝ) (s : ℝ) :

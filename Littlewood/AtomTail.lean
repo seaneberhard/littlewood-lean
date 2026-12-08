@@ -1,4 +1,8 @@
-import Littlewood.CauchyKernel
+module
+
+public import Littlewood.CauchyKernel
+
+@[expose] public section
 
 /-! Integrated cancellation for a mean-zero function on an arc. -/
 noncomputable section
@@ -9,13 +13,13 @@ def tailEnvelope (R : ℝ) (c x : Torus) : ℝ := 1/(R+dist x c)^2
 
 theorem tailEnvelope_continuous {R : ℝ} (hR : 0 < R) (c : Torus) : Continuous (tailEnvelope R c) :=
   continuous_const.div ((continuous_const.add (continuous_id.dist continuous_const)).pow 2)
-    (fun x => pow_ne_zero 2 (by positivity))
+    (fun x => pow_ne_zero 2 (add_pos_of_pos_of_nonneg hR (dist_nonneg : 0 ≤ dist x c)).ne')
 
 theorem tailEnvelope_integral {R : ℝ} (hR : 0 < R) (c : Torus) :
     (∫ x, tailEnvelope R c x ∂torusHaar) ≤ 2/R := by
   let F (x : ℝ) := 1/(R+|x|)^2
   have hc : Continuous F := continuous_const.div ((continuous_const.add continuous_abs).pow 2)
-    (fun x => pow_ne_zero 2 (by positivity))
+    (fun x => pow_ne_zero 2 (add_pos_of_pos_of_nonneg hR (abs_nonneg x)).ne')
   have hvol : (volume : Measure Torus) = torusHaar := by
     simpa [torusHaar] using (AddCircle.volume_eq_smul_haarAddCircle (T := (1:ℝ)))
   have htranslate : (∫ x, tailEnvelope R c x ∂torusHaar) = ∫ x : Torus, 1/(R+‖x‖)^2 := by
@@ -35,7 +39,7 @@ theorem tailEnvelope_integral {R : ℝ} (hR : 0 < R) (c : Torus) :
     have hd (x : ℝ) (hx : x ∈ uIcc (0:ℝ) (1/2)) : HasDerivAt (fun t : ℝ => -(R+t)⁻¹) (F x) x := by
       rw [uIcc_of_le (by norm_num)] at hx
       have hn : R+x ≠ 0 := (add_pos_of_pos_of_nonneg hR hx.1).ne'
-      simpa [F,abs_of_nonneg hx.1,neg_div] using (((hasDerivAt_id x).const_add R).inv hn).neg
+      simpa [F,abs_of_nonneg hx.1,neg_div,Pi.neg_def,Pi.inv_def] using (((hasDerivAt_id x).const_add R).inv hn).neg
     simpa using intervalIntegral.integral_eq_sub_of_hasDerivAt hd (hc.intervalIntegrable ..)
   rw [hreal,← intervalIntegral.integral_add_adjacent_intervals (hc.intervalIntegrable (a := -1/2) (b := 0)) (hc.intervalIntegrable (a := 0) (b := 1/2)),heven,hhalf]
   rw [show 2/R = 2*R⁻¹ by ring]; linarith [inv_nonneg.mpr (show 0 ≤ R+1/2 by linarith)]
@@ -50,9 +54,9 @@ theorem abelAtom_pointwise {r R d : ℝ} (hr : 0 ≤ r) (hr' : r < 1) (hR : 0 < 
   have hcont : Continuous K := hK.comp (continuous_const.sub continuous_id)
   have hi : Integrable (fun y => b y*K y) torusHaar :=
     by
-      simpa only [mul_comm] using hb.bdd_mul (f := K) hcont.aestronglyMeasurable (by
       obtain ⟨M,hM⟩ := (isCompact_range hcont).isBounded.exists_norm_le
-      exact ⟨M,fun y => hM _ ⟨y,rfl⟩⟩)
+      simpa only [mul_comm] using hb.bdd_mul (f := K) (c := M) hcont.aestronglyMeasurable
+        (ae_of_all _ fun y => hM _ ⟨y,rfl⟩)
   have he : torusConv b (abelKernel r) x = ∫ y, b y*(K y-abelKernel r (x-c)) ∂torusHaar := by
     simp_rw [mul_sub]; rw [integral_sub hi (hb.mul_const _),integral_mul_const,hc,zero_mul,sub_zero]; rfl
   let A := 4*Real.pi*d*tailEnvelope R c x

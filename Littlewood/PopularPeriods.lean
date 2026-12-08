@@ -1,4 +1,8 @@
-import Littlewood.SmallShiftEnergy
+module
+
+public import Littlewood.SmallShiftEnergy
+
+@[expose] public section
 
 /-! The large-support branch of Lemma 2.19 starts with a cardinality bound
 for repeated differences of approximate periods. -/

@@ -1,4 +1,9 @@
-import Littlewood.SmallShiftEnergy
+module
+
+public import Littlewood.SmallShiftEnergy
+public import Mathlib.Algebra.Ring.Subgroup
+
+@[expose] public section
 
 /-! A packing criterion for generation by a difference set in the quotient
 group used in Lemma 2.19(i). -/

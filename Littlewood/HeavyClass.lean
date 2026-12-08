@@ -1,4 +1,8 @@
-import Littlewood.LocalLittlewood
+module
+
+public import Littlewood.LocalLittlewood
+
+@[expose] public section
 
 /-! The final heavy-class selection in Lemma 3.14. The error on the
 assigned frequencies is summed across classes before estimating it. -/

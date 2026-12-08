@@ -1,5 +1,9 @@
-import Littlewood.SignedClasses
-import Littlewood.CounterexampleWindow
+module
+
+public import Littlewood.SignedClasses
+public import Littlewood.CounterexampleWindow
+
+@[expose] public section
 
 /-! Fit the expanded signed light components and residual to the
 integer template on the whole cutoff half-line of Lemma 3.13. -/
@@ -21,15 +25,15 @@ theorem prefixSpectrum_add {f g : Torus → ℂ} (hf : MemLp f 2 torusHaar) (hg 
   by_cases hj : j ≤ m
   · simp only [if_pos hj]; unfold fourierCoeff
     simp only [Pi.add_apply,smul_add]
-    apply integral_add <;> apply Integrable.bdd_mul <;> first
+    apply integral_add <;> apply Integrable.bdd_mul (c := 1) <;> first
       | exact hf.integrable (by norm_num)
       | exact hg.integrable (by norm_num)
       | exact (fourier (-j)).continuous.aestronglyMeasurable
-      | exact ⟨1,fun x => (norm_character _ x).le⟩
+      | exact ae_of_all _ fun x => (norm_character _ x).le
   · simp [hj]
 
 theorem prefixSpectrum_sum {ι : Type*} (I : Finset ι) (f : ι → Torus → ℂ) (hf : ∀ i, MemLp (f i) 2 torusHaar) (m : ℤ) :
-    prefixSpectrum (∑ i ∈ I, f i) (memLp_finset_sum' _ (fun i _ => hf i)) m = ∑ i ∈ I, prefixSpectrum (f i) (hf i) m := by
+    prefixSpectrum (∑ i ∈ I, f i) (memLp_finsetSum' _ (fun i _ => hf i)) m = ∑ i ∈ I, prefixSpectrum (f i) (hf i) m := by
   classical
   induction I using Finset.induction_on with
   | empty =>
@@ -38,7 +42,7 @@ theorem prefixSpectrum_sum {ι : Type*} (I : Finset ι) (f : ι → Torus → �
     simp [fourierCoeff]
   | insert i I hi ih =>
     simp only [sum_insert hi]
-    rw [prefixSpectrum_add (hf i) (memLp_finset_sum' I (fun i _ => hf i)),ih]
+    rw [prefixSpectrum_add (hf i) (memLp_finsetSum' I (fun i _ => hf i)),ih]
 
 theorem prefixSpectrum_energy {f : Torus → ℂ} (hf : MemLp f 2 torusHaar) (m : ℤ) :
     ‖prefixSpectrum f hf m‖^2 ≤ ∫ x, ‖f x‖^2 ∂torusHaar := by
@@ -67,7 +71,7 @@ theorem prefix_error_eq {A : Finset ℤ} (Y : Torus → ℂ) (hY : MemLp Y 2 tor
       simp [hx,he]
     · rw [if_pos ((hX j).mpr ⟨h,he⟩)]
   · have hx : j ∉ X := fun hx => h ((hX j).mp hx).1
-    simp [h,hx,Set.indicator_of_not_mem (show j ∉ Set.Iic m from h)]
+    simp [h,hx,Set.indicator_of_notMem (show j ∉ Set.Iic m from h)]
 
 namespace ReconstructionPartition
 variable {A : ℕ → Finset ℤ} {t : ℕ → ℝ} {B l cap : ℝ} (D : ReconstructionPartition A t B l cap)

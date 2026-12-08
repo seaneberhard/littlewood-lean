@@ -1,4 +1,8 @@
-import Littlewood.SpectralVectors
+module
+
+public import Littlewood.SpectralVectors
+
+@[expose] public section
 
 /-! The full-prefix residual bound in Lemma 3.13(a), in ℓ²(ℤ). -/
 noncomputable section

@@ -1,5 +1,9 @@
-import Littlewood.PeriodDiameter
-import Littlewood.PopularPeriods
+module
+
+public import Littlewood.PeriodDiameter
+public import Littlewood.PopularPeriods
+
+@[expose] public section
 
 /-! Counting lifts of short sums modulo the diameter of a normalized set
 of periods in the integers. -/

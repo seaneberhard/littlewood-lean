@@ -1,5 +1,9 @@
-import Littlewood.AverageCorrections
-import Littlewood.WindowScale
+module
+
+public import Littlewood.AverageCorrections
+public import Littlewood.WindowScale
+
+@[expose] public section
 
 /-! Weighted correction terms and oscillation under a multiple of the
 original lattice step. -/

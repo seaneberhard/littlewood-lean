@@ -1,4 +1,8 @@
-import Littlewood.ClusterScales
+module
+
+public import Littlewood.ClusterScales
+
+@[expose] public section
 
 noncomputable section
 open Finset Real

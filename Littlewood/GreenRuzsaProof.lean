@@ -1,5 +1,9 @@
-import Littlewood.PrimeGreenRuzsa
-import ChangFreimanRuzsa.Explicit
+module
+
+public import Littlewood.PrimeGreenRuzsa
+public import ChangFreimanRuzsa.Explicit
+
+@[expose] public section
 
 /-! Deduction of the cyclic small-doubling theorem from Gabriel Dahia's
 formalization of Chang's integer Freiman theorem. -/

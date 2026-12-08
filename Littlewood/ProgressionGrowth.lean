@@ -1,4 +1,8 @@
-import Littlewood.Separation
+module
+
+public import Littlewood.Separation
+
+@[expose] public section
 
 /-! Polynomial growth of all positive sumsets of a thick progression, (2.1),
 and a dilation with small relative boundary for Proposition 2.11. -/
@@ -70,7 +74,7 @@ theorem sumset_volume (Q : ThickProgression) {n : ℕ} (hn : 0 < n) :
   obtain ⟨m,rfl⟩ := Nat.exists_eq_succ_of_ne_zero hn.ne'
   let φ : ℝ →+ Torus := QuotientAddGroup.mk' _
   obtain ⟨F,hF,hs⟩ := cover_add_sets (interval_cover φ Q.radius m) (steps_cover Q.steps m)
-  apply (measureReal_mono (μ := torusHaar) (by simpa only [carrier,nsmul_add,φ] using hs)).trans
+  apply (measureReal_mono (μ := torusHaar) (by simpa only [carrier,nsmul_add,φ,QuotientAddGroup.mk'_apply] using hs)).trans
   apply (finite_translates_volume F Q.carrier).trans
   apply mul_le_mul_of_nonneg_right _ measureReal_nonneg
   exact_mod_cast hF.trans_eq (by rw [pow_succ,mul_comm])
@@ -128,7 +132,7 @@ theorem small_growth_scale (k : ℕ) {ε : ℝ} (hε : 0 < ε) :
   have hh := hrec (N-1) (by omega)
   rw [show N-1+1=N by omega] at hh
   have hu := Q.sumset_volume hN
-  have hle := (mul_le_mul_right Q.volume_pos).mp (hh.trans hu)
+  have hle := (mul_le_mul_iff_left₀ Q.volume_pos).mp (hh.trans hu)
   exact (not_le_of_gt hpow) (hle.trans (pow_le_pow_right₀ (by exact_mod_cast hN : (1:ℝ) ≤ N) (by omega)))
 
 end ThickProgression

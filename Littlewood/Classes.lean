@@ -1,4 +1,8 @@
-import Littlewood.Doubling
+module
+
+public import Littlewood.Doubling
+
+@[expose] public section
 
 /-! The class relation of Lemmas 3.8–3.9, with the limit in [0,∞]. -/
 noncomputable section

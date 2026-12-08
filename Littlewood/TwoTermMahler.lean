@@ -1,5 +1,9 @@
-import Littlewood.PolynomialMahler
-import Littlewood.MahlerAddition
+module
+
+public import Littlewood.PolynomialMahler
+public import Littlewood.MahlerAddition
+
+@[expose] public section
 
 /-! The two-term formula of Definition 2.30 and Proposition 2.31(c).
 T is t², the variable in the logarithmic derivative. -/

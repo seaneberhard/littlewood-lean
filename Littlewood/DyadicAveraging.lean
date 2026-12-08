@@ -1,4 +1,8 @@
-import Littlewood.EndpointMean
+module
+
+public import Littlewood.EndpointMean
+
+@[expose] public section
 
 /-! The integration step of Lemma 2.22. A forward translation by u
 costs at most twice u times the uniform bound before normalization. -/
@@ -51,7 +55,7 @@ theorem dyadicIntegral_shift {f : ℝ → ℝ} (hf : Continuous f) {M u : ℝ} (
   have h1 := intervalIntegral.integral_mono_on (μ := volume) (by norm_num : (1:ℝ) ≤ 2)
     ((hcomp.mul weight_cont).intervalIntegrable ..) (((hg.comp (continuous_id.add continuous_const)).add continuous_const).intervalIntegrable ..)
     (fun (s : ℝ) (hs : s ∈ Icc 1 2) => (mul_le_mul_of_nonneg_left (wdiff s hs.1) (hn (s+u))).trans (by
-      dsimp only [g]; rw [mul_add]; exact add_le_add_left (mul_le_mul_of_nonneg_right (hb _) hu) _ : _ ≤ g (s+u)+M*u))
+      dsimp only [g]; rw [mul_add]; exact add_le_add_right (mul_le_mul_of_nonneg_right (hb _) hu) _ : _ ≤ g (s+u)+M*u))
   change dyadicIntegral (fun s => f (s+u)) ≤ ∫ s in (1:ℝ)..2, g (s+u)+M*u at h1
   have hcgu : Continuous (fun s => g (s+u)) := hg.comp (continuous_id.add continuous_const)
   rw [intervalIntegral.integral_add (hcgu.intervalIntegrable ..) intervalIntegrable_const,
@@ -69,7 +73,7 @@ theorem dyadicIntegral_shift {f : ℝ → ℝ} (hf : Continuous f) {M u : ℝ} (
 theorem dyadicIntegral_add_const (f : ℝ → ℝ) (hf : Continuous f) (c : ℝ) :
     dyadicIntegral (fun s => f s+c) = dyadicIntegral f+c*log 2 := by
   rw [← dyadicIntegral_const c]; unfold dyadicIntegral
-  simp_rw [add_mul]; rw [intervalIntegral.integral_add ((hf.mul weight_cont).intervalIntegrable ..)
+  simp_rw [add_mul]; rw [intervalIntegral.integral_add (f := fun s => f s * weight s) (g := fun s => c * weight s) ((hf.mul weight_cont).intervalIntegrable ..)
     ((continuous_const.mul weight_cont).intervalIntegrable ..)]
 
 theorem dyadicIntegral_avg {ι : Type*} (S : Finset ι) (f : ι → ℝ → ℝ) (hf : ∀ i, Continuous (f i)) (k : ℝ) :
@@ -77,7 +81,7 @@ theorem dyadicIntegral_avg {ι : Type*} (S : Finset ι) (f : ι → ℝ → ℝ)
   unfold dyadicIntegral
   simp_rw [show ∀ s : ℝ, (∑ i ∈ S,f i s)/k * weight s = (∑ i ∈ S,f i s * weight s)/k by
     intro s; rw [← Finset.sum_mul]; ring]
-  rw [intervalIntegral.integral_div,intervalIntegral.integral_finsetSum (fun i _ => ((hf i).mul weight_cont).intervalIntegrable ..)]
+  rw [intervalIntegral.integral_div,intervalIntegral.integral_finsetSum (s := S) (f := fun i s => f i s * weight s) (fun i _ => ((hf i).mul weight_cont).intervalIntegrable ..)]
 
 set_option maxHeartbeats 650000 in
 theorem dyadic_periodic_mean (f : Torus → ℝ) (hf : Continuous f) {M B : ℝ} (hB : 0 < B)
@@ -105,9 +109,9 @@ theorem dyadic_periodic_mean (f : Torus → ℝ) (hf : Continuous f) {M B : ℝ}
   simp_rw [hmass] at swap
   rw [← intervalIntegral.integral_of_le (by norm_num : (1:ℝ) ≤ 2),show (∫ s in (1:ℝ)..2,d*Z*weight s)=d*Z*log 2 from dyadicIntegral_const _,← intervalIntegral.integral_of_le hd.le] at swap
   have shift (u : ℝ) (hu : u ∈ Icc 0 d) : dyadicIntegral (fun s => g (s+u)) ≤ dyadicIntegral g+2*M*d :=
-    (dyadicIntegral_shift hg hu.1 (fun s => hn _) (fun s => hb _)).trans (add_le_add_left (mul_le_mul_of_nonneg_left hu.2 (by linarith [ (hn 0).trans (hb 0)] : 0 ≤ 2*M)) _)
+    (dyadicIntegral_shift hg hu.1 (fun s => hn _) (fun s => hb _)).trans (add_le_add_right (mul_le_mul_of_nonneg_left hu.2 (by linarith [ (hn 0).trans (hb 0)] : 0 ≤ 2*M)) _)
   change d*Z*log 2=(∫ u in (0:ℝ)..d,∫ s in Ioc 1 2,g (s+u)*weight s) at swap
-  have hbound := setIntegral_mono_on (μ := volume) (s := Ioc 0 d) (f := fun u => ∫ s in Ioc 1 2,g (s+u)*weight s) (g := fun _ => dyadicIntegral g+2*M*d) hI.integral_prod_right (integrableOn_const.2 (Or.inr measure_Ioc_lt_top)) measurableSet_Ioc
+  have hbound := setIntegral_mono_on (μ := volume) (s := Ioc 0 d) (f := fun u => ∫ s in Ioc 1 2,g (s+u)*weight s) (g := fun _ => dyadicIntegral g+2*M*d) hI.integral_prod_right (integrableOn_const measure_Ioc_lt_top.ne) measurableSet_Ioc
     (fun u hu => by simpa only [dyadicIntegral,intervalIntegral.integral_of_le (by norm_num : (1:ℝ) ≤ 2)] using shift u (Ioc_subset_Icc_self hu))
   rw [intervalIntegral.integral_of_le hd.le] at swap
   rw [← swap,← intervalIntegral.integral_of_le hd.le,intervalIntegral.integral_const,sub_zero,smul_eq_mul] at hbound

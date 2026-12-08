@@ -1,6 +1,10 @@
-import Littlewood.EndpointMean
-import Littlewood.ProgressionOverlap
-import Mathlib.NumberTheory.Harmonic.Bounds
+module
+
+public import Littlewood.EndpointMean
+public import Littlewood.ProgressionOverlap
+public import Mathlib.NumberTheory.Harmonic.Bounds
+
+@[expose] public section
 
 /-! Sharp lower mass for a Dirichlet kernel on a short arc. Integration
 over each complete period of the numerator gives a harmonic sum. -/
@@ -11,7 +15,7 @@ namespace Littlewood
 def dirichletMass (N : ℕ) (x : Torus) := ‖∑ j ∈ range N, (fourier 1 x)^j‖
 
 theorem dirichletMass_continuous (N : ℕ) : Continuous (dirichletMass N) :=
-  (continuous_finset_sum _ (fun j _ => (fourier (T := (1:ℝ)) 1).continuous.pow j)).norm
+  (continuous_finsetSum _ (fun j _ => (fourier (T := (1:ℝ)) 1).continuous.pow j)).norm
 
 def unitChord (x : Torus) := ‖1-fourier (-1) x‖
 

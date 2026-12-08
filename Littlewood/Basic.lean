@@ -1,4 +1,10 @@
-import Mathlib
+module
+
+public import Mathlib.MeasureTheory.Integral.Bochner.Set
+public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
+public import Mathlib.Tactic.Positivity
+
+@[expose] public section
 
 /-! Basic objects for the Littlewood problem on the integers. The torus integral
 is over the fundamental domain [0,1] with Lebesgue measure. -/

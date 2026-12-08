@@ -1,4 +1,8 @@
-import Littlewood.BlockSampling
+module
+
+public import Littlewood.BlockSampling
+
+@[expose] public section
 
 /-! Extend an integer label across each string of exceptional lattice
 blocks. Only a right neighbor of an exceptional block can contribute a jump. -/

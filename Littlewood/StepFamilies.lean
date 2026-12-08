@@ -1,4 +1,8 @@
-import Littlewood.BooleanProgressions
+module
+
+public import Littlewood.BooleanProgressions
+
+@[expose] public section
 
 /-! The possible differences in the deterministic induction are lcms of
 nonempty subsets of the input directions, even when directions repeat. -/

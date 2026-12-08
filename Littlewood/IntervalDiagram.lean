@@ -1,4 +1,8 @@
-import Littlewood.IntervalRecovery
+module
+
+public import Littlewood.IntervalRecovery
+
+@[expose] public section
 
 /-! Evaluation of interval diagrams on the unit two-torus. A positive or
 negative displacement of either ray contributes a finite geometric sum. -/

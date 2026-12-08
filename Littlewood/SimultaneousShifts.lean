@@ -1,5 +1,9 @@
-import Littlewood.SubsetCorrelations
-import Littlewood.RetainedEnergy
+module
+
+public import Littlewood.SubsetCorrelations
+public import Littlewood.RetainedEnergy
+
+@[expose] public section
 
 /-! A single shift tuple works for all pairs and cutoffs. This finite form
 of 3.12 can be used with either deterministic or expected pair bounds. -/

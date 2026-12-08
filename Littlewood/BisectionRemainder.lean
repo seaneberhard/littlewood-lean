@@ -1,4 +1,8 @@
-import Mathlib
+module
+
+public import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
+
+@[expose] public section
 
 /-! The improper integral supplying the correction term in Lemma 4.15.
 The tangent line to the reciprocal square integrates exactly against

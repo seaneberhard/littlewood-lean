@@ -1,4 +1,8 @@
-import Littlewood.DiagramTail
+module
+
+public import Littlewood.DiagramTail
+
+@[expose] public section
 
 /-! The large-Mahler case of Lemma 4.14. In fact a lower bound for the
 low-scale energy depends on the Mahler measure alone. Swapping the two
@@ -130,8 +134,8 @@ theorem uniform_gap_of_remaining_estimates (simple : SimpleRayBounds)
     · exact band G h (lt_of_not_ge large))).le)
   refine ⟨min c 0.0075,lt_min pos (by norm_num),?_⟩
   intro G h; by_cases large : 1.8 ≤ G.sqMahler
-  · exact (add_le_add_left (min_le_right ..) _).trans (G.low_of_large_mahler large).le
-  · exact (add_le_add_left (min_le_left ..) _).trans (hlo G h (lt_of_not_ge large))
+  · exact (add_le_add_right (min_le_right ..) _).trans (G.low_of_large_mahler large).le
+  · exact (add_le_add_right (min_le_left ..) _).trans (hlo G h (lt_of_not_ge large))
 
 theorem exact_gap_of_remaining_estimates (gr : PrimeGreenRuzsa) (simple : SimpleRayBounds)
     (low : ∃ c : ℝ,0<c ∧ ∀ G : Diagram,G.Wide → G.sqMahler<1.8 → 1/14+c ≤ G.low)

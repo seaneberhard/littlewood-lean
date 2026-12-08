@@ -1,6 +1,10 @@
-import Littlewood.ClusterDichotomy
-import Littlewood.IntervalJumps
-import Littlewood.IntervalReduction
+module
+
+public import Littlewood.ClusterDichotomy
+public import Littlewood.IntervalJumps
+public import Littlewood.IntervalReduction
+
+@[expose] public section
 
 /-! Common-step progressions as signed jumps, labelled by their residue.
 Moving one jump by d rows can affect only d integers. -/

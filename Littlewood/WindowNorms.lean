@@ -1,4 +1,8 @@
-import Littlewood.Truncation
+module
+
+public import Littlewood.Truncation
+
+@[expose] public section
 
 /-! Torus norm and support estimates for the function in Lemma 3.3. -/
 noncomputable section
@@ -15,7 +19,7 @@ private theorem clipped_layer {a c r : ℝ} (hc : 0 < c) (hca : c ≤ a) (hcr : 
   have hcv : c ≤ v := le_min hca hcr
   have hv : v ≤ r := min_le_right _ _
   have hk := kernel_integrable_band a (hc.le.trans hca) (r := r) hc
-  have hsmall := setIntegral_ge_of_const_le (μ := (volume : Measure ℝ)) (s := Icc c v)
+  have hsmall := setIntegral_ge_of_const_le_real (μ := (volume : Measure ℝ)) (s := Icc c v)
     measurableSet_Icc measure_Icc_lt_top.ne (c := log 2) (f := kernel a) (by
       intro s hs
       have hl : 1 ≤ a/s := (one_le_div (hc.trans_le hs.1)).mpr (hs.2.trans (min_le_left _ _))

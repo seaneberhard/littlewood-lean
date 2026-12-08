@@ -1,6 +1,10 @@
-import Littlewood.SignedDistance
-import Littlewood.StableWindow
-import Littlewood.ProgressionClasses
+module
+
+public import Littlewood.SignedDistance
+public import Littlewood.StableWindow
+public import Littlewood.ProgressionClasses
+
+@[expose] public section
 
 /-! Replacing one class by its closest signed progression costs one
 exception for each changed integer and one for each point of the other

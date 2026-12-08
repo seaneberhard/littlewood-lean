@@ -1,4 +1,8 @@
-import Littlewood.HeavyConclusion
+module
+
+public import Littlewood.HeavyConclusion
+
+@[expose] public section
 
 /-! Uniform constants in the last two lemmas of Section 3. Class counts
 may depend on l and κ, but multiply only terms tending to zero. -/
@@ -95,7 +99,7 @@ theorem final_class_parameters {J l s e : ℝ} (hJ : 1 ≤ J) (hl : 2 ≤ l) (hl
       _ = _ := by ring
   change _ ≤ d at h₁ h₂
   have small : 4*J*d < s := by
-    rw [← hds]; apply (mul_lt_mul_right hd).mpr (by nlinarith only [hl,hlarge,sq_nonneg (l-1)]) |>.trans_eq (mul_comm ..)
+    rw [← hds]; apply (mul_lt_mul_iff_left₀ hd).mpr (by nlinarith only [hl,hlarge,sq_nonneg (l-1)]) |>.trans_eq (mul_comm ..)
   have halpha : 16*(J+1)*s/l^2=16*(J+1)*d := by dsimp [d]; ring
   rw [hR,halpha]
   have two : 2*s/l^2=2*d := by dsimp [d]; ring

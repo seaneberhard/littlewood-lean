@@ -1,4 +1,8 @@
-import Littlewood.DiagramSites
+module
+
+public import Littlewood.DiagramSites
+
+@[expose] public section
 
 /-! The two-torus energy in Definition 4.8. A diagram is recorded by
 the finite sites at which its Laurent coefficients differ from Ψ.

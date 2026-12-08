@@ -1,4 +1,8 @@
-import Littlewood.MahlerAddition
+module
+
+public import Littlewood.MahlerAddition
+
+@[expose] public section
 
 /-! Multiplication by a factor with finite logarithm, constants and
 quotients in the geometric means of Proposition 2.32. -/

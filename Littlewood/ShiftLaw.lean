@@ -1,5 +1,9 @@
-import Littlewood.ProgressionGrowth
-import Littlewood.ShiftKernel
+module
+
+public import Littlewood.ProgressionGrowth
+public import Littlewood.ShiftKernel
+
+@[expose] public section
 
 /-! Proposition 2.11 with an actual probability measure on ℤ. The witness V
 is retained for the mean-square estimates in Lemma 3.12. -/

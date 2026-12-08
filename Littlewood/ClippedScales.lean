@@ -1,5 +1,9 @@
-import Littlewood.ClippedDeficit
-import Littlewood.ScaleSeparation
+module
+
+public import Littlewood.ClippedDeficit
+public import Littlewood.ScaleSeparation
+
+@[expose] public section
 
 /-! An averaged kernel estimate from truncated first moments. -/
 noncomputable section
@@ -63,9 +67,9 @@ private theorem kernel_tail_majorant {a t T : ℝ} (ha : 0 ≤ a) (ht : 0 < t) (
     rw [log_mul (by positivity) (pow_ne_zero _ (div_pos (hp.trans_le hTa) hp).ne'),log_pow] at row
     exact row
   have hrow := setIntegral_mono_on ((integrable_kernel a ha).mono_set sub)
-    (((integrable_kernel T hp.le).mono_set sub).add (integrableOn_const.2 (Or.inr measure_Icc_lt_top))) measurableSet_Icc point
+    (((integrable_kernel T hp.le).mono_set sub).add (integrableOn_const measure_Icc_lt_top.ne)) measurableSet_Icc point
   change _ ≤ ∫ s in Icc t T,kernel T s+2*log (a/T) at hrow
-  rw [integral_add ((integrable_kernel T hp.le).mono_set sub) (integrableOn_const.2 (Or.inr measure_Icc_lt_top)),
+  rw [integral_add ((integrable_kernel T hp.le).mono_set sub) (integrableOn_const measure_Icc_lt_top.ne),
     setIntegral_const,Real.volume_real_Icc_of_le hT,smul_eq_mul] at hrow
   rw [min_eq_right hTa]
   have tail := tailMultiplier_lower hp hTa

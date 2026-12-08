@@ -1,4 +1,8 @@
-import Littlewood.Basic
+module
+
+public import Littlewood.Basic
+
+@[expose] public section
 
 /-! Modulus selection and progression intersections in Section 2.2. -/
 noncomputable section

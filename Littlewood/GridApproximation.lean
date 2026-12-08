@@ -1,4 +1,8 @@
-import Littlewood.GridEnergy
+module
+
+public import Littlewood.GridEnergy
+
+@[expose] public section
 
 /-! Approximation of a measurable set from a fine prime grid, in mass and
 in additive energy. The mass estimate also controls every subcollection of cells. -/

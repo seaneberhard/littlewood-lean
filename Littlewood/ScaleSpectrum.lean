@@ -1,5 +1,9 @@
-import Littlewood.ResidueSpectrum
-import Littlewood.ResidueClusterScale
+module
+
+public import Littlewood.ResidueSpectrum
+public import Littlewood.ResidueClusterScale
+
+@[expose] public section
 
 /-! Compare the grouped angular mean, including its frequency-separation
 error, directly to the sum of the actual Fourier norms on the q arcs. -/
@@ -11,7 +15,7 @@ def gridMass (P : ProgressionSum) {q : ℕ} [NeZero q] (s : ℝ) :=
   (q:ℝ)⁻¹ * ∑ j : ZMod q, ‖progressionSpectrum P (gridArc j s)‖
 
 theorem gridMass_continuous (P : ProgressionSum) {q : ℕ} [NeZero q] : Continuous (gridMass P (q := q)) :=
-  continuous_const.mul (continuous_finset_sum _ (fun _ _ => (progressionSpectrum P).continuous.norm.comp
+  continuous_const.mul (continuous_finsetSum _ (fun _ _ => (progressionSpectrum P).continuous.norm.comp
     (continuous_const.add ((AddCircle.continuous_mk' 1).comp (continuous_id.div_const _)))))
 
 def residueScaleCost (k : ℕ) := ((4*π+4+log 2)/log 2)*(2*k)

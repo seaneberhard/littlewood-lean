@@ -1,6 +1,10 @@
-import Littlewood.IntervalJumps
-import Littlewood.ClusterWaves
-import Littlewood.SurvivingJumps
+module
+
+public import Littlewood.IntervalJumps
+public import Littlewood.ClusterWaves
+public import Littlewood.SurvivingJumps
+
+@[expose] public section
 
 /-! The local lower bound at every scale that resolves the integer support. -/
 noncomputable section

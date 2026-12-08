@@ -1,5 +1,9 @@
-import Littlewood.EndpointEigenvalue
-import Littlewood.TwoTermMahler
+module
+
+public import Littlewood.EndpointEigenvalue
+public import Littlewood.TwoTermMahler
+
+@[expose] public section
 
 /-! The completion of squares and endpoint eigenvalue in Proposition 2.32.
 Here H=1−u and T=t², S=s². -/

@@ -1,4 +1,9 @@
-import Littlewood.EndpointMean
+module
+
+public import Littlewood.EndpointMean
+public import Mathlib.Analysis.Real.Pi.Bounds
+
+@[expose] public section
 
 /-! The exceptional coefficient 1-w+w² in (4.4).
 On the two end intervals of angular length 1/2, sin θ ≤ θ gives
@@ -49,7 +54,7 @@ theorem exceptional_chord_gain :
     let Q (x : ℝ) := 2*x-x^2-(8/3)*x^3+2*x^4
     have hd (z : ℝ) : HasDerivAt Q (q z) z := by
       dsimp only [Q,q]
-      convert ((((hasDerivAt_id z).const_mul 2).sub ((hasDerivAt_id z).pow 2)).sub (((hasDerivAt_id z).pow 3).const_mul (8/3))).add (((hasDerivAt_id z).pow 4).const_mul 2) using 1 <;> simp <;> ring
+      convert ((((hasDerivAt_id z).const_mul 2).sub ((hasDerivAt_id z).pow 2)).sub (((hasDerivAt_id z).pow 3).const_mul (8/3))).add (((hasDerivAt_id z).pow 4).const_mul 2) using 1 <;> (try funext x) <;> simp [Pi.sub_apply, Pi.add_apply, Pi.pow_apply] <;> ring
     rw [intervalIntegral.integral_eq_sub_of_hasDerivAt (fun x _ => hd x) (qc.intervalIntegrable ..)]
     norm_num [Q]
   rw [qmean] at lower

@@ -1,5 +1,9 @@
-import Littlewood.InverseTheorem
-import Littlewood.BooleanProgressions
+module
+
+public import Littlewood.InverseTheorem
+public import Littlewood.BooleanProgressions
+
+@[expose] public section
 
 /-! Three structural consequences of the power inverse theorem
 (Corollary 3.17). -/

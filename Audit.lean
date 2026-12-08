@@ -17,11 +17,14 @@ run_cmd do
         names.push name
       else names
   if names.isEmpty then throwError "No project declarations found"
-  let (_, state) := ((names.forM CollectAxioms.collect).run env).run {}
   let allowed := #[``propext, ``Classical.choice, ``Quot.sound]
-  for a in state.axioms do
-    unless allowed.contains a do throwError "Unexpected axiom {a}"
-  logInfo m!"Checked {names.size} project theorem declarations. Axioms used: {state.axioms}"
+  let mut used : NameSet := {}
+  for name in names do
+    for axiomName in ← collectAxioms name do
+      unless allowed.contains axiomName do
+        throwError "Unexpected axiom {axiomName} in {name}"
+      used := used.insert axiomName
+  logInfo m!"Checked {names.size} project theorem declarations. Axioms used: {used.toArray.qsort Name.lt}"
 
 #print axioms Littlewood.cyclic_rigidity
 #print axioms Littlewood.integral_scaleMass

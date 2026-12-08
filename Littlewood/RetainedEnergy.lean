@@ -1,5 +1,9 @@
-import Littlewood.ShiftSelection
-import Littlewood.Reconstruction
+module
+
+public import Littlewood.ShiftSelection
+public import Littlewood.Reconstruction
+
+@[expose] public section
 
 /-! The precise specialization of Lemma 2.21 needed by 3.12, and its
 application to the actual counterexample sequence of Lemma 3.2. -/

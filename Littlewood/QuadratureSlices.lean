@@ -1,4 +1,8 @@
-import Littlewood.QuadraticMean
+module
+
+public import Littlewood.QuadraticMean
+
+@[expose] public section
 
 /-! Evaluation of the y-slice of the two-variable integrand in (4.11).
 All circle variables in the integral carry probability Haar measure. -/

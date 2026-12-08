@@ -1,5 +1,9 @@
-import Littlewood.Scale
-import Littlewood.DiagramEnergy
+module
+
+public import Littlewood.Scale
+public import Littlewood.DiagramEnergy
+
+@[expose] public section
 
 /-! Absolute convergence of the layer representation (4.2). The two
 functions may have infinite L¹ norm individually. Monotonicity in the
@@ -11,7 +15,7 @@ namespace Littlewood
 private theorem kernel_norm_mono {a b : ℝ} (ha : 0 ≤ a) (hab : a ≤ b) (t : ℝ) :
     kernel a t ≤ kernel b t := by
   apply log_le_log (by positivity : (0:ℝ)<1+(a/t)^2)
-  apply add_le_add_left
+  apply add_le_add_right
   rw [div_pow,div_pow]; exact div_le_div_of_nonneg_right (pow_le_pow_left₀ ha hab 2) (sq_nonneg t)
 
 theorem kernel_difference_variation {a b : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) :

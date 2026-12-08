@@ -1,5 +1,9 @@
-import Littlewood.SignedCorrelations
-import Littlewood.ReconstructionConstants
+module
+
+public import Littlewood.SignedCorrelations
+public import Littlewood.ReconstructionConstants
+
+@[expose] public section
 
 /-! The single-scale reconstruction contradiction and the two inverse
 Littlewood formulations, with prime-cyclic Green–Ruzsa as sole input. -/
@@ -74,7 +78,7 @@ theorem reconstruction_of_greenRuzsa (gr : PrimeGreenRuzsa) : OneScaleReconstruc
       _ ≤ _ := div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_right hrJ hs.le) (sq_nonneg _)
   have hV (a) : ‖⟪prefixSpectrum (f a) (hf a) m,z⟫_ℂ‖ ≤ 2*s/l^2 := by
     apply (hrem' a (h n) m).trans
-    apply (mul_le_mul_of_nonneg_right (add_le_add_right hvJ (1/l^2)) hs.le).trans_eq
+    apply (mul_le_mul_of_nonneg_right (add_le_add_left hvJ (1/l^2)) hs.le).trans_eq
     ring
   have hsmall : 4*α+128*l*(1+α)*(K*log l) < s := htime' α α (K*log l) hα hαc hαc le_rfl
   obtain ⟨a,ha,hheavy⟩ := heavy_class_selection I X w m f hf z (by linarith : 1 ≤ l) (fun j hj => ((hX j).mp hj).1)

@@ -1,5 +1,9 @@
-import Littlewood.GlobalStability
-import Littlewood.DirichletShift
+module
+
+public import Littlewood.GlobalStability
+public import Littlewood.DirichletShift
+
+@[expose] public section
 
 /-! The bounded-defect counterexample sequence at the start of the
 proof of Theorem 4.1, before passing to a limiting torus. -/
@@ -19,8 +23,8 @@ theorem exact_gap_bounded_defects (gr : PrimeGreenRuzsa) :
     refine ⟨min ξ 1,lt_min px zero_lt_one,max 1 n,?_⟩; intro A hn np
     by_cases near : fourierL1 A ≤ fourierL1 (interval A.card)+1
     · obtain ⟨p,plen,dist⟩ := stab A 1 (card_pos.mp ((le_max_left ..).trans hn)) zero_le_one near
-      exact (add_le_add_left (min_le_left ..) _).trans (gap A ((le_max_right ..).trans hn) np ⟨p,plen,by exact_mod_cast dist.trans hh⟩)
-    · exact (add_le_add_left (min_le_right ..) _).trans (le_of_not_ge near)
+      exact (add_le_add_right (min_le_left ..) _).trans (gap A ((le_max_right ..).trans hn) np ⟨p,plen,by exact_mod_cast dist.trans hh⟩)
+    · exact (add_le_add_right (min_le_right ..) _).trans (le_of_not_ge near)
 
 /-- Fixed numbers of additions and deletions, with a canonical
 enumeration of the two disjoint sets of defects at every index. -/
@@ -67,9 +71,9 @@ theorem defect_sequence_of_no_gap (gr : PrimeGreenRuzsa) (noGap : ¬ ExactGap) :
     have le : n ≤ φ n := mono.id_le n
     change n ≤ (p (φ n)).length
     omega
-  · intro n; apply (near (φ n)).trans_le; apply add_le_add_left
+  · intro n; apply (near (φ n)).trans_le; apply add_le_add_right
     apply one_div_le_one_div_of_le (by positivity)
-    exact add_le_add_right (by exact_mod_cast mono.id_le n) _
+    exact add_le_add_left (by exact_mod_cast mono.id_le n) _
 
 theorem DefectSequence.length_difference {a b : ℕ} (D : DefectSequence a b) (n : ℕ) :
     ((D.sets n).card:ℤ)-(D.cores n).length=(a:ℤ)-b := by

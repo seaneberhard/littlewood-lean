@@ -1,4 +1,8 @@
-import Littlewood.PeriodQuotient
+module
+
+public import Littlewood.PeriodQuotient
+
+@[expose] public section
 
 /-! Lift a short word from the cyclic quotient and correct its residue
 by a bounded number of copies of either endpoint difference. -/
@@ -37,7 +41,7 @@ theorem normalized_period_lifts {M k C : ℕ} [NeZero M] (hM : 0 < M) (E : Finse
   obtain ⟨w,hw,hwz⟩ := mem_image.mp hmem
   obtain ⟨i,hi⟩ := (ZMod.intCast_eq_intCast_iff_dvd_sub w z M).mp hwz
   have hi' : |i| ≤ (k:ℤ)+C := by
-    apply (mul_le_mul_left (show 0 < (M:ℤ) by exact_mod_cast hM)).mp
+    apply (mul_le_mul_iff_right₀ (show 0 < (M:ℤ) by exact_mod_cast hM)).mp
     have he : (M:ℤ)*|i| = |z-w| := by rw [hi,abs_mul,abs_of_nonneg (Int.natCast_nonneg M)]
     rw [he]; apply (abs_sub _ _).trans; linarith only [hz,rad k w hw]
   have hfix : (M:ℤ)*i ∈ i.natAbs • D := by

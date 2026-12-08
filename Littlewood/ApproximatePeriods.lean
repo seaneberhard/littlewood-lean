@@ -1,4 +1,8 @@
-import Littlewood.LargePeriods
+module
+
+public import Littlewood.LargePeriods
+
+@[expose] public section
 
 /-! Lemma 2.19 for an arbitrary set of good shifts. A density witness is
 a finite subset with at least ct elements. -/

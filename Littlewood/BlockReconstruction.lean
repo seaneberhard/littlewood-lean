@@ -1,5 +1,9 @@
-import Littlewood.BlockLabels
-import Littlewood.RoundedReconstruction
+module
+
+public import Littlewood.BlockLabels
+public import Littlewood.RoundedReconstruction
+
+@[expose] public section
 
 /-! The block reconstruction and final rounding in Lemma 2.20, with
 finite bounds for the number of progression terms and the squared error. -/
@@ -57,6 +61,6 @@ theorem block_reconstruction {ι : Type*} [DecidableEq ι] (I : Finset ι) (p : 
   have hcount : E.card ≤ 3*X.card+H*J.card := by
     have H' := card_union_le X Z; change E.card ≤ _ at H'; change Z.card ≤ _ at hUnion; omega
   intro F; apply (hE F).trans
-  dsimp only [L]; apply add_le_add_left; apply mul_le_mul_of_nonneg_left (by exact_mod_cast hcount) (by positivity)
+  dsimp only [L]; apply add_le_add_right; apply mul_le_mul_of_nonneg_left (by exact_mod_cast hcount) (by positivity)
 
 end Littlewood

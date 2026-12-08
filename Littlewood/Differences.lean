@@ -1,12 +1,15 @@
-import Littlewood.TorusRigidity
-import Littlewood.Progressions
+module
+
+public import Littlewood.TorusRigidity
+public import Littlewood.Progressions
+
+@[expose] public section
 
 /-! Fourier modulation, finite differences, and one-sided approximation in
 Lemmas 3.4–3.5. The period is one and Haar measure is normalized. -/
 noncomputable section
 open MeasureTheory AddCircle Complex
 namespace Littlewood
-abbrev torusHaar : Measure Torus := AddCircle.haarAddCircle
 
 theorem norm_character (h : ℤ) (x : Torus) : ‖fourier h x‖ = 1 := Circle.norm_coe _
 
@@ -31,7 +34,7 @@ theorem multiplier_bound (H : List ℤ) (x : Torus) : ‖multiplier H x‖ ≤ (
 
 private theorem char_integrable (h : ℤ) {f : Torus → ℂ} (hf : Integrable f torusHaar) :
     Integrable (fun x => fourier h x * f x) torusHaar :=
-  hf.bdd_mul (fourier h).continuous.aestronglyMeasurable ⟨1,fun x => (norm_character h x).le⟩
+  hf.bdd_mul (fourier h).continuous.aestronglyMeasurable (ae_of_all _ fun x => (norm_character h x).le)
 
 theorem coeff_modulate (f : Torus → ℂ) (h n : ℤ) :
     fourierCoeff (fun x => fourier h x * f x) n = fourierCoeff f (n-h) := by
@@ -54,7 +57,7 @@ theorem coeff_differences (H : List ℤ) {f : Torus → ℂ} (hf : Integrable f 
   | cons h H ih =>
     let g (x : Torus) := multiplier H x * f x
     have hg : Integrable g torusHaar := hf.bdd_mul (multiplier H).continuous.aestronglyMeasurable
-      ⟨_,multiplier_bound H⟩
+      (ae_of_all _ (multiplier_bound H))
     have he : (fun x => multiplier (h::H) x*f x) = fun x => g x-fourier h x*g x := by
       funext x; change (1-fourier h x)*multiplier H x*f x = _; dsimp [g]; ring
     rw [he,coeff_sub hg (char_integrable h hg),coeff_modulate]

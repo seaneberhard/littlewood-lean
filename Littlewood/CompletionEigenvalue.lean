@@ -1,4 +1,8 @@
-import Littlewood.GeometricCompletion
+module
+
+public import Littlewood.GeometricCompletion
+
+@[expose] public section
 
 /-! The scaled endpoint matrix in the proof of Proposition 2.32 has trace
 r²+|σ₀|²+|σ₁|² and determinant of squared modulus |σ₀σ₁|². -/

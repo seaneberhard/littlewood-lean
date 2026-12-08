@@ -1,5 +1,9 @@
-import Littlewood.PeriodFrame
-import Littlewood.CoefficientDifferences
+module
+
+public import Littlewood.PeriodFrame
+public import Littlewood.CoefficientDifferences
+
+@[expose] public section
 
 /-! Remove one random shift, uniformly for an arbitrary collection of
 integer functions. In the large-support case it becomes a single

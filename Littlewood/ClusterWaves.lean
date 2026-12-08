@@ -1,5 +1,9 @@
-import Littlewood.SeparatedWaves
-import Littlewood.EndpointClusters
+module
+
+public import Littlewood.SeparatedWaves
+public import Littlewood.EndpointClusters
+
+@[expose] public section
 
 noncomputable section
 open Finset Real MeasureTheory

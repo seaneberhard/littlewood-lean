@@ -1,5 +1,9 @@
-import Littlewood.Scale
-import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
+module
+
+public import Littlewood.Scale
+public import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
+
+@[expose] public section
 
 /-! The logarithmic-scale error integral at the end of Lemma 2.25. -/
 noncomputable section

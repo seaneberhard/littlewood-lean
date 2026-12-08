@@ -1,7 +1,11 @@
-import Littlewood.ReconstructionPartition
-import Littlewood.CounterexampleShifts
-import Littlewood.RemainderLocalization
-import Littlewood.SimultaneousShifts
+module
+
+public import Littlewood.ReconstructionPartition
+public import Littlewood.CounterexampleShifts
+public import Littlewood.RemainderLocalization
+public import Littlewood.SimultaneousShifts
+
+@[expose] public section
 
 noncomputable section
 open MeasureTheory Set Filter

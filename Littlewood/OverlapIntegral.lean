@@ -1,6 +1,10 @@
-import Littlewood.ProgressionComparison
-import Mathlib.MeasureTheory.Integral.Layercake
-import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
+module
+
+public import Littlewood.ProgressionComparison
+public import Mathlib.MeasureTheory.Integral.Layercake
+public import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
+
+@[expose] public section
 
 /-! Integrating the two-frequency superlevel bound of Lemma 2.26. -/
 noncomputable section
@@ -63,7 +67,7 @@ theorem overlap_integral_of_levels {Ω : Type*} [MeasurableSpace Ω] {μ : Measu
   change (∫ x in Ioi (0:ℝ), F x) ≤ _
   rw [← U,setIntegral_union D measurableSet_Ioi (FI _ _) Itail,tail,add_zero,
     ← Ioc_union_Ioc_eq_Ioc ht.le hMt,setIntegral_union (Ioc_disjoint_Ioc_of_le (le_refl t)) measurableSet_Ioc (FI _ _) (FI _ _)]
-  have low := setIntegral_mono_on (FI 0 t) (integrableOn_const.mpr (Or.inr measure_Ioc_lt_top)) measurableSet_Ioc (fun x _ => FB x)
+  have low := setIntegral_mono_on (FI 0 t) (integrableOn_const measure_Ioc_lt_top.ne) measurableSet_Ioc (fun x _ => FB x)
   have high := setIntegral_mono_on (FI t M) (i₂.add (i₁.const_mul γ)) measurableSet_Ioc Fhigh
   simp only [Pi.add_apply] at high
   have heq : (∫ x in Ioc t M, x⁻¹) = log (M/t) := by rw [← intervalIntegral.integral_of_le hMt,integral_inv_of_pos ht hMp]

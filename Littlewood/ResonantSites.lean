@@ -1,4 +1,8 @@
-import Littlewood.DefectLimit
+module
+
+public import Littlewood.DefectLimit
+
+@[expose] public section
 
 /-! The sign test for resonant defect characters in the proof of
 Theorem 4.1. The two boundary rows have opposite orientations. -/

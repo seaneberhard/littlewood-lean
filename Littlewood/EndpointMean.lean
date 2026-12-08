@@ -1,5 +1,9 @@
-import Littlewood.CauchyKernel
-import Littlewood.FiniteRigidity
+module
+
+public import Littlewood.CauchyKernel
+public import Littlewood.FiniteRigidity
+
+@[expose] public section
 
 /-! The sharp endpoint average in Lemma 2.25. The two endpoint
 coefficient vectors may be different, with arbitrary phases. -/
@@ -33,7 +37,7 @@ private def phasePoint (z : ℂ) : Torus := ((-z.arg/(2*π):ℝ):Torus)
 private theorem phasePoint_polar (z : ℂ) : (‖z‖:ℂ)*fourier (-1) (phasePoint z)=z := by
   calc
     _ = (‖z‖:ℂ)*Complex.exp ((z.arg:ℂ)*Complex.I) := by
-      dsimp only [phasePoint]; rw [fourier_coe_apply]; congr 2; push_cast; field_simp [Complex.ofReal_ne_zero.mpr pi_ne_zero]; ring
+      dsimp only [phasePoint]; rw [fourier_coe_apply]; congr 2; push_cast; field_simp [Complex.ofReal_ne_zero.mpr pi_ne_zero]
     _ = z := Complex.norm_mul_exp_arg_mul_I _
 
 /-- Translation absorbs both coefficient phases, also under any continuous

@@ -1,6 +1,10 @@
-import Littlewood.DefectSequence
-import Littlewood.SingularLimit
-import Littlewood.LimitMarginals
+module
+
+public import Littlewood.DefectSequence
+public import Littlewood.SingularLimit
+public import Littlewood.LimitMarginals
+
+@[expose] public section
 
 /-! The signed defects as characters of one fixed torus. Translation
 of the core contributes a common unit phase, removed before taking
@@ -23,8 +27,8 @@ def endpointChord {a b : ℕ} (i : Bool) : C(UnitAddTorus (DefectIndex a b),ℂ)
 
 def defectCharacters (a b : ℕ) : C(UnitAddTorus (DefectIndex a b),ℂ) :=
   ⟨fun x => (∑ j : Fin a,fourier 1 (x (.inr (.inl j))))-∑ j : Fin b,fourier 1 (x (.inr (.inr j))),
-    (continuous_finset_sum univ (fun (j : Fin a) _ => (fourier 1).continuous.comp (continuous_apply (Sum.inr (Sum.inl j) : DefectIndex a b)))).sub
-      (continuous_finset_sum univ (fun (j : Fin b) _ => (fourier 1).continuous.comp (continuous_apply (Sum.inr (Sum.inr j) : DefectIndex a b))))⟩
+    (continuous_finsetSum univ (fun (j : Fin a) _ => (fourier 1).continuous.comp (continuous_apply (Sum.inr (Sum.inl j) : DefectIndex a b)))).sub
+      (continuous_finsetSum univ (fun (j : Fin b) _ => (fourier 1).continuous.comp (continuous_apply (Sum.inr (Sum.inr j) : DefectIndex a b))))⟩
 
 def defectIncrement {a b : ℕ} (x : UnitAddTorus (DefectIndex a b)) : ℝ :=
   normIncrement (endpointChord true x) (endpointChord false x) (defectCharacters a b x)

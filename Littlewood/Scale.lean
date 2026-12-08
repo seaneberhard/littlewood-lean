@@ -1,4 +1,10 @@
-import Mathlib
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.ArctanDeriv
+public import Mathlib.MeasureTheory.Integral.IntegralEqImproper
+
+@[expose] public section
 
 /-! Proposition 2.3(a). Integration of the logarithmic kernel recovers
 the L¹ norm. The proof works on any sigma-finite measure space. -/

@@ -1,4 +1,8 @@
-import Littlewood.Basic
+module
+
+public import Littlewood.Basic
+
+@[expose] public section
 
 /-! The logical routes to the inverse and asymptotic strong conjectures.
 The two deep estimates used here are named propositions passed as arguments. -/

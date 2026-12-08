@@ -1,5 +1,11 @@
-import Littlewood.GridTransference
-import AddCombi.BSG
+module
+
+public import Littlewood.GridTransference
+public import AddCombi.BSG
+public import Mathlib.Combinatorics.Additive.Energy
+public import Mathlib.Combinatorics.Additive.PluenneckeRuzsa
+
+@[expose] public section
 
 /-! High-energy sets of cell indices contain a large subset with small
 doubling. Apply the Balog–Szemerédi–Gowers theorem from AddCombi. -/
@@ -89,7 +95,7 @@ theorem cyclic_bsg_extract {a Λ : ℝ} (ha : 0 < a) (hΛ : 0 < Λ) :
     apply le_trans _ hE
     calc
       _ ≤ k⁻¹*(Λ*z)^3 := mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (Nat.cast_nonneg _) hsize 3) (inv_nonneg.mpr hk.le)
-      _ = _ := by dsimp [k]; field_simp; ring
+      _ = _ := by dsimp [k]; field_simp
   obtain ⟨X,hX,hlarge,hdiff⟩ := bsg_card hk.le hw hbal
   have hlarge' : (1/16)*k⁻¹*(a/Λ^2)*z ≤ X.card := by
     calc

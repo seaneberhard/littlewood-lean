@@ -1,6 +1,10 @@
-import Littlewood.IntervalLayer
-import Littlewood.DiagramBounds
-import Littlewood.Numerics
+module
+
+public import Littlewood.IntervalLayer
+public import Littlewood.DiagramBounds
+public import Littlewood.Numerics
+
+@[expose] public section
 
 /-! The first, unrestricted part of Lemma 4.15. Integrate (4.8) up to
 2V, rescale the two children, then remove the interval background on
@@ -27,7 +31,7 @@ private theorem intervalLayer_anti {s t : ℝ} (hs : 0<s) (hst : s ≤ t) :
     intervalLayer t ≤ intervalLayer s := by
   apply integral_mono (intervalLayer_formula (hs.trans_le hst)).1 (intervalLayer_formula hs).1
   intro x; unfold kernel
-  apply log_le_log (by positivity); apply add_le_add_left
+  apply log_le_log (by positivity); apply add_le_add_right
   exact pow_le_pow_left₀ (div_nonneg (norm_nonneg _) (hs.le.trans hst)) (div_le_div_of_nonneg_left (norm_nonneg _) hs hst) 2
 
 private theorem interval_window {V : ℝ} (hV : 0<V) :
@@ -61,7 +65,7 @@ theorem Diagram.tail_bisection (G : Diagram) :
       ((G.part 0).logLayer (s/2)+(G.part 1).logLayer (s/2))/4+R s ≤ G.logLayer s := by
     have pos : 0<s := (by norm_num : (0:ℝ)<2).trans_le hs
     apply le_trans _ (G.bisection_at_scale pos)
-    apply add_le_add_left
+    apply add_le_add_right
     have cmp : exp (G.logLayer s) ≤ B+m/s^2 := by
       have env := G.band_envelope hs; dsimp only [B,m]; linarith only [env]
     have d : 0<B+m/s^2 := by positivity

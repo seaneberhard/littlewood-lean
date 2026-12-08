@@ -1,5 +1,9 @@
-import Littlewood.ProgressionClasses
-import Littlewood.ProgressionBudget
+module
+
+public import Littlewood.ProgressionClasses
+public import Littlewood.ProgressionBudget
+
+@[expose] public section
 
 /-! The localized hypothesis from Lemma 2.25 and the union of the
 windows in Proposition 2.27. -/
@@ -22,7 +26,7 @@ private theorem cap_log_bound {k n t : ℝ} (hk : 1 ≤ k) (hn : 0 ≤ n) (ht : 
   rcases hn.eq_or_lt with he|hp
   · simp [← he,hlog]
   rw [mul_div_assoc,log_mul (by linarith) (div_pos hp ht).ne']
-  exact max_le (add_nonneg hlog (le_max_left ..)) (add_le_add_left (le_max_right ..) _)
+  exact max_le (add_nonneg hlog (le_max_left ..)) (add_le_add_right (le_max_right ..) _)
 
 /-- The bounded and logarithmic portions of a cross-class overlap.
 The cap can use the smaller of the two supports after cancellation. -/

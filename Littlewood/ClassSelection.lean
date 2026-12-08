@@ -1,4 +1,8 @@
-import Littlewood.ClassResiduals
+module
+
+public import Littlewood.ClassResiduals
+
+@[expose] public section
 
 /-! Derive both prefix errors and the heavy-class conclusion from the
 correlation and remainder bounds in Section 3.2. -/
@@ -61,7 +65,7 @@ theorem heavy_class_of_correlations {ι : Type*} [DecidableEq ι] (I : Finset ι
     (by simpa only [norm_int_complex_sq] using hB) hZ hglob hmix hV hR
   apply heavy_class_of_mixed_moments I X f w g m hX hl hα (fun i _ => hf i) hw _ _
     (fun i hi j hj => hcross i hi j (mem_of_mem_erase hj) (ne_of_mem_erase hj).symm) henergy hL
-    (lt_of_le_of_lt (add_le_add_right (mul_le_mul_of_nonneg_left hD (by norm_num)) _) hbudget)
+    (lt_of_le_of_lt (add_le_add_left (mul_le_mul_of_nonneg_left hD (by norm_num)) _) hbudget)
   · intro i hi
     have h := prefixFit_of_vector_error (hf i) m (X.filter (fun n => g n = i)) w ((hres i hi).trans hbound)
     simpa only [mem_filter] using h

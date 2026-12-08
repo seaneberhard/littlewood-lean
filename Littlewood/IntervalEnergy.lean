@@ -1,5 +1,9 @@
-import Littlewood.IntervalDiagram
-import Littlewood.ExcessLayer
+module
+
+public import Littlewood.IntervalDiagram
+public import Littlewood.ExcessLayer
+
+@[expose] public section
 
 /-! Translation and an integral shear of the interval have zero excess,
 even though its separate first moments diverge. -/

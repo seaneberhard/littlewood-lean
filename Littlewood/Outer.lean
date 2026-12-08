@@ -1,4 +1,9 @@
-import Littlewood.Differences
+module
+
+public import Littlewood.Differences
+public import Mathlib.Analysis.Complex.CauchyIntegral
+
+@[expose] public section
 
 /-! Continuous one-sided multipliers for the exact-exponential-sum case of
 Theorem 3.1. Uniform approximation of a real logarithmic profile, followed
@@ -17,7 +22,7 @@ theorem mean_boundary {G : ℂ → ℂ} (hG : Differentiable ℂ G) :
       I * G (circleMap 0 1 θ) := by
     rw [deriv_circleMap,sub_zero,smul_eq_mul,smul_eq_mul]
     have hn : circleMap 0 1 θ ≠ 0 := circleMap_ne_center (by norm_num)
-    field_simp; ring
+    field_simp
   unfold circleIntegral at hc
   simp_rw [edge] at hc
   rw [intervalIntegral.integral_const_mul,smul_eq_mul] at hc
@@ -89,7 +94,7 @@ theorem real_boundary_approx (F : C(Torus,ℝ)) {ε : ℝ} (hε : 0 < ε) :
     simp only [Finsupp.sum,ContinuousMap.sum_apply,ContinuousMap.smul_apply,smul_eq_mul,
       Complex.re_sum,re_reflected]
   refine ⟨P,?_,?_,fun x => ?_⟩
-  · apply Differentiable.sum
+  · apply Differentiable.fun_sum
     intro i _
     by_cases hn : i < 0 <;> by_cases hz : i = 0 <;> unfold reflected <;> simp [hn,hz]
   · simp [P,Complex.im_sum,reflected_center]
@@ -98,6 +103,7 @@ theorem real_boundary_approx (F : C(Torus,ℝ)) {ε : ℝ} (hε : 0 < ε) :
     rw [dist_comm,dist_eq_norm] at hfg
     exact (Complex.abs_re_le_norm ((g-f) x)).trans_lt (hh.trans_lt hfg)
 
+set_option maxHeartbeats 750000 in
 theorem continuous_outer_approx (F : C(Torus,ℝ)) (hF : ∀ x, 0 ≤ F x) {ε : ℝ} (hε : 0 < ε) :
     ∃ u : C(Torus,ℂ), (∀ n : ℤ, n < 0 → fourierCoeff u n = 0) ∧
       (∀ x, Real.exp (-F x / 2 - ε) ≤ ‖u x‖ ∧ ‖u x‖ ≤ Real.exp (-F x / 2)) ∧

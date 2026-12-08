@@ -1,5 +1,9 @@
-import Littlewood.RemainderWindow
-import Littlewood.Reconstruction
+module
+
+public import Littlewood.RemainderWindow
+public import Littlewood.Reconstruction
+
+@[expose] public section
 
 /-! The choice of scales, partition, shifts, first cutoff and finite
 frequency set, in their order of dependence in Section 3. -/

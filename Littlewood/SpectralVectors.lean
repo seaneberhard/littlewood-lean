@@ -1,4 +1,8 @@
-import Littlewood.HeavySelection
+module
+
+public import Littlewood.HeavySelection
+
+@[expose] public section
 
 /-! Square-summable frequency vectors, finite restrictions and Fourier prefixes. -/
 noncomputable section

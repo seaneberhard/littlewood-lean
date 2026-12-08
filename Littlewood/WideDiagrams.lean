@@ -1,4 +1,9 @@
-import Littlewood.IntervalRecovery
+module
+
+public import Littlewood.IntervalRecovery
+public import Mathlib.Analysis.Normed.Affine.AddTorsorBases
+
+@[expose] public section
 
 /-! Definition 4.12. A nonsimple Boolean ray forces two nonzero jumps
 at least two columns apart. The opposite row supplies the third

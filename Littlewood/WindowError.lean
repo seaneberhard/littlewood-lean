@@ -1,4 +1,8 @@
-import Littlewood.Truncation
+module
+
+public import Littlewood.Truncation
+
+@[expose] public section
 
 /-! Fourier error on a whole initial half-line for the exact exponential sum
 in Lemma 3.5. The cutoff and multiplier are common to all lists of shifts. -/
@@ -34,7 +38,7 @@ theorem truncation_window_error (A : Finset ℤ) (H : List ℤ) (X : Finset ℤ)
     funext x; by_cases hx : x ∈ E <;> simp [G,F,truncatedSum,E,a,hx,show (x ∈ levelSet A c) ↔ x ∈ E from Iff.rfl]
   have hD : (fun x => G x-F x) = Eᶜ.indicator (fun x => -F x) := by
     funext x; rw [hG]; by_cases hx : x ∈ E <;> simp [hx]
-  have hGL : MemLp G 2 torusHaar := hG ▸ (cmLp F).indicator meas
+  have hGL : MemLp G 2 torusHaar := hG ▸ (cmLp F).indicator meas.nullMeasurableSet
   have hDL : MemLp (fun x => G x-F x) 2 torusHaar := hGL.sub (cmLp F)
   have hFbound (x : Torus) : ‖F x‖ ≤ K*‖a x‖ := by
     change ‖M x*(u x*a x)‖ ≤ _; rw [norm_mul,norm_mul]

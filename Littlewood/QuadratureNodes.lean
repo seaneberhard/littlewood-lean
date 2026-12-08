@@ -1,4 +1,9 @@
-import Mathlib
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+public import Mathlib.Tactic.Positivity
+
+@[expose] public section
 
 /-! Rational enclosures for the squared chords at the eight nodes of (4.11).
 Doubling the angle uses the polynomial x²−2 on twice the cosine. -/

@@ -1,5 +1,9 @@
-import Littlewood.BoundaryRuns
-import Littlewood.CoefficientDifferences
+module
+
+public import Littlewood.BoundaryRuns
+public import Littlewood.CoefficientDifferences
+
+@[expose] public section
 
 /-! Exact progression representation of any integer sequence from its
 total variation on a fixed lattice. -/

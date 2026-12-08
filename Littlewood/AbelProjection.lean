@@ -1,5 +1,10 @@
-import Littlewood.CauchyKernel
-import Littlewood.RandomPrefixes
+module
+
+public import Littlewood.CauchyKernel
+public import Littlewood.RandomPrefixes
+public import Mathlib.Analysis.Normed.Group.Tannery
+
+@[expose] public section
 
 /-! Identification of the Abel convolution with the nonpositive projection in
 the weak limit. All pairings use the paper's actual Fourier coefficients. -/

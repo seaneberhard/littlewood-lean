@@ -1,6 +1,11 @@
-import Littlewood.LimitTorus
-import Littlewood.Outer
-import Littlewood.ChordProduct
+module
+
+public import Littlewood.LimitTorus
+public import Littlewood.Outer
+public import Littlewood.ChordProduct
+public import Mathlib.Analysis.SpecialFunctions.Complex.LogBounds
+
+@[expose] public section
 
 /-! The one-variable Jensen identity for linear factors away from
 the unit circle, as needed for the annular quadrature in (4.11). -/

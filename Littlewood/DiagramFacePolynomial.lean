@@ -1,4 +1,8 @@
-import Littlewood.DiagramExposedEdge
+module
+
+public import Littlewood.DiagramExposedEdge
+
+@[expose] public section
 
 /-! The Laurent-polynomial identity for the auxiliary diagram in
 Proposition 4.13(a). Both faces use the actual jump coefficients of

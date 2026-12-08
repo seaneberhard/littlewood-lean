@@ -1,5 +1,9 @@
-import Littlewood.LinkedWindows
-import Littlewood.InverseTheorem
+module
+
+public import Littlewood.LinkedWindows
+public import Littlewood.InverseTheorem
+
+@[expose] public section
 
 /-! Combine the linked-class windows to derive the asymptotic strong
 Littlewood theorem from the one-class estimate of Lemma 2.25. -/
@@ -114,14 +118,14 @@ theorem progression_class_budget (gain : ProgressionSum → ℝ → ℝ)
     exact (not_le_of_gt hlarge) (by simpa only [h,sum_empty,add_zero] using cover)
   obtain ⟨w,hw,hmax⟩ := I.exists_max_image n nonempty
   have hN : (A.card:ℝ) ≤ t+r*n w := by
-    apply cover.trans (add_le_add_left _ _)
+    apply cover.trans (add_le_add_right _ _)
     exact (sum_le_sum fun S hS => hmax S hS).trans (by rw [sum_const,nsmul_eq_mul]; exact mul_le_mul_of_nonneg_right hIr (Nat.cast_nonneg _))
   have hl := card_log_class_bound ht₀ (ht₀.trans hlarge) hr₀ (Nat.cast_nonneg _) hN
   have split (x : ℤ) : ∑ S ∈ I,value (Q S) x=value P x := by
     exact (sum_congr rfl (fun S _ => subProgressions_value T S x)).trans
       ((linkedClasses_sum d Λ (fun i => (T i).value x)).trans (Fin.sum_univ_fun_getElem P (fun u => u.value x)))
   refine ⟨I,w,hw,hI,split,?_⟩
-  have absorb := (mul_le_mul_of_nonneg_right (add_le_add_right hIr 1) hδ).trans hab
+  have absorb := (mul_le_mul_of_nonneg_right (add_le_add_left hIr 1) hδ).trans hab
   have hd := distinguished_class_surplus I hw L M (fun S => gain (Q S) t) E hB hδ
     (fun S _ => le_max_left ..) hm hp hh (β := c/2) (by linarith only [absorb])
   have hcompare := progression_window_comparison A P V f hf ht₀ hvol he hfA

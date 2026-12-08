@@ -1,4 +1,8 @@
-import Littlewood.InverseTheorem
+module
+
+public import Littlewood.InverseTheorem
+
+@[expose] public section
 
 /-! The general L²-input reconstruction theorem. An L² perturbation
 of energy t/ν costs at most two units in the local logarithmic average
@@ -69,7 +73,7 @@ private theorem density_window_transfer (A : Finset ℤ) (g : Torus → ℂ) (hg
     (continuousOn_id.inv₀ (fun s hs => (hx₀.trans_le hs.1).ne')).integrableOn_Icc
   have point (s : ℝ) (hs : s ∈ Icc x y) : density A s ≤ 2*circleDensity g s+2*s⁻¹ := by
     have hp := hx₀.trans_le hs.1
-    apply (density_perturbation A g hg hm hp).trans; apply add_le_add_left
+    apply (density_perturbation A g hg hm hp).trans; apply add_le_add_right
     exact (mul_le_mul_of_nonneg_left (error.trans hs.1) (by positivity : 0 ≤ 2/s^2)).trans_eq
       (by field_simp; ring)
   have dI : IntegrableOn (density A) (Icc x y) :=
@@ -93,9 +97,9 @@ theorem generalReconstruction_of_primeGreenRuzsa (gr : PrimeGreenRuzsa) : Genera
   intro x y hx hxt hty hy
   have hν₀ : (0:ℝ)<ν := by exact_mod_cast (by omega : 0 < ν)
   have hx₀ := (div_pos (hν₀.trans_le ht) hν₀).trans_le hx
-  let g := hf.1.mk f
-  have he : f =ᵐ[torusHaar] g := hf.1.ae_eq_mk
-  apply density_window_transfer A g (hf.ae_eq he) hf.1.stronglyMeasurable_mk.measurable hx₀ (hxt.trans hty)
+  let g := hf.aestronglyMeasurable.mk f
+  have he : f =ᵐ[torusHaar] g := hf.aestronglyMeasurable.ae_eq_mk
+  apply density_window_transfer A g (hf.ae_eq he) hf.aestronglyMeasurable.stronglyMeasurable_mk.measurable hx₀ (hxt.trans hty)
   · have ee : (∫ u,‖positiveSum A u-g u‖^2 ∂torusHaar)=(∫ u,‖positiveSum A u-f u‖^2 ∂torusHaar) :=
       integral_congr_ae (he.symm.mono fun _ e => by simp only [e])
     exact ee.le.trans (herr.trans hx)

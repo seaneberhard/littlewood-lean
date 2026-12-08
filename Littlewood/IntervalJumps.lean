@@ -1,5 +1,9 @@
-import Littlewood.EndpointClusters
-import Littlewood.SeparatedWaves
+module
+
+public import Littlewood.EndpointClusters
+public import Littlewood.SeparatedWaves
+
+@[expose] public section
 
 /-! Actual integer jumps and their exponential sum for a list of signed intervals. -/
 noncomputable section

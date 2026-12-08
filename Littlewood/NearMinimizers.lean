@@ -1,5 +1,9 @@
-import Littlewood.SharpAdditive
-import Littlewood.DirichletAsymptotic
+module
+
+public import Littlewood.SharpAdditive
+public import Littlewood.DirichletAsymptotic
+
+@[expose] public section
 
 /-! Reconstruction for a set whose Fourier norm lies a bounded additive
 amount above the interval norm. Both the number of terms and the error
@@ -23,10 +27,10 @@ theorem excess_reconstruction (gr : PrimeGreenRuzsa) :
   have hv₀ := zero_lt_one.trans_le hv₁
   refine ⟨ν,exp (1+2*D)*v^4,one_le_mul_of_one_le_of_one_le (one_le_exp (by linarith)) (one_le_pow₀ hv₁),?_⟩
   intro A f t w hA hf ht hw he hmass
-  let g := hf.1.mk f
-  have ae : f =ᵐ[torusHaar] g := hf.1.ae_eq_mk
+  let g := hf.aestronglyMeasurable.mk f
+  have ae : f =ᵐ[torusHaar] g := hf.aestronglyMeasurable.ae_eq_mk
   have hg := hf.ae_eq ae
-  have hm : Measurable g := hf.1.stronglyMeasurable_mk.measurable
+  have hm : Measurable g := hf.aestronglyMeasurable.stronglyMeasurable_mk.measurable
   have fit : (∫ x,‖positiveSum A x-g x‖^2 ∂torusHaar) ≤ t :=
     (integral_congr_ae (ae.symm.mono fun _ e => by simp only [e])).le.trans he
   let S := D+w
@@ -144,8 +148,8 @@ theorem exact_gap_reduction (gr : PrimeGreenRuzsa) :
     refine ⟨min ξ 1,lt_min hξ zero_lt_one,max 1 n,?_⟩
     intro A hn hA
     by_cases hm : fourierL1 A ≤ fourierL1 (interval A.card)+1
-    · exact (add_le_add_left (min_le_left ..) _).trans (h A ((le_max_right ..).trans hn) hA
+    · exact (add_le_add_right (min_le_left ..) _).trans (h A ((le_max_right ..).trans hn) hA
         (rec A (Finset.card_pos.mp ((le_max_left ..).trans hn)) hm))
-    · exact (add_le_add_left (min_le_right ..) _).trans (le_of_not_ge hm)
+    · exact (add_le_add_right (min_le_right ..) _).trans (le_of_not_ge hm)
 
 end Littlewood

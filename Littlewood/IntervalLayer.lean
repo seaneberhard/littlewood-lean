@@ -1,5 +1,10 @@
-import Littlewood.DiagramScaleComparison
-import Littlewood.ChordProduct
+module
+
+public import Littlewood.DiagramScaleComparison
+public import Littlewood.ChordProduct
+public import Mathlib.Analysis.SpecialFunctions.Arsinh
+
+@[expose] public section
 
 /-! The interval comparison term in the dyadic tail. An upper bound
 on each dyadic window suffices when passing to the limit in (4.8). -/

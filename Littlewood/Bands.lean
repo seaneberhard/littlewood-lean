@@ -1,5 +1,10 @@
-import Littlewood.Reconstruction
-import Littlewood.ScaleTails
+module
+
+public import Littlewood.Reconstruction
+public import Littlewood.ScaleTails
+public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+
+@[expose] public section
 
 /-! Logarithmic bands and the two scales in Lemma 3.3. -/
 noncomputable section

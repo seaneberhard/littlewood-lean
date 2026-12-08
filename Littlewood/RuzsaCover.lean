@@ -1,4 +1,8 @@
-import Littlewood.Classes
+module
+
+public import Littlewood.Classes
+
+@[expose] public section
 
 /-! Quantitative covering and intersection estimates used in Lemma 3.10. -/
 noncomputable section

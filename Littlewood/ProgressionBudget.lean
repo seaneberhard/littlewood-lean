@@ -1,4 +1,8 @@
-import Littlewood.ClassCancellation
+module
+
+public import Littlewood.ClassCancellation
+
+@[expose] public section
 
 /-! Preserve the whole sharp coefficient for one distinguished class.
 The losses for pairs involving it are charged to their other class. -/
@@ -21,7 +25,7 @@ theorem distinguished_class_surplus {ι : Type*} [DecidableEq ι] (I : Finset ι
   have hT : 0 ≤ T := sum_nonneg fun i hi => hL i (mem_of_mem_erase hi)
   have hrow (i) (hi : i ∈ I) : row i ≤ N*K+N*δ*L i := by
     have h := sum_le_sum (s := I.erase i) (fun j hj => (hpair i hi j (mem_of_mem_erase hj) (mem_erase.mp hj).1.symm).trans
-      (add_le_add_left (mul_le_mul_of_nonneg_left (min_le_left ..) hδ) K))
+      (add_le_add_right (mul_le_mul_of_nonneg_left (min_le_left ..) hδ) K))
     have hc : ((I.erase i).card:ℝ) ≤ N := by dsimp [N]; exact_mod_cast card_le_card (erase_subset i I)
     apply h.trans
     rw [sum_const,nsmul_eq_mul]
@@ -29,10 +33,10 @@ theorem distinguished_class_surplus {ι : Type*} [DecidableEq ι] (I : Finset ι
     ring
   have special : row w ≤ N*K+δ*T := by
     have h := sum_le_sum (s := R) (fun j hj => (hpair w hw j (mem_of_mem_erase hj) (mem_erase.mp hj).1.symm).trans
-      (add_le_add_left (mul_le_mul_of_nonneg_left (min_le_right ..) hδ) K))
+      (add_le_add_right (mul_le_mul_of_nonneg_left (min_le_right ..) hδ) K))
     apply h.trans
     rw [sum_add_distrib,sum_const,nsmul_eq_mul,← mul_sum]
-    exact add_le_add_right (mul_le_mul_of_nonneg_right (by dsimp [R,N]; exact_mod_cast card_le_card (erase_subset w I)) hK) _
+    exact add_le_add_left (mul_le_mul_of_nonneg_right (by dsimp [R,N]; exact_mod_cast card_le_card (erase_subset w I)) hK) _
   have loss : (∑ i ∈ I, row i) ≤ N^2*K+((N+1)*δ)*T := by
     rw [← sum_erase_add _ _ hw]
     apply (add_le_add (sum_le_sum (fun i hi => hrow i (mem_of_mem_erase hi))) special).trans

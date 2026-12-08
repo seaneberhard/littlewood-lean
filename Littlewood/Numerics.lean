@@ -1,4 +1,9 @@
-import Mathlib
+module
+
+public import Mathlib.Analysis.Complex.ExponentialBounds
+public import Mathlib.Analysis.Real.Pi.Bounds
+
+@[expose] public section
 
 /-! Real inequalities at the ends of Lemmas 4.14 and 4.15. The rational
 Taylor comparisons below are proved in the kernel. -/

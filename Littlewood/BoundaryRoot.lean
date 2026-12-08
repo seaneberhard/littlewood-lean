@@ -1,4 +1,8 @@
-import Littlewood.ChordMahler
+module
+
+public import Littlewood.ChordMahler
+
+@[expose] public section
 
 /-! The unit-circle boundary case of the one-variable Jensen formula.
 Regularizing the squared chord from above gives its logarithmic mean.
@@ -65,7 +69,7 @@ theorem log_chord_integrable_mean :
     apply Eventually.of_forall
     intro x n m nm; dsimp only [f]; apply sub_le_sub_left
     apply log_le_log (add_pos_of_pos_of_nonneg (rp m) (un x))
-    apply add_le_add_right; dsimp [r]; apply one_div_le_one_div_of_le (by positivity); exact_mod_cast Nat.succ_le_succ nm
+    apply add_le_add_left; dsimp [r]; apply one_div_le_one_div_of_le (by positivity); exact_mod_cast Nat.succ_le_succ nm
   have mg := tendsto_nhds_unique (integral_tendsto_of_tendsto_of_monotone ip it mono pt) mv
   have id (x) : log (u x) = 2*log ‖1-fourier 1 x‖ := by simp [u,log_pow]
   have back (x) : log ‖1-fourier 1 x‖=(log 5-g x)/2 := by change log ‖1-fourier 1 x‖=(log 5-(log 5-log (u x)))/2; rw [id]; ring

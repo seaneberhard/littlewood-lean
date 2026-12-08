@@ -1,7 +1,11 @@
-import Littlewood.ClassCancellation
-import Littlewood.LinkedSteps
-import Littlewood.WindowOscillation
-import Littlewood.AverageCorrections
+module
+
+public import Littlewood.ClassCancellation
+public import Littlewood.LinkedSteps
+public import Littlewood.WindowOscillation
+public import Littlewood.AverageCorrections
+
+@[expose] public section
 
 /-! Actual signed sums on the classes of linked steps in Proposition
 2.27. The support size refers to the sum after cancellation. -/
@@ -115,6 +119,6 @@ theorem support_card_cover (A : Finset ℤ) (P : ProgressionSum) (Λ : ℝ) :
       simp [indicator,hx,← eq] at ex
   have count := (card_le_card sub).trans (card_union_le _ _)
   exact (show (A.card:ℤ) ≤ (exceptions A P).card + ∑ J ∈ C, ((S J).card:ℤ) by
-    exact_mod_cast count.trans (Nat.add_le_add_left (card_biUnion_le ..) _)).trans (add_le_add_right (exception_count_le_energy A P) _)
+    exact_mod_cast count.trans (Nat.add_le_add_left (card_biUnion_le ..) _)).trans (add_le_add_left (exception_count_le_energy A P) _)
 
 end Littlewood

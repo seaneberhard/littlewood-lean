@@ -1,5 +1,9 @@
-import Littlewood.CompletionEigenvalue
-import Littlewood.MahlerAlgebra
+module
+
+public import Littlewood.CompletionEigenvalue
+public import Littlewood.MahlerAlgebra
+
+@[expose] public section
 
 /-! Proposition 2.32 with the denominators cleared on the circle.
 The auxiliary polynomials have the degree and the four endpoint
@@ -84,6 +88,6 @@ theorem cleared_endpoint_estimate {n : ℕ} (V W : ℂ[X]) (hv : V.natDegree ≤
   dsimp only at m; rw [a0,an,b0,bn] at m
   have gain := mul_le_mul_of_nonneg_left m hp.le
   rw [f.endpoint ul] at gain
-  exact (add_le_add_right gain _).trans ((add_comm ..).le.trans h)
+  exact (add_le_add_left gain _).trans ((add_comm ..).le.trans h)
 
 end Littlewood

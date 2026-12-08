@@ -1,4 +1,8 @@
-import Littlewood.LimitTorus
+module
+
+public import Littlewood.LimitTorus
+
+@[expose] public section
 
 /-! Orthogonality to every L² test depending on projected torus
 coordinates. The frequency lattice is the integer span of the rows,
@@ -35,7 +39,7 @@ theorem off_lattice_orthogonality {d e : Type*} [Fintype d] [Fintype e] (M : d �
     Lp.compMeasurePreservingₗᵢ ℂ (torusMatrix M) mp
   let T := (innerSL ℂ (mFourierLp 2 w)).comp P.toContinuousLinearMap
   have mono (c : d → ℤ) : T (mFourierLp 2 c)=0 := by
-    change inner (mFourierLp 2 w) (Lp.compMeasurePreserving _ mp (mFourierLp 2 c))=0
+    change inner ℂ (mFourierLp 2 w) (Lp.compMeasurePreserving _ mp (mFourierLp 2 c))=0
     rw [pull_monomial,orthonormal_iff_ite.mp orthonormal_mFourier,if_neg (off c)]
   let F := hf.toLp f
   have hs := T.hasSum ((mFourierBasis (d := d)).hasSum_repr F)
@@ -43,7 +47,7 @@ theorem off_lattice_orthogonality {d e : Type*} [Fintype d] [Fintype e] (M : d �
     rw [map_smul,coe_mFourierBasis,mono,smul_zero]
   simp only [vanish] at hs
   have z : T F=0 := hs.unique (hasSum_zero : HasSum (fun _ : d → ℤ => (0:ℂ)) 0)
-  change inner (mFourierLp 2 w) (Lp.compMeasurePreserving _ mp F)=0 at z
+  change inner ℂ (mFourierLp 2 w) (Lp.compMeasurePreserving _ mp F)=0 at z
   rw [L2.inner_def] at z
   apply Eq.trans _ z; apply integral_congr_ae
   filter_upwards [coeFn_mFourierLp 2 w,Lp.coeFn_compMeasurePreserving F mp,mp.quasiMeasurePreserving.ae hf.coeFn_toLp]

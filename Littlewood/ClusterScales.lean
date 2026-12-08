@@ -1,4 +1,8 @@
-import Littlewood.EndpointClusters
+module
+
+public import Littlewood.EndpointClusters
+
+@[expose] public section
 
 /-! One scale groups the jumps of a long primitive into well separated
 nonzero integer masses. All errors are charged to actual endpoint distances. -/

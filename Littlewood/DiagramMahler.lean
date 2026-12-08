@@ -1,5 +1,9 @@
-import Littlewood.DiagramEnergy
-import Littlewood.MultivariateMahler
+module
+
+public import Littlewood.DiagramEnergy
+public import Littlewood.MultivariateMahler
+
+@[expose] public section
 
 /-! The Mahler bound for the actual rational function of a diagram (Lemma 4.10).
 Clear all negative powers with one monomial. Setting z=1 leaves a monomial

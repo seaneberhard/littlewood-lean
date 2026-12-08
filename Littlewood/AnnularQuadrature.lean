@@ -1,4 +1,8 @@
-import Littlewood.RootMean
+module
+
+public import Littlewood.RootMean
+
+@[expose] public section
 
 /-! Logarithmic quadrature over the sixteen solutions of w^16 = −1.
 A quartic with no roots in the open annulus (2/3,3/2) pays at most
@@ -48,7 +52,7 @@ private theorem root_quadrature (a : ℂ) (ann : ‖a‖ ≤ 2/3 ∨ 3/2 ≤ ‖
     rcases ann with small|large
     · rw [max_eq_left (by linarith),one_pow,one_mul,add_comm]; gcongr
     · rw [max_eq_right (by linarith),mul_add,mul_one,← mul_pow]
-      apply add_le_add_left
+      apply add_le_add_right
       have h : 1 ≤ ‖a‖*(2/3) := by linarith
       simpa using pow_le_pow_left₀ zero_le_one h 16
   have pos : 0 < ‖a^16+1‖ := by rw [← rootProd]; apply norm_pos_iff.mpr; rw [Ne,Multiset.prod_eq_zero_iff]; simpa using nz

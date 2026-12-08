@@ -1,5 +1,9 @@
-import Littlewood.Spectrum
-import Littlewood.ShiftVariance
+module
+
+public import Littlewood.Spectrum
+public import Littlewood.ShiftVariance
+
+@[expose] public section
 
 /-! The physical-space comparison in Proposition 2.27. The Fourier norm
 is integrated on a measurable set of small Haar mass. -/
@@ -69,7 +73,7 @@ theorem progression_window_comparison (A : Finset ℤ) (P : ProgressionSum) (V :
   have hU := norm_mass_control (K := K) hu V ht hV hA
   have point (x : Torus) : ‖progressionSpectrum P x‖ ≤ ‖f x‖+‖u x‖+‖g x‖ := by
     rw [show progressionSpectrum P x = (f x+u x)-g x by dsimp [u,g]; ring]
-    exact (norm_sub_le _ _).trans (add_le_add_right (norm_add_le _ _) _)
+    exact (norm_sub_le _ _).trans (add_le_add_left (norm_add_le _ _) _)
   have hh := integral_mono (μ := torusHaar.restrict V) (hprog.integrable (by norm_num)).norm.integrableOn
     ((((hf.integrable (by norm_num)).norm.add (hu.integrable (by norm_num)).norm).add (hg.integrable (by norm_num)).norm).integrableOn)
     point

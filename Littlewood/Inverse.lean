@@ -1,7 +1,11 @@
-import Littlewood.Maximal
-import Littlewood.Scale
-import Littlewood.Progressions
-import Littlewood.Reductions
+module
+
+public import Littlewood.Maximal
+public import Littlewood.Scale
+public import Littlewood.Progressions
+public import Littlewood.Reductions
+
+@[expose] public section
 
 /-! Theorem 3.15 from the exact-exponential-sum case of Theorem 3.1.
 The good scale is obtained here by the proved covering lemma. -/
@@ -12,16 +16,16 @@ namespace Littlewood
 def density (A : Finset ℤ) (s : ℝ) : ℝ :=
   ∫ x in Ioc (0:ℝ) 1, kernel ‖fourierSum A x‖ s
 
-private abbrev scales : Measure ℝ := volume.restrict (Ioi (0:ℝ))
+abbrev positiveScaleMeasure : Measure ℝ := volume.restrict (Ioi (0:ℝ))
 
-theorem density_integrable (A : Finset ℤ) : Integrable (density A) scales :=
+theorem density_integrable (A : Finset ℤ) : Integrable (density A) positiveScaleMeasure :=
   (integrable_kernel_prod (μ := volume.restrict (Ioc (0:ℝ) 1)) (fourierSum A)
     (continuous_fourierSum A).measurable (continuous_fourierSum A).integrableOn_Ioc).integral_prod_right
 
 theorem density_nonneg (A : Finset ℤ) (s : ℝ) : 0 ≤ density A s :=
   integral_nonneg fun _ => kernel_nonneg _ _
 
-theorem density_integral (A : Finset ℤ) : ∫ s, density A s ∂scales = π * fourierL1 A := by
+theorem density_integral (A : Finset ℤ) : ∫ s, density A s ∂positiveScaleMeasure = π * fourierL1 A := by
   rw [← show ∫ s in Ioi (0:ℝ), scaleMass (volume.restrict (Ioc (0:ℝ) 1)) (fourierSum A) s / s =
     π * fourierL1 A from integral_scaleMass _ (continuous_fourierSum A).measurable
       (continuous_fourierSum A).integrableOn_Ioc]
@@ -30,7 +34,7 @@ theorem density_integral (A : Finset ℤ) : ∫ s, density A s ∂scales = π * 
   exact (mul_div_cancel_left₀ _ (ne_of_gt hs)).symm
 
 def logScaleMeasure (A : Finset ℤ) : Measure ℝ :=
-  (scales.withDensity (fun s => ENNReal.ofReal (density A s))).map log
+  (positiveScaleMeasure.withDensity (fun s => ENNReal.ofReal (density A s))).map log
 
 theorem logScaleMeasure_total (A : Finset ℤ) :
     logScaleMeasure A univ = ENNReal.ofReal (π * fourierL1 A) := by
@@ -56,7 +60,7 @@ theorem logScaleMeasure_interval (A : Finset ℤ) {a b : ℝ} (ha : 0 < a) (hb :
       exact ⟨⟨log_le_log ha h₁,log_le_log (ha.trans_le h₁) h₂⟩,ha.trans_le h₁⟩
   rw [Measure.real, logScaleMeasure, Measure.map_apply measurable_log measurableSet_Icc,
     withDensity_apply _ (measurable_log measurableSet_Icc)]
-  simp only [scales, Measure.restrict_restrict (measurable_log measurableSet_Icc), he]
+  simp only [positiveScaleMeasure, Measure.restrict_restrict (measurable_log measurableSet_Icc), he]
   have hi : IntegrableOn (density A) (Icc a b) := (IntegrableOn.mono_set (μ := (volume : Measure ℝ)) (t := Ioi 0) (s := Icc a b) (density_integrable A))
     (fun x hx => ha.trans_le hx.1)
   rw [← ofReal_integral_eq_lintegral_ofReal hi (ae_of_all _ (density_nonneg A)), ENNReal.toReal_ofReal

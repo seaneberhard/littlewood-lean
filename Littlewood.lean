@@ -1,58 +1,60 @@
-import Littlewood.Inverse
-import Littlewood.ScaleTails
-import Littlewood.FiniteRigidity
-import Littlewood.Overlap
-import Littlewood.Relations
-import Littlewood.TorusRigidity
-import Littlewood.Diagrams
-import Littlewood.Numerics
-import Littlewood.Extraction
-import Littlewood.Separation
-import Littlewood.IntegerPrefix
-import Littlewood.GreenRuzsa
-import Littlewood.DifferenceCutoff
-import Littlewood.HeavyConclusion
-import Littlewood.SimultaneousShifts
-import Littlewood.DenseArcs
-import Littlewood.EssentialLocalization
-import Littlewood.RemainderLocalization
-import Littlewood.BooleanProgressions
-import Littlewood.SingleRandomPeriod
-import Littlewood.IndependentDifferences
-import Littlewood.CounterexampleShifts
-import Littlewood.HeavyPartition
-import Littlewood.PartitionShifts
-import Littlewood.InverseTheorem
-import Littlewood.ProgressionComparison
-import Littlewood.LinkedSteps
-import Littlewood.ProgressionOverlap
-import Littlewood.ScaleSeparation
-import Littlewood.StrongReduction
-import Littlewood.EndpointMean
-import Littlewood.SingleLinkedWindow
-import Littlewood.DirichletAsymptotic
-import Littlewood.InverseCorollaries
-import Littlewood.SeparatedWaves
-import Littlewood.IntervalReduction
-import Littlewood.SharpAdditive
-import Littlewood.ColourDiscrepancy
-import Littlewood.DirichletShift
-import Littlewood.NearMinimizers
-import Littlewood.DiscrepancyOptimal
-import Littlewood.ResidueClusterScale
-import Littlewood.ResidueSpectrum
-import Littlewood.SignedProgressionDistance
-import Littlewood.DefectSequence
-import Littlewood.LimitTorus
-import Littlewood.ExcessLayer
-import Littlewood.DiagramBounds
-import Littlewood.MahlerQuadrature
-import Littlewood.MultivariateMahler
-import Littlewood.TwoTermDerivative
-import Littlewood.MahlerEndpoints
-import Littlewood.DiagramPhase
-import Littlewood.DiagramTail
-import Littlewood.SimpleRayRows
-import Littlewood.DiagramFacePolynomial
-import Littlewood.DiagramLowMahler
-import Littlewood.MainTheorems
+module
+
+public import Littlewood.Inverse
+public import Littlewood.ScaleTails
+public import Littlewood.FiniteRigidity
+public import Littlewood.Overlap
+public import Littlewood.Relations
+public import Littlewood.TorusRigidity
+public import Littlewood.Diagrams
+public import Littlewood.Numerics
+public import Littlewood.Extraction
+public import Littlewood.Separation
+public import Littlewood.IntegerPrefix
+public import Littlewood.GreenRuzsa
+public import Littlewood.DifferenceCutoff
+public import Littlewood.HeavyConclusion
+public import Littlewood.SimultaneousShifts
+public import Littlewood.DenseArcs
+public import Littlewood.EssentialLocalization
+public import Littlewood.RemainderLocalization
+public import Littlewood.BooleanProgressions
+public import Littlewood.SingleRandomPeriod
+public import Littlewood.IndependentDifferences
+public import Littlewood.CounterexampleShifts
+public import Littlewood.HeavyPartition
+public import Littlewood.PartitionShifts
+public import Littlewood.InverseTheorem
+public import Littlewood.ProgressionComparison
+public import Littlewood.LinkedSteps
+public import Littlewood.ProgressionOverlap
+public import Littlewood.ScaleSeparation
+public import Littlewood.StrongReduction
+public import Littlewood.EndpointMean
+public import Littlewood.SingleLinkedWindow
+public import Littlewood.DirichletAsymptotic
+public import Littlewood.InverseCorollaries
+public import Littlewood.SeparatedWaves
+public import Littlewood.IntervalReduction
+public import Littlewood.SharpAdditive
+public import Littlewood.ColourDiscrepancy
+public import Littlewood.DirichletShift
+public import Littlewood.NearMinimizers
+public import Littlewood.DiscrepancyOptimal
+public import Littlewood.ResidueClusterScale
+public import Littlewood.ResidueSpectrum
+public import Littlewood.SignedProgressionDistance
+public import Littlewood.DefectSequence
+public import Littlewood.LimitTorus
+public import Littlewood.ExcessLayer
+public import Littlewood.DiagramBounds
+public import Littlewood.MahlerQuadrature
+public import Littlewood.MultivariateMahler
+public import Littlewood.TwoTermDerivative
+public import Littlewood.MahlerEndpoints
+public import Littlewood.DiagramPhase
+public import Littlewood.DiagramTail
+public import Littlewood.SimpleRayRows
+public import Littlewood.DiagramFacePolynomial
+public import Littlewood.DiagramLowMahler
+public import Littlewood.MainTheorems

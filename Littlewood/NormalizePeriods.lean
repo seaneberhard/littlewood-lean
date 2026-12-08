@@ -1,4 +1,8 @@
-import Littlewood.PeriodQuotient
+module
+
+public import Littlewood.PeriodQuotient
+
+@[expose] public section
 
 /-! Normalize a finite set of integer periods by its minimum and its
 difference lattice, before passing to the cyclic group of its diameter. -/

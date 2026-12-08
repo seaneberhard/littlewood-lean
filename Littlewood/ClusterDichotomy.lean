@@ -1,5 +1,9 @@
-import Littlewood.EndpointStability
-import Littlewood.PeriodicRigidity
+module
+
+public import Littlewood.EndpointStability
+public import Littlewood.PeriodicRigidity
+
+@[expose] public section
 
 /-! Dichotomy for the nonzero grouped jumps in (2.6). Apart from the
 explicit scale separation error, the mean has a uniform improvement,
@@ -72,7 +76,7 @@ theorem grouped_scale_dichotomy :
       exact integral_mono ((endpointEnvelope_continuous ..).integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _))
         ((endpointEnvelope_continuous ..).integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)) (fun _ => max_le_max_left _ hs)
     have h := big.trans ((mul_le_mul_of_nonneg_left (sum_le_sum (fun j _ => mono j)) n₀).trans avg)
-    exact ⟨(le_add_of_nonneg_right hη.le).trans h,Or.inl ((add_le_add_left (min_le_left ..) _).trans h)⟩
+    exact ⟨(le_add_of_nonneg_right hη.le).trans h,Or.inl ((add_le_add_right (min_le_left ..) _).trans h)⟩
   have R₂ : R={l,r} := by
     ext i; constructor
     · intro hi; rcases eq_or_ne i l with eq|ne
@@ -95,7 +99,7 @@ theorem grouped_scale_dichotomy :
   refine ⟨(one_mul (4/π) ▸ mul_le_mul_of_nonneg_right (one_le_cyclicNorm (v l) (hn _ hl)) cpos).trans factor,?_⟩
   by_cases high : 9/8 ≤ cyclicNorm (v l)
   · apply Or.inl; apply le_trans _ ((mul_le_mul_of_nonneg_right high cpos).trans factor)
-    exact (add_le_add_left (min_le_right ..) _).trans_eq (by ring)
+    exact (add_le_add_right (min_le_right ..) _).trans_eq (by ring)
   obtain ⟨p,ε,u,hε,hu,fit⟩ := rigid_residue_interval (v l) (hn _ hl) (lt_of_not_ge high) (l*N) (r*N)
   refine Or.inr ⟨p,ε,u,hε,hu,fun x => ?_⟩
   rw [← fit,groupedPrimitive,R₂,sum_insert (by simpa using hlt.ne : l ∉ ({r}:Finset ℤ)),sum_singleton,op,Pi.neg_apply]

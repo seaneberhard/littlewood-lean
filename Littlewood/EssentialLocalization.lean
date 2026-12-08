@@ -1,4 +1,8 @@
-import Littlewood.HalfLineLocalization
+module
+
+public import Littlewood.HalfLineLocalization
+
+@[expose] public section
 
 /-! Proposition 2.13 for equivalence classes of essentially bounded functions. -/
 noncomputable section

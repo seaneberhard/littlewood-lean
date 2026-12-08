@@ -1,5 +1,9 @@
-import Littlewood.Separation
-import Littlewood.HeavyPartition
+module
+
+public import Littlewood.Separation
+public import Littlewood.HeavyPartition
+
+@[expose] public section
 
 /-! Assemble the class sums of Lemma 3.10 and the heavy classes of
 Definition 3.11 for one sequence. A label in the image of the retraction

@@ -1,4 +1,8 @@
-import Littlewood.APGeometry
+module
+
+public import Littlewood.APGeometry
+
+@[expose] public section
 
 /-! Splitting one progression around a second with a commensurate step. -/
 noncomputable section

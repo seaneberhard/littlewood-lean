@@ -1,4 +1,8 @@
-import Littlewood.DiagramEdgeTransfer
+module
+
+public import Littlewood.DiagramEdgeTransfer
+
+@[expose] public section
 
 /-! The supporting nonhorizontal edge used in Proposition 4.13.
 Choose the rightmost bottom point and the largest slope to a point
@@ -59,7 +63,7 @@ private theorem choose_edge (S : Finset (ℤ×ℤ)) (k j : ℤ) (h0 : (k,0) ∈ 
     have above := bot x hx
     by_cases h : x.2=A.2
     · have xx := right x (mem_filter.mpr ⟨hx,h.trans Av⟩)
-      unfold level; rw [h]; exact add_le_add_right (mul_le_mul_of_nonneg_left xx ap.le) _
+      unfold level; rw [h]; exact add_le_add_left (mul_le_mul_of_nonneg_left xx ap.le) _
     · have xp : A.2<x.2 := by omega
       have c := maximal x (mem_filter.mpr ⟨hx,xp⟩)
       have r := (div_le_div_iff₀ (by exact_mod_cast sub_pos.mpr xp : (0:ℚ)<((x.2-A.2:ℤ):ℚ))

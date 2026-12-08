@@ -1,7 +1,11 @@
-import Littlewood.DiagramMahler
-import Littlewood.DiagramParity
-import Littlewood.PairedLog
-import Littlewood.Scale
+module
+
+public import Littlewood.DiagramMahler
+public import Littlewood.DiagramParity
+public import Littlewood.PairedLog
+public import Littlewood.Scale
+
+@[expose] public section
 
 /-! The bisection estimate (4.8) for arbitrary diagrams. The quartic
 term survives averaging by the arithmetic-geometric mean inequality. -/

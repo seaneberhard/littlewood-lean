@@ -1,4 +1,8 @@
-import Littlewood.ResidueWindows
+module
+
+public import Littlewood.ResidueWindows
+
+@[expose] public section
 
 /-! A one-dimensional reduction of the leading term in Lemma 2.25.
 All intervals in the remaining hypothesis now have step one. -/

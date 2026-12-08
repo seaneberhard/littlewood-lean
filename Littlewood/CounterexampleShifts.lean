@@ -1,4 +1,8 @@
-import Littlewood.IntegerInverse
+module
+
+public import Littlewood.IntegerInverse
+
+@[expose] public section
 
 /-! Integer-energy retention for the actual shift laws in Lemma 3.12,
 using the unconditional small-differences inverse theorem. -/

@@ -1,5 +1,9 @@
-import Littlewood.AnnularQuadrature
-import Littlewood.QuadratureMargins
+module
+
+public import Littlewood.AnnularQuadrature
+public import Littlewood.QuadratureMargins
+
+@[expose] public section
 
 /-! The actual zero-free quartics in the proof of (4.11), for both
 test families and both geometric mean scales. -/

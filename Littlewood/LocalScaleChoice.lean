@@ -1,5 +1,9 @@
-import Littlewood.Maximal
-import Littlewood.Scale
+module
+
+public import Littlewood.Maximal
+public import Littlewood.Scale
+
+@[expose] public section
 
 /-! Good scale inside a fixed multiplicative interval, for a general
 nonnegative density. The choice uses only the mass inside that interval. -/

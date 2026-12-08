@@ -1,4 +1,8 @@
-import Littlewood.ClassOverlap
+module
+
+public import Littlewood.ClassOverlap
+
+@[expose] public section
 
 /-! The pairwise loss estimate used to add the localized lower bounds
 from different classes in Proposition 2.27. -/
@@ -30,7 +34,7 @@ theorem norm_sum_pair_loss {ι : Type*} [DecidableEq ι] (S : Finset ι) (v : ι
     rw [← total]
     have h := norm_sub_le ((∑ i ∈ S.erase k, v i)+v k) (∑ i ∈ S.erase k, v i)
     rw [add_sub_cancel_left] at h
-    exact h.trans (add_le_add_left (norm_sum_le _ _) _)
+    exact h.trans (add_le_add_right (norm_sum_le _ _) _)
   have masses := sum_erase_add S (fun i => ‖v i‖) hk
   change rest+‖v k‖ = _ at masses
   change rest+rest ≤ _ at loss
@@ -48,7 +52,7 @@ theorem add_class_windows {ι : Type*} [DecidableEq ι] (S : Finset ι) (F : ι 
   have hp (i j) : IntegrableOn (fun x => min ‖F i x‖ ‖F j x‖) V torusHaar :=
     (((hF i).norm.min (hF j).norm).integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)).integrableOn
   have all : IntegrableOn (fun x => ‖∑ i ∈ S, F i x‖) V torusHaar :=
-    ((continuous_finset_sum _ (fun i _ => hF i)).norm.integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)).integrableOn
+    ((continuous_finsetSum _ (fun i _ => hF i)).norm.integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)).integrableOn
   have hh := integral_mono ((integrable_finsetSum _ (fun i _ => hi i)).sub
     (integrable_finsetSum _ (fun i _ => integrable_finsetSum _ (fun j _ => hp i j)))) all (fun x => norm_sum_pair_loss S (fun i => F i x))
   simp only [Pi.sub_apply] at hh

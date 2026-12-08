@@ -1,4 +1,8 @@
-import Littlewood.Differences
+module
+
+public import Littlewood.Differences
+
+@[expose] public section
 
 /-! One-sided Fourier multiplication in Lemma 3.5. The error is controlled
 by the integer energy below the frequency cutoff, regardless of the spectrum
@@ -42,7 +46,7 @@ theorem oneSided_error (S X : Finset ℤ) (b : ℤ → ℤ) (m : ℤ) (hX : ∀ 
       rw [norm_mul,mul_comm E]; exact mul_le_mul_of_nonneg_left (hnorm x) (norm_nonneg _))
   have huF : Integrable (fun x => u x*F x) torusHaar := by
     simpa only [mul_comm] using (hu.integrable (by norm_num)).bdd_mul
-      F.continuous.aestronglyMeasurable ⟨E,hnorm⟩
+      F.continuous.aestronglyMeasurable (ae_of_all _ hnorm)
   have hFi : Integrable (⇑F) torusHaar := F.continuous.integrable_of_hasCompactSupport
     (HasCompactSupport.of_compactSpace _)
   have heq (n) (hn : n ≤ m) : fourierCoeff G n =

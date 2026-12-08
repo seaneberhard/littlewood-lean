@@ -1,5 +1,9 @@
-import Littlewood.ShiftCorrelations
-import Littlewood.PrefixNet
+module
+
+public import Littlewood.ShiftCorrelations
+public import Littlewood.PrefixNet
+
+@[expose] public section
 
 /-! Lemma 3.12 for a non-heavy class after fixing all shifts except one.
 Bounds hold for every second frequency vector and every integer cutoff. -/

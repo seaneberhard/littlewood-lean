@@ -1,5 +1,9 @@
-import Littlewood.ScaleSpectrum
-import Littlewood.SignedDistance
+module
+
+public import Littlewood.ScaleSpectrum
+public import Littlewood.SignedDistance
+
+@[expose] public section
 
 /-! The two levels of the scale lower bound (2.6) on the actual frequency
 arcs. The improved coefficient is absolute. -/
@@ -40,7 +44,7 @@ theorem stable_grid_scale :
       have a := mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left cmp (by norm_num : (0:ℝ) ≤ 2)) coeff
       change residueScaleCost P.length ≤ residueScaleCost k at a
       dsimp only [C]; linarith only [a,hδ,show (0:ℝ) ≤ 4/π by positivity]
-    have full := bound.trans (add_le_add_left (mul_le_mul_of_nonneg_right budget hE.le) _)
+    have full := bound.trans (add_le_add_right (mul_le_mul_of_nonneg_right budget hE.le) _)
     refine ⟨base.trans full,?_⟩; intro dist
     rcases alt with big|⟨p,e,u,he,hu,fit⟩
     · exact big.trans full

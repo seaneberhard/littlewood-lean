@@ -1,5 +1,9 @@
-import Littlewood.GridArcWindow
-import Littlewood.StableScale
+module
+
+public import Littlewood.GridArcWindow
+public import Littlewood.StableScale
+
+@[expose] public section
 
 /-! Lemma 2.25. The second logarithm measures squared distance from a
 signed or alternating progression. Its coefficient is independent of the
@@ -125,7 +129,7 @@ theorem stable_common_step_window :
     rw [h'] at h; exact_mod_cast (h.trans (by simpa [Nat.mul_comm] using Nat.mul_le_mul_right 2 hk))
   have count : ((clusterScales H).card:ℝ) ≤ D := by
     have h : ((clusterScales H).card:ℝ) ≤ (H.card:ℝ)^2+1 := by exact_mod_cast clusterScales_card H
-    exact h.trans (add_le_add_right (pow_le_pow_left₀ (Nat.cast_nonneg _) cap 2) _)
+    exact h.trans (add_le_add_left (pow_le_pow_left₀ (Nat.cast_nonneg _) cap 2) _)
   rw [ratio,log_div ntp.ne' jp.ne'] at lower
   rw [max_eq_right (log_nonneg (j₁.trans large.le))]
   have hl := mul_le_mul_of_nonneg_left arc pi_pos.le

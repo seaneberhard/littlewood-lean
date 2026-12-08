@@ -1,4 +1,8 @@
-import Littlewood.Concentration
+module
+
+public import Littlewood.Concentration
+
+@[expose] public section
 
 /-! Disjoint pieces in Lemma 3.7 and their application to the same functions
 which approximate every admissible half-line in Lemma 3.5. -/

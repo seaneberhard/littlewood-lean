@@ -1,5 +1,10 @@
-import Littlewood.AdditiveEnergy
-import Littlewood.HeavyClass
+module
+
+public import Littlewood.AdditiveEnergy
+public import Littlewood.HeavyClass
+public import Mathlib.Probability.ProbabilityMassFunction.Integrals
+
+@[expose] public section
 
 /-! Autocorrelation of a measurable torus set and its Fourier probability
 law on the integer frequencies. -/
@@ -23,7 +28,7 @@ def setWave (V : Set Torus) : Torus → ℂ := V.indicator (fun _ => 1)
 
 private theorem wave_shift_memLp {V : Set Torus} (hV : MeasurableSet V) (θ : Torus) :
     MemLp (fun y => setWave V (y+θ)) 2 torusHaar := by
-  have h := (memLp_const (μ := torusHaar) (p := 2) (1:ℂ)).indicator hV
+  have h := (memLp_const (μ := torusHaar) (p := 2) (1:ℂ)).indicator hV.nullMeasurableSet
   exact h.comp_measurePreserving (measurePreserving_add_right torusHaar θ)
 
 theorem fourierCoeff_translate (f : Torus → ℂ) (n : ℤ) (θ : Torus) :
@@ -42,7 +47,7 @@ theorem hasSum_wave_autocorrelation {V : Set Torus} (hV : MeasurableSet V) (θ :
       (torusHaar.real (overlapSet V θ) : ℂ) := by
   let f := setWave V
   let g (y : Torus) := f (y+θ)
-  have hf : MemLp f 2 torusHaar := (memLp_const (1:ℂ)).indicator hV
+  have hf : MemLp f 2 torusHaar := (memLp_const (1:ℂ)).indicator hV.nullMeasurableSet
   have hg := wave_shift_memLp hV θ
   let F := hf.toLp f
   let G := hg.toLp g
@@ -80,7 +85,9 @@ theorem waveWeight_nonneg (V : Set Torus) (n : ℤ) : 0 ≤ waveWeight V n :=
   div_nonneg (sq_nonneg _) measureReal_nonneg
 
 theorem sum_waveWeight {V : Set Torus} (hV : MeasurableSet V) (hv : 0 < torusHaar.real V) :
-    HasSum (waveWeight V) 1 := by simpa [waveWeight,hv.ne'] using (wave_energy hV).div_const (torusHaar.real V)
+    HasSum (waveWeight V) 1 := by
+  unfold waveWeight
+  simpa only [div_self hv.ne'] using (wave_energy hV).div_const (torusHaar.real V)
 
 def waveLaw (V : Set Torus) (hV : MeasurableSet V) (hv : 0 < torusHaar.real V) : PMF ℤ :=
   ⟨fun n => ENNReal.ofReal (waveWeight V n),by

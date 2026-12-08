@@ -1,4 +1,8 @@
-import Littlewood.WindowOscillation
+module
+
+public import Littlewood.WindowOscillation
+
+@[expose] public section
 
 /-! Parameter choice for the local and long-range oscillation bounds in
 the block induction. All constants precede the scale t. -/

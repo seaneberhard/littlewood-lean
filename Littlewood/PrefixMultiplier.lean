@@ -1,5 +1,9 @@
-import Littlewood.PrefixCrossing
-import Littlewood.Truncation
+module
+
+public import Littlewood.PrefixCrossing
+public import Littlewood.Truncation
+
+@[expose] public section
 
 /-! A one-sided multiplier sees only the lower frequencies of a polynomial.
 Apply finite Bessel to its three contributions to the integer template. -/
@@ -15,7 +19,7 @@ private theorem cm_int (f : C(Torus,ℂ)) : Integrable (f : Torus → ℂ) torus
 
 private theorem square_triple (a b c : ℂ) :
     ‖a-b-c‖^2 ≤ 3*(‖a‖^2+‖b‖^2+‖c‖^2) := by
-  have h := (norm_sub_le (a-b) c).trans (add_le_add_right (norm_sub_le a b) _)
+  have h := (norm_sub_le (a-b) c).trans (add_le_add_left (norm_sub_le a b) _)
   nlinarith only [pow_le_pow_left₀ (norm_nonneg _) h 2,sq_nonneg (‖a‖-‖b‖),
     sq_nonneg (‖a‖-‖c‖),sq_nonneg (‖b‖-‖c‖)]
 

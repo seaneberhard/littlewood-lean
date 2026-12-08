@@ -1,5 +1,9 @@
-import Littlewood.StableGeometry
-import Littlewood.GreenRuzsa
+module
+
+public import Littlewood.StableGeometry
+public import Littlewood.GreenRuzsa
+
+@[expose] public section
 
 /-! The common function, subsequence, class sums, heavy set and remainder
 used in Lemma 3.12, constructed from the local scale hypothesis. -/

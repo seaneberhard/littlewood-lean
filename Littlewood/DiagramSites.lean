@@ -1,5 +1,9 @@
-import Littlewood.ResonantProjection
-import Littlewood.Diagrams
+module
+
+public import Littlewood.ResonantProjection
+public import Littlewood.Diagrams
+
+@[expose] public section
 
 /-! A finite list of resonant changes gives a genuine diagram in the
 sense of Definitions 4.7 and 4.8. At both exceptional rows the change

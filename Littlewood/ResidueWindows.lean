@@ -1,4 +1,8 @@
-import Littlewood.CommonStep
+module
+
+public import Littlewood.CommonStep
+
+@[expose] public section
 
 /-! Project onto one residue class by a finite average of translations.
 The frequency window is invariant under all of those translations. -/
@@ -47,7 +51,7 @@ theorem residue_window_projection {q : ℕ} [NeZero q] (b : ZMod q) (S : Finset 
     have pind (x : Torus) : V.indicator (fun y => F (ZMod.toAddCircle j+y)) x=V.indicator F (ZMod.toAddCircle j+x) := by
       by_cases hx : x ∈ V
       · rw [Set.indicator_of_mem hx,Set.indicator_of_mem ((invV x).mpr hx)]
-      · rw [Set.indicator_of_not_mem hx,Set.indicator_of_not_mem (mt (invV x).mp hx)]
+      · rw [Set.indicator_of_notMem hx,Set.indicator_of_notMem (mt (invV x).mp hx)]
     rw [← integral_indicator hmV,← integral_indicator hmV]; simp_rw [pind]
     exact integral_add_left_eq_self (μ := torusHaar) (V.indicator F) _
   have integr (j : ZMod q) : IntegrableOn (fun x => F (ZMod.toAddCircle j+x)) V torusHaar :=

@@ -1,5 +1,9 @@
-import Littlewood.IntervalScaleLower
-import Littlewood.ScaleIntegration
+module
+
+public import Littlewood.IntervalScaleLower
+public import Littlewood.ScaleIntegration
+
+@[expose] public section
 
 /-! The sharp asymptotic strong Littlewood conjecture, assuming the
 published prime-cyclic Green–Ruzsa structural theorem. -/
@@ -47,7 +51,7 @@ private theorem interval_scale_density (P : ProgressionSum) (hs : ∀ u ∈ P,u.
   apply (div_le_iff₀ hy).mpr
   change _ ≤ ((2*π/log 2)*(∫ s in (1:ℝ)..2,B s)+intervalScaleCost k*(E/y))*y
   rw [add_mul,show intervalScaleCost k*(E/y)*y=intervalScaleCost k*E by field_simp]
-  apply low.trans; apply add_le_add_right
+  apply low.trans; apply add_le_add_left
   exact (div_le_div_of_nonneg_right bound hlog.le).trans_eq (by ring)
 
 theorem intervalWindowLower_proved : IntervalWindowLower := by
@@ -100,7 +104,7 @@ theorem intervalWindowLower_proved : IntervalWindowLower := by
     rw [h'] at h; exact_mod_cast (h.trans (by simpa [Nat.mul_comm] using Nat.mul_le_mul_right 2 hk))
   have count : ((clusterScales H).card:ℝ) ≤ D := by
     have h : ((clusterScales H).card:ℝ) ≤ (H.card:ℝ)^2+1 := by exact_mod_cast clusterScales_card H
-    exact h.trans (add_le_add_right (pow_le_pow_left₀ (Nat.cast_nonneg _) cap 2) _)
+    exact h.trans (add_le_add_left (pow_le_pow_left₀ (Nat.cast_nonneg _) cap 2) _)
   have radius : 2*b=1/(2*t) := by dsimp [b]; ring
   have half : 2*b ≤ 1/2 := by rw [radius]; apply one_div_le_one_div_of_le (by norm_num); linarith
   have arc := even_window_arc (fun x => ‖progressionSpectrum P x‖) (progressionSpectrum P).continuous.norm

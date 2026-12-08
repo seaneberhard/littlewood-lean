@@ -1,5 +1,9 @@
-import Littlewood.ResidueJumps
-import Littlewood.ClusterScales
+module
+
+public import Littlewood.ResidueJumps
+public import Littlewood.ClusterScales
+
+@[expose] public section
 
 /-! Apply the grouped-jump dichotomy to an actual signed sum of
 common-step progressions at every scale which resolves its support. -/

@@ -1,4 +1,8 @@
-import Littlewood.ShiftLaw
+module
+
+public import Littlewood.ShiftLaw
+
+@[expose] public section
 
 /-! Expected suppression on the heavy classes by the product of the
 actual differences. The estimate uses only the one-coordinate marginals. -/
@@ -44,7 +48,7 @@ theorem multiplier_factor_sq {k : ℕ} (h : Fin k → ℤ) (i : Fin k) (y : Toru
   rw [← Finset.prod_erase_mul _ _ (Finset.mem_univ i)]
   apply mul_le_mul_of_nonneg_right _ (sq_nonneg _)
   calc
-    _ ≤ ∏ _j ∈ (univ.erase i), (4:ℝ) := prod_le_prod (fun _ _ => sq_nonneg _)
+    _ ≤ ∏ _j ∈ (univ.erase i), (4:ℝ) := prod_le_prod₀ (fun _ _ => sq_nonneg _)
       (fun j _ => (pow_le_pow_left₀ (norm_nonneg _) (factor_bound (h j) y) 2).trans_eq (by norm_num))
     _ = _ := by simp
 

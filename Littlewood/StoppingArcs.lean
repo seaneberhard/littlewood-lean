@@ -1,4 +1,8 @@
-import Littlewood.DenseArcs
+module
+
+public import Littlewood.DenseArcs
+
+@[expose] public section
 
 /-! Fundamental-domain cells, bisection, and enlargement of dense cells. -/
 noncomputable section

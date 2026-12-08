@@ -1,4 +1,8 @@
-import Littlewood.IntegerRuns
+module
+
+public import Littlewood.IntegerRuns
+
+@[expose] public section
 
 /-! Common-offset rounding in the deterministic induction of Lemma 2.20.
 For integer numerators and a common denominator H, averaging over H
@@ -29,7 +33,7 @@ theorem sum_quantized_jumps (H : ℕ) (hH : 0 < H) (z w : ℤ) :
   have hp : (0:ℤ) < H := by exact_mod_cast hH
   have aux (z w : ℤ) (h : w ≤ z) :
       (∑ u ∈ range H, |(z+(u:ℤ))/H-(w+u)/H|) = |z-w| := by
-    have hz (u : ℕ) := Int.ediv_le_ediv hp (add_le_add_right h (u:ℤ))
+    have hz (u : ℕ) := Int.ediv_le_ediv hp (add_le_add_left h (u:ℤ))
     simp_rw [abs_of_nonneg (sub_nonneg.mpr (hz _)),sum_sub_distrib,sum_shifted_floor H hH,abs_of_nonneg (sub_nonneg.mpr h)]
   apply Int.natCast_inj.mp
   push_cast

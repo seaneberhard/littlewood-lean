@@ -1,4 +1,9 @@
-import Littlewood.ProgressionGrowth
+module
+
+public import Littlewood.ProgressionGrowth
+public import Mathlib.MeasureTheory.Measure.Typeclasses.NullSingletonClass
+
+@[expose] public section
 
 /-! Lemma 2.12 by connectedness and packing. Successive dilates of Q
 contain their predecessors in their interiors. If a connected arc reaches
@@ -82,7 +87,7 @@ theorem connected_dense_dilate (Q : ThickProgression) {I : Set Torus} (hI : IsPr
   have hm (i : Fin M) : MeasurableSet (B i) :=
     (Homeomorph.addLeft (z i)).measurableEmbedding.measurableSet_image' hM
   have hsub : (⋃ i ∈ (Finset.univ : Finset (Fin M)), B i) ⊆ I+I := by
-    intro y hy; obtain ⟨i,_,v,hv,rfl⟩ := (by simpa only [mem_iUnion,exists_prop] using hy :
+    intro y hy; obtain ⟨i,_,v,hv,rfl⟩ := (by simpa only [mem_iUnion,exists_prop,B,translateSet,mem_image] using hy :
       ∃ i : Fin M, i ∈ (Finset.univ : Finset (Fin M)) ∧ ∃ v ∈ W, z i+v=y)
     exact add_mem_add (hI' i) hv.2
   have hpack := (measureReal_mono (μ := torusHaar) hsub).trans hdbl
@@ -133,7 +138,7 @@ theorem dense_arc_endpoints (Q : ThickProgression) (a b : ℝ) {I : Set Torus}
     · simp [e]
     · exact Or.inl (ho ⟨y,⟨h,e⟩,rfl⟩)
   have hvol := (measureReal_mono (μ := torusHaar) hu).trans (measureReal_union_le _ _)
-  haveI : NoAtoms torusHaar := by
+  haveI : NullSingletonClass torusHaar := by
     have hvol' : (volume : Measure Torus) = torusHaar := by
       simpa [torusHaar] using (AddCircle.volume_eq_smul_haarAddCircle (T := (1:ℝ)))
     constructor; intro x

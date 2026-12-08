@@ -1,5 +1,9 @@
-import Littlewood.EndpointMean
-import Littlewood.SeparatedWaves
+module
+
+public import Littlewood.EndpointMean
+public import Littlewood.SeparatedWaves
+
+@[expose] public section
 
 /-! The uniform improvement in (2.6) when at least three nonzero
 residue vectors survive clustering. -/
@@ -68,7 +72,7 @@ theorem cyclic_three_endpoint_gap :
       nlinarith only [mul_le_mul_of_nonneg_right (add_le_add ha' hb') (norm_nonneg (1-fourier (-1) x))]
     · exact (bound c hc).trans (mul_le_mul_of_nonneg_left (sum_le_sum (s := univ) (fun j _ => le_max_right _ ‖C j‖)) nv)
   have ci : Continuous clippedChord := ((continuous_const.sub (fourier (T := (1:ℝ)) (-1)).continuous).norm).max continuous_const
-  have si : Continuous (fun x => v*∑ j,E j x) := (continuous_const.mul (continuous_finset_sum univ (fun j _ => cont j)))
+  have si : Continuous (fun x => v*∑ j,E j x) := (continuous_const.mul (continuous_finsetSum univ (fun j _ => cont j)))
   have h := integral_mono (ci.integrable_of_hasCompactSupport (μ := torusHaar) (HasCompactSupport.of_compactSpace _))
     (si.integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)) base
   change _ ≤ ∫ x,v*∑ j,E j x ∂torusHaar at h

@@ -1,4 +1,8 @@
-import Littlewood.GridApproximation
+module
+
+public import Littlewood.GridApproximation
+
+@[expose] public section
 
 /-! Reduce Proposition 2.10 on the torus to a finite cyclic inverse theorem. -/
 noncomputable section

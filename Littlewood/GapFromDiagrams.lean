@@ -1,7 +1,11 @@
-import Littlewood.WeightedAlignment
-import Littlewood.ChordProduct
-import Littlewood.BoundaryTest
-import Littlewood.ChainEnds
+module
+
+public import Littlewood.WeightedAlignment
+public import Littlewood.ChordProduct
+public import Littlewood.BoundaryTest
+public import Littlewood.ChainEnds
+
+@[expose] public section
 
 /-! Theorem 4.1 reduced to strict positivity on individual noninterval
 diagrams. For an interval projection a nonempty residual string gives

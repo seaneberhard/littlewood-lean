@@ -1,4 +1,8 @@
-import Littlewood.IntegerInverse
+module
+
+public import Littlewood.IntegerInverse
+
+@[expose] public section
 
 /-! Lemma 2.21 on an arbitrary probability space, with the error
 expressed as the energy of the actual difference of integer vectors. -/

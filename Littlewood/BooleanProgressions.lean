@@ -1,4 +1,8 @@
-import Littlewood.Compression
+module
+
+public import Littlewood.Compression
+
+@[expose] public section
 
 /-! Proposition 2.17. Expand a Boolean function by splitting on one
 coordinate. Each monomial is realized by the actual intersection, with
@@ -33,7 +37,7 @@ private theorem boolean_expansion {ι : Type*} [DecidableEq ι] (I : Finset ι) 
     let addVar (u : Bool × Finset ι) : Bool × Finset ι := (u.1,insert i u.2)
     let subVar (u : Bool × Finset ι) : Bool × Finset ι := (!u.1,insert i u.2)
     refine ⟨P ++ Q.map addVar ++ P.map subVar,?_,?_,?_⟩
-    · simp only [List.length_append,List.length_map,card_insert_of_not_mem hi,pow_succ]
+    · simp only [List.length_append,List.length_map,card_insert_of_notMem hi,pow_succ]
       linarith only [hP,hQ]
     · intro u hu
       rcases List.mem_append.mp hu with h|h
@@ -107,7 +111,7 @@ theorem boolean_progression_sum {ι : Type*} [DecidableEq ι] (I : Finset ι) (d
       have hs : S ⊆ signature I d x ↔ x ∈ q.points :=
         ⟨fun h => (he x).mpr (fun j hj => (mem_filter.mp (h hj)).2),
           fun h j hj => mem_filter.mpr ⟨hu hj,(he x).mp h j hj⟩⟩
-      have hn : ¬ S ⊆ ∅ := fun h => Finset.not_mem_empty i (h hi)
+      have hn : ¬ S ⊆ ∅ := fun h => Finset.notMem_empty i (h hi)
       by_cases hx : x ∈ q.points <;> simp [monomial,hs,hn,Term.value,indicator,hx]
     by_cases hn : q.points.Nonempty
     · refine ⟨[⟨b,q⟩],by simp,?_,fun x => by simp [value,hm]⟩

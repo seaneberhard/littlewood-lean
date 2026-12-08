@@ -1,5 +1,9 @@
-import Littlewood.ResidueJumps
-import Littlewood.ClusterWaves
+module
+
+public import Littlewood.ResidueJumps
+public import Littlewood.ClusterWaves
+
+@[expose] public section
 
 /-! Fourier comparison between the grouped residue jumps and the
 original progression polynomial on every translate of a frequency arc. -/
@@ -113,12 +117,12 @@ theorem residue_spectrum_comparison (P : ProgressionSum) {q : ℕ} [NeZero q] (h
     apply (wave_chord_le ..).trans; rw [← sub_mul,abs_mul,mul_left_comm (2*π)]
     have h := abs_sub_le (r i:ℝ) (endpointRow P q i:ℝ) (phaseEnd P q i)
     rw [abs_sub_comm (endpointRow P q i:ℝ)] at h
-    have dist := h.trans (add_le_add_left (end_rounding P i) _)
+    have dist := h.trans (add_le_add_right (end_rounding P i) _)
     exact (by ring : |(r i:ℝ)-phaseEnd P q i| *(2*π*|s|)=(2*π*|s|)*|(r i:ℝ)-phaseEnd P q i|).le.trans
       (mul_le_mul_of_nonneg_left dist (by positivity))
   change ‖∑ i,a i‖ ≤ ‖∑ i,b i‖+_
   have h := (norm_sum_le univ (fun i => a i-b i)).trans (sum_le_sum (fun i _ => row i))
   rw [sum_sub_distrib,← mul_sum] at h
-  exact (norm_le_insert' _ _).trans (add_le_add_left h _)
+  exact (norm_le_insert' _ _).trans (add_le_add_right h _)
 
 end Littlewood

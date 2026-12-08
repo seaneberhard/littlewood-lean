@@ -1,4 +1,8 @@
-import Littlewood.LightPairs
+module
+
+public import Littlewood.LightPairs
+
+@[expose] public section
 
 /-! Selection of the shifts of Lemma 3.12 for the actual class functions. -/
 noncomputable section

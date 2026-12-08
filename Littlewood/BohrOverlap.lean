@@ -1,5 +1,9 @@
-import Littlewood.GridTransference
-import Mathlib.Dynamics.Ergodic.AddCircle
+module
+
+public import Littlewood.GridTransference
+public import Mathlib.Dynamics.Ergodic.AddCircle
+
+@[expose] public section
 
 /-! The two-frequency torus level set in Lemma 2.26. -/
 noncomputable section

@@ -1,4 +1,8 @@
-import Littlewood.CharacterProjection
+module
+
+public import Littlewood.CharacterProjection
+
+@[expose] public section
 
 /-! Two extremal Fourier coefficients in a string give a lower bound
 of two for the modulus against a two-character test. -/

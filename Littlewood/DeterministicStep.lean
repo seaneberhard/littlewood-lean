@@ -1,7 +1,11 @@
-import Littlewood.CorrectionTerms
-import Littlewood.BlockReconstruction
-import Littlewood.BlockModulus
-import Littlewood.StepFamilies
+module
+
+public import Littlewood.CorrectionTerms
+public import Littlewood.BlockReconstruction
+public import Littlewood.BlockModulus
+public import Littlewood.StepFamilies
+
+@[expose] public section
 
 /-! The induction step in Lemma 2.20. All output constants depend only on
 the previous complexities, the initial window width and the energy bound. -/
@@ -72,7 +76,7 @@ theorem deterministic_direction_step {c Λ : ℝ} (hc : 0 < c) (hΛ : 0 < Λ) (s
     rw [show component A d w x = (value T x:ℝ)/B from component_of_list ..] at e
     have he : (a x:ℝ)-(f x+v x)-component S d w x = a x-f x-(value T x:ℝ)/B := by
       dsimp only [v,S]; linarith only [e]
-    rw [he]; exact (hfit x).trans (add_le_add_left hfrac _)
+    rw [he]; exact (hfit x).trans (add_le_add_right hfrac _)
   have small (x : ℤ) (hx : x ∉ X) : |(a x:ℝ)-(f x+v x)-component S d w x| ≤ 1/16 := by
     linarith only [fit x,hsmall x hx]
   have nsize : h*J.card+2*X.card ≤ h*N := (Nat.add_le_add_right (Nat.mul_le_mul_left h hJ₀) _).trans (hcount _ hXZ)

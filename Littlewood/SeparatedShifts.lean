@@ -1,4 +1,8 @@
-import Littlewood.RandomPrefixes
+module
+
+public import Littlewood.RandomPrefixes
+
+@[expose] public section
 
 /-! The little-o bounds in 3.12. Constants and the cutoff net are uniform
 over the test functions and all the shifts already fixed. -/

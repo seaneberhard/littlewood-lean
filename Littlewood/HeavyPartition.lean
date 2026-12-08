@@ -1,5 +1,9 @@
-import Littlewood.Extraction
-import Littlewood.HeavyConclusion
+module
+
+public import Littlewood.Extraction
+public import Littlewood.HeavyConclusion
+
+@[expose] public section
 
 /-! The disjoint class functions and the stable heavy-class set of
 Definition 3.11. Each point belongs to the class of its first covering
@@ -112,7 +116,7 @@ theorem stable_heavy_classes {k : ℕ} {ι : Type*} [Fintype ι] (Q : ℕ → Fi
 
 theorem classPiece_memLp {k : ℕ} {ι : Type*} (Q : Fin k → ThickProgression) (c : Fin k → ι)
     (Y : Torus → ℂ) (hY : MemLp Y 2 torusHaar) (i : ι) : MemLp (classPiece Q c Y i) 2 torusHaar :=
-  hY.indicator (classPatch_measurable Q c i)
+  hY.indicator (classPatch_measurable Q c i).nullMeasurableSet
 
 theorem classPiece_energy_le {k : ℕ} {ι : Type*} [Fintype ι] (Q : Fin k → ThickProgression) (c : Fin k → ι)
     (Y : Torus → ℂ) (hY : MemLp Y 2 torusHaar) :

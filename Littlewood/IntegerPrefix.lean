@@ -1,4 +1,8 @@
-import Littlewood.HeavyClass
+module
+
+public import Littlewood.HeavyClass
+
+@[expose] public section
 
 /-! Half-line formulations with infinite sums. Square-summability of the
 integer approximant on the half-line forces its support there to be finite. -/

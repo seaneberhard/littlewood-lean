@@ -1,4 +1,8 @@
-import Littlewood.NearMinimizers
+module
+
+public import Littlewood.NearMinimizers
+
+@[expose] public section
 
 /-! Section 4.1. The distance in Definition 2.23 is minimized over all
 arithmetic progressions, including the empty one. The stability term of
@@ -44,7 +48,7 @@ private theorem log_distance_at_scale {r t T : ℝ} (hr : 0 ≤ r) (ht : 0<t) (h
   have rp := hp.trans (lt_of_not_ge small)
   have h := log_le_log h₂ (by linarith only [hratio,div_le_div_of_nonneg_right (le_of_not_ge small) ht.le] : 1+r/t ≤ 2*(r/t))
   rw [show 2*(r/t)=(2*(T/t))*(r/T) by field_simp; ring,log_mul (by positivity) (div_pos rp hp).ne',log_mul (by norm_num) (div_pos hp ht).ne'] at h
-  exact h.trans (add_le_add_left (le_max_right ..) _)
+  exact h.trans (add_le_add_right (le_max_right ..) _)
 
 /-- Theorem 4.5 follows from the stability term of Proposition 2.27. -/
 theorem strongStability_of_progressionStability (gr : PrimeGreenRuzsa) {γ : ℝ} (hγ : 0<γ)
@@ -81,7 +85,7 @@ theorem strongStability_of_progressionStability (gr : PrimeGreenRuzsa) {γ : ℝ
   rw [id,scale] at hl lhs; rw [scale] at rhs
   have total : γ*log (1+r/t) ≤ y*w+H := by dsimp only [y,H]; linarith only [hl,lhs,rhs,eq]
   have h := (div_le_iff₀ hy).mpr (show γ*log (1+r/t) ≤ (w+|H|/y)*y by
-    rw [add_mul,div_mul_cancel₀ _ hy.ne',mul_comm w]; exact total.trans (add_le_add_left (le_abs_self _) _))
+    rw [add_mul,div_mul_cancel₀ _ hy.ne',mul_comm w]; exact total.trans (add_le_add_right (le_abs_self _) _))
   change sharpConstant*log (n/t)+(γ/y)*log (1+r/t)-(D+|H|/y) ≤ F
   rw [div_mul_eq_mul_div]; linarith only [eq,h]
 

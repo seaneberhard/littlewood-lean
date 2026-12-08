@@ -1,5 +1,10 @@
-import Littlewood.WindowError
-import Littlewood.WindowNorms
+module
+
+public import Littlewood.WindowError
+public import Littlewood.WindowNorms
+public import Mathlib.Analysis.Complex.ExponentialBounds
+
+@[expose] public section
 
 /-! Lemmas 3.3–3.5 together for the exact exponential sum. The function Y is
 chosen before the shifts and the half-line. -/

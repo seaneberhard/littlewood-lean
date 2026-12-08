@@ -1,4 +1,8 @@
-import Littlewood.ClassGeometry
+module
+
+public import Littlewood.ClassGeometry
+
+@[expose] public section
 
 /-! A rank-k thick progression has doubling constant at most 2^(k+1).
 There is no properness or injectivity hypothesis on its parametrization. -/
@@ -28,8 +32,8 @@ private theorem cover_interval {G : Type*} [AddCommGroup G] [LinearOrder G] [IsO
   rintro x ⟨_,⟨a,ha,rfl⟩,_,⟨b,hb,rfl⟩,rfl⟩
   by_cases h : a+b ≤ 0
   · refine ⟨φ (-L),by simp,φ (a+b+L),⟨a+b+L,⟨?_,?_⟩,rfl⟩,?_⟩
-    · have := add_le_add ha.1 hb.1; simpa only [neg_add_cancel_right] using (add_le_add_right this L)
-    · simpa using add_le_add_right h L
+    · have := add_le_add ha.1 hb.1; simpa only [neg_add_cancel_right] using (add_le_add_left this L)
+    · simpa using add_le_add_left h L
     · rw [map_neg,map_add,map_add]; abel_nf
   · refine ⟨φ L,by simp,φ (a+b-L),⟨a+b-L,⟨?_,?_⟩,rfl⟩,?_⟩
     · simpa using sub_le_sub_right (le_of_not_ge h) L
@@ -48,7 +52,7 @@ private theorem cover_offsets (s : List (Torus × ℕ)) : Cover (offsets s:Set T
 theorem double_cover (Q : ThickProgression) :
     ∃ F : Finset Torus, F.card ≤ 2^(Q.steps.length+1) ∧ Q.carrier+Q.carrier ⊆ (F:Set Torus)+Q.carrier := by
   let φ : ℝ →+ Torus := QuotientAddGroup.mk' _
-  simpa only [φ,pow_succ,mul_comm] using cover_add (cover_interval φ Q.radius) (cover_offsets Q.steps)
+  simpa only [Cover,carrier,φ,QuotientAddGroup.mk'_apply,pow_succ,mul_comm] using cover_add (cover_interval φ Q.radius) (cover_offsets Q.steps)
 
 theorem translate_volume (a : Torus) (S : Set Torus) :
     torusHaar.real ((fun x => a+x) '' S) = torusHaar.real S := by

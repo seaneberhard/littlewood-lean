@@ -1,4 +1,8 @@
-import Littlewood.QuadratureNodes
+module
+
+public import Littlewood.QuadratureNodes
+
+@[expose] public section
 
 /-! The explicit right side of (4.11). The variable T denotes t²,
 and u denotes the squared chord. The scaled numerator D·Y is the

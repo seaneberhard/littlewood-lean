@@ -1,4 +1,10 @@
-import Littlewood.LimitTorus
+module
+
+public import Littlewood.LimitTorus
+public import Mathlib.MeasureTheory.Measure.Haar.Unique
+public import Mathlib.MeasureTheory.Measure.HasOuterApproxClosed
+
+@[expose] public section
 
 /-! Continuous test integrals identify projected limiting laws,
 including normalized Haar as the marginal of a nonzero frequency. -/
@@ -16,7 +22,7 @@ theorem real_torus_law {d e : Type*} [Fintype d] [Fintype e]
   let g : C(UnitAddTorus d,ℂ) := ⟨fun x => (f x:ℂ),Complex.continuous_ofReal.comp f.continuous⟩
   have h := torus_law_of_relations v M stabilizes g
   simp only [g,ContinuousMap.coe_mk,integral_complex_ofReal] at h
-  simpa using (Complex.continuous_re.tendsto _).comp h
+  simpa [Function.comp_def] using (Complex.continuous_re.tendsto _).comp h
 
 theorem projected_limit_law {X Y Z U : Type*} [TopologicalSpace X] [TopologicalSpace Y] [MeasurableSpace Y]
     [TopologicalSpace Z] [MeasurableSpace Z] [BorelSpace Z] [TopologicalSpace U] [MeasurableSpace U]

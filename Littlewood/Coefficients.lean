@@ -1,4 +1,10 @@
-import Mathlib
+module
+
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+public import Mathlib.Algebra.Order.Ring.Basic
+public import Mathlib.Algebra.Order.Ring.Int
+
+@[expose] public section
 
 /-! The integer coefficient obstruction in the equality case of (4.3).
 A nonzero integer matrix with zero row and column sums has energy at least four. -/

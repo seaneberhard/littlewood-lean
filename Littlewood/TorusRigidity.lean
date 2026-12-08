@@ -1,4 +1,9 @@
-import Littlewood.Coefficients
+module
+
+public import Littlewood.Coefficients
+public import Mathlib.Analysis.Fourier.AddCircle
+
+@[expose] public section
 
 /-! The pointwise domination argument on the two-torus in Theorem 4.1. -/
 noncomputable section
@@ -6,7 +11,7 @@ open AddCircle MeasureTheory Complex
 namespace Littlewood
 
 abbrev Torus := AddCircle (1 : ℝ)
-private abbrev haar : Measure Torus := AddCircle.haarAddCircle
+abbrev torusHaar : Measure Torus := AddCircle.haarAddCircle
 
 def trigPoly (S : Finset ℤ) (a : ℤ → ℂ) : C(Torus,ℂ) := ∑ i ∈ S, a i • fourier i
 
@@ -15,10 +20,10 @@ theorem trigPoly_apply (S : Finset ℤ) (a : ℤ → ℂ) (x : Torus) :
   simp [trigPoly, ContinuousMap.sum_apply, smul_eq_mul]
 
 theorem finite_parseval (S : Finset ℤ) (a : ℤ → ℂ) :
-    (∫ x, ‖trigPoly S a x‖ ^ 2 ∂haar) = ∑ i ∈ S, ‖a i‖^2 := by
+    (∫ x, ‖trigPoly S a x‖ ^ 2 ∂torusHaar) = ∑ i ∈ S, ‖a i‖^2 := by
   let F := trigPoly S a
-  have he := ContinuousMap.inner_toLp haar F F
-  have hmap : ContinuousMap.toLp (E := ℂ) 2 haar ℂ F =
+  have he := ContinuousMap.inner_toLp torusHaar F F
+  have hmap : ContinuousMap.toLp (E := ℂ) 2 torusHaar ℂ F =
       ∑ i ∈ S, a i • fourierLp 2 i := by
     unfold F trigPoly
     rw [map_sum]
@@ -45,7 +50,7 @@ private theorem trigPoly_at_zero (S : Finset ℤ) (a : ℤ → ℂ) :
   simp only [trigPoly_apply, fourier_eval_zero, mul_one]
 
 theorem finite_parseval₂ (R S : Finset ℤ) (a : ℤ → ℤ → ℤ) :
-    (∫ w, ∫ z, ‖biPoly R S a z w‖^2 ∂haar ∂haar) =
+    (∫ w, ∫ z, ‖biPoly R S a z w‖^2 ∂torusHaar ∂torusHaar) =
       ∑ i ∈ R, ∑ j ∈ S, (a i j : ℝ)^2 := by
   unfold biPoly
   simp_rw [finite_parseval]
@@ -55,7 +60,7 @@ theorem finite_parseval₂ (R S : Finset ℤ) (a : ℤ → ℤ → ℤ) :
     exact ((trigPoly S (fun j => (a i j:ℂ))).continuous.norm.pow 2).integrable_of_hasCompactSupport
       (HasCompactSupport.of_compactSpace _)
 
-private theorem chord_integral : (∫ w : Torus, ‖1-fourier 1 w‖^2 ∂haar) = 2 := by
+private theorem chord_integral : (∫ w : Torus, ‖1-fourier 1 w‖^2 ∂torusHaar) = 2 := by
   let a : ℤ → ℂ := fun i => if i = 0 then 1 else -1
   have h := finite_parseval ({0,1} : Finset ℤ) a
   have hv (w : Torus) : trigPoly {0,1} a w = 1-fourier 1 w := by
@@ -88,16 +93,16 @@ theorem torus_chord_rigidity (R S : Finset ℤ) (a : ℤ → ℤ → ℤ)
     intro j hj
     have hh' : (∑ i ∈ R, (a i j:ℂ)) = 0 := hh j hj
     exact_mod_cast hh'
-  · have hw (w : Torus) : (∫ z, ‖biPoly R S a z w‖^2 ∂haar) ≤ ‖1-fourier 1 w‖^2 := by
+  · have hw (w : Torus) : (∫ z, ‖biPoly R S a z w‖^2 ∂torusHaar) ≤ ‖1-fourier 1 w‖^2 := by
       calc
-        _ ≤ ∫ _ : Torus, ‖1-fourier 1 w‖ ^ 2 ∂haar := by
+        _ ≤ ∫ _ : Torus, ‖1-fourier 1 w‖ ^ 2 ∂torusHaar := by
           apply integral_mono _ (integrable_const _)
           · intro z; exact pow_le_pow_left₀ (norm_nonneg _) (hdom z w) 2
           · exact ((trigPoly R _).continuous.norm.pow 2).integrable_of_hasCompactSupport
               (HasCompactSupport.of_compactSpace _)
         _ = _ := by simp
-    have hmax : (∫ w, ∫ z, ‖biPoly R S a z w‖ ^ 2 ∂haar ∂haar) ≤
-        ∫ w : Torus, ‖1-fourier 1 w‖^2 ∂haar := by
+    have hmax : (∫ w, ∫ z, ‖biPoly R S a z w‖ ^ 2 ∂torusHaar ∂torusHaar) ≤
+        ∫ w : Torus, ‖1-fourier 1 w‖^2 ∂torusHaar := by
       apply integral_mono _ _ hw
       · simp only [biPoly,finite_parseval]
         apply integrable_finsetSum

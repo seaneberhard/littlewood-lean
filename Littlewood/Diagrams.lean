@@ -1,4 +1,11 @@
-import Mathlib
+module
+
+public import Mathlib.Algebra.Order.Archimedean.Basic
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Data.Finset.Image
+public import Mathlib.Tactic.Bound
+
+@[expose] public section
 
 /-! Dyadic termination in the proof of Proposition 4.9. A diagram records
 its two Boolean rays and the finite set of monomials in the other rows. -/

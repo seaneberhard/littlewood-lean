@@ -1,4 +1,8 @@
-import Littlewood.PrefixMultiplier
+module
+
+public import Littlewood.PrefixMultiplier
+
+@[expose] public section
 
 /-! The scale floor of Proposition 2.8 for Fourier polynomials. -/
 noncomputable section
@@ -13,7 +17,7 @@ private theorem damped_sq (a s : ℝ) (hs : 0 < s) :
     rw [sq,← exp_add,show -kernel a s/2 + -kernel a s/2 = -kernel a s by ring,exp_neg,kernel,exp_log hz]
   rw [mul_pow,h]
   calc
-    _ = s^2*(1-z⁻¹) := by dsimp [z]; field_simp
+    _ = s^2*(1-z⁻¹) := by dsimp [z]; field_simp <;> ring
     _ ≤ _ := mul_le_mul_of_nonneg_left (one_sub_inv_le_log_of_pos hz) (sq_nonneg s)
 
 theorem damping_factor (g : C(Torus,ℂ)) {s ε : ℝ} (hs : 0 < s) (hε : 0 < ε) :

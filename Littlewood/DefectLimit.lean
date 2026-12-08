@@ -1,4 +1,8 @@
-import Littlewood.DefectSpectrum
+module
+
+public import Littlewood.DefectSpectrum
+
+@[expose] public section
 
 /-! Equation (4.3). Any counterexample sequence gives a genuine
 limiting torus with uniform independent endpoint coordinates and

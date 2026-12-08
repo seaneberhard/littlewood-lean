@@ -1,5 +1,9 @@
-import Littlewood.OneShiftInverse
-import Littlewood.Overlap
+module
+
+public import Littlewood.OneShiftInverse
+public import Littlewood.Overlap
+
+@[expose] public section
 
 /-! Uniform choice of a period in the induction in Lemma 2.21.
 A finite family of reference progressions suffices for every progression

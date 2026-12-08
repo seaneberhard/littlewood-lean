@@ -1,4 +1,8 @@
-import Littlewood.TwoTermMahler
+module
+
+public import Littlewood.TwoTermMahler
+
+@[expose] public section
 
 /-! The logarithmic derivative in Proposition 2.31(c) and its monotonicity. -/
 noncomputable section
@@ -44,6 +48,6 @@ theorem monotone_twoTermSlope (a b : ℝ) : MonotoneOn (fun T => twoTermSlope T 
   have p := div_le_div_of_nonneg_left (sq_nonneg (a+b)) hs st
   have m := div_le_div_of_nonneg_left (sq_nonneg (a-b)) hs st
   have tp : 0<t := ht; have sp : 0<s := hs
-  exact mul_le_mul (add_le_add_left p 1) (add_le_add_left m 1) (by positivity) (by positivity)
+  exact mul_le_mul (add_le_add_right p 1) (add_le_add_right m 1) (by positivity) (by positivity)
 
 end Littlewood

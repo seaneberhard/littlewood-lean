@@ -1,4 +1,8 @@
-import Littlewood.SingleDirection
+module
+
+public import Littlewood.SingleDirection
+
+@[expose] public section
 
 /-! Full one-shift case of Lemma 2.21. Both the probability and energy
 thresholds are arbitrary, as are the finitely supported integer coefficients. -/

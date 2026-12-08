@@ -1,5 +1,9 @@
-import Littlewood.Spectrum
-import Littlewood.Outer
+module
+
+public import Littlewood.Spectrum
+public import Littlewood.Outer
+
+@[expose] public section
 
 /-! Construct the one-sided multiplier and truncate the exponential sum as in
 Lemma 3.3. All assertions here concern the exact Fourier sum. -/
@@ -16,7 +20,7 @@ private theorem clipped_amplitude (a r : ℝ) (ha : 0 ≤ a) (hr : 0 < r) :
     rw [← exp_nat_mul]; norm_num
     rw [show 2*(-kernel a r/2) = -kernel a r by ring, exp_neg, kernel, exp_log hpos]
   have hid : v^2*(r^2+a^2) = a^2*r^2 := by
-    dsimp [v]; rw [mul_pow,he]; field_simp; ring
+    dsimp [v]; rw [mul_pow,he]; field_simp
   have h₁ : v ≤ a := by
     dsimp [v]
     simpa using mul_le_mul_of_nonneg_right (Real.exp_le_one_iff.mpr
@@ -25,15 +29,15 @@ private theorem clipped_amplitude (a r : ℝ) (ha : 0 ≤ a) (hr : 0 < r) :
     by_cases ha' : a = 0
     · subst a; simp [v,hr.le]
     have hl : v^2*a^2 ≤ r^2*a^2 := by nlinarith only [hid,mul_nonneg (sq_nonneg v) (sq_nonneg r)]
-    exact (sq_le_sq₀ hv hr.le).mp ((mul_le_mul_right (sq_pos_of_ne_zero ha')).mp hl)
+    exact (sq_le_sq₀ hv hr.le).mp ((mul_le_mul_iff_left₀ (sq_pos_of_ne_zero ha')).mp hl)
   refine ⟨?_,le_min h₁ h₂⟩
   have hmid : (min a r)^2 ≤ 2*v^2 := by
     rcases le_total a r with h | h
     · rw [min_eq_left h]
-      apply (mul_le_mul_right (sq_pos_of_pos hr)).mp
+      apply (mul_le_mul_iff_left₀ (sq_pos_of_pos hr)).mp
       nlinarith only [hid,mul_le_mul_of_nonneg_left ((sq_le_sq₀ ha hr.le).mpr h) (sq_nonneg v)]
     · rw [min_eq_right h]
-      apply (mul_le_mul_right (sq_pos_of_pos (hr.trans_le h))).mp
+      apply (mul_le_mul_iff_left₀ (sq_pos_of_pos (hr.trans_le h))).mp
       nlinarith only [hid,mul_le_mul_of_nonneg_left ((sq_le_sq₀ hr.le ha).mpr h) (sq_nonneg v)]
   have hm : 0 ≤ min a r := le_min ha hr.le
   exact (sq_le_sq₀ (mul_nonneg (by norm_num) hm) hv).mp (by nlinarith only [hmid,sq_nonneg v])
@@ -53,7 +57,7 @@ theorem levelSet_bound (A : Finset ℤ) {c : ℝ} (hc : 0 < c) :
 
 theorem truncatedSum_memLp (A : Finset ℤ) (u : C(Torus,ℂ)) (c : ℝ) :
     MemLp (truncatedSum A u c) 2 torusHaar :=
-  ((u*(positiveSum A)).continuous.memLp_of_hasCompactSupport (p := 2) (HasCompactSupport.of_compactSpace _)).indicator (levelSet_measurable _ _)
+  ((u*(positiveSum A)).continuous.memLp_of_hasCompactSupport (p := 2) (HasCompactSupport.of_compactSpace _)).indicator (levelSet_measurable _ _).nullMeasurableSet
 
 /-- The one-sided factor at the high cutoff. The factor 9 absorbs an arbitrarily
 small uniform error in the logarithmic modulus before exponentiation. -/

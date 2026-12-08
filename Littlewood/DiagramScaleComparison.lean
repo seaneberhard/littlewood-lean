@@ -1,6 +1,10 @@
-import Littlewood.DiagramBisection
-import Littlewood.MahlerAlgebra
-import Littlewood.BisectionRemainder
+module
+
+public import Littlewood.DiagramBisection
+public import Littlewood.MahlerAlgebra
+public import Littlewood.BisectionRemainder
+
+@[expose] public section
 
 /-! The scale comparison in Lemma 4.15 and the positive quartic tail
 correction. The uniform time average is taken on the unit-length interval
@@ -79,7 +83,7 @@ theorem Diagram.logLayer_le (G : Diagram) {s t : ℝ} (hs : 0<s) (hst : s ≤ t)
     G.logLayer t ≤ G.logLayer s := by
   apply integral_mono (G.integrable_logLayer (hs.trans_le hst)) (G.integrable_logLayer hs)
   intro x; unfold kernel
-  apply log_le_log (by positivity); apply add_le_add_left
+  apply log_le_log (by positivity); apply add_le_add_right
   exact pow_le_pow_left₀ (div_nonneg (norm_nonneg _) (hs.le.trans hst)) (div_le_div_of_nonneg_left (norm_nonneg _) hs hst) 2
 
 private theorem Diagram.band_integrable (G : Diagram) : Integrable G.logLayer timeMeasure := by

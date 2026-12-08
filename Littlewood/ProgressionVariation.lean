@@ -1,4 +1,8 @@
-import Littlewood.QuantizedVariation
+module
+
+public import Littlewood.QuantizedVariation
+
+@[expose] public section
 
 /-! Group the terms approximating the differences by their progression
 step and round their actual average in the proof of Lemma 2.20. -/

@@ -1,5 +1,9 @@
-import Littlewood.PolynomialMahler
-import Littlewood.MahlerAddition
+module
+
+public import Littlewood.PolynomialMahler
+public import Littlewood.MahlerAddition
+
+@[expose] public section
 
 /-! The matrix estimate (2.9) in its quadratic-form formulation. Apply
 scalar Jensen to the two entries of the polynomial vector Φ(z)v, then

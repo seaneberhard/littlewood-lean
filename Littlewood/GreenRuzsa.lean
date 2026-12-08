@@ -1,5 +1,9 @@
-import Littlewood.CyclicBSG
-import Littlewood.PrimeGreenRuzsa
+module
+
+public import Littlewood.CyclicBSG
+public import Littlewood.PrimeGreenRuzsa
+
+@[expose] public section
 
 /-! The prime-cyclic case of Green–Ruzsa's Freiman theorem suffices for
 Proposition 2.10. Rank, side lengths, the subgroup and the translation

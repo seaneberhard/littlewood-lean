@@ -1,7 +1,11 @@
-import Mathlib.Algebra.Group.Pointwise.Finset.Basic
-import Mathlib.Basic.Real.Basic
-import Mathlib.Data.Int.Interval
-import Mathlib.Data.ZMod.Basic
+module
+
+public import Mathlib.Algebra.Group.Pointwise.Finset.Basic
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Data.Int.Interval
+public import Mathlib.Data.ZMod.Basic
+
+@[expose] public section
 
 /-! The coset-progression form of the small-doubling theorem used in Proposition 2.10. -/
 noncomputable section

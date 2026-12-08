@@ -1,5 +1,9 @@
-import Littlewood.DiagramEnergy
-import Littlewood.ModulusProjection
+module
+
+public import Littlewood.DiagramEnergy
+public import Littlewood.ModulusProjection
+
+@[expose] public section
 
 /-! A direct sufficient condition for strict positivity in Proposition 4.9.
 The supporting functional of the modulus at Ψ is a product of two

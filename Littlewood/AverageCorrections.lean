@@ -1,5 +1,9 @@
-import Littlewood.ProgressionVariation
-import Littlewood.WindowOscillation
+module
+
+public import Littlewood.ProgressionVariation
+public import Littlewood.WindowOscillation
+
+@[expose] public section
 
 /-! Assemble the H signed progression approximations into the smooth
 average, a bounded progression correction and a residual of controlled
@@ -46,7 +50,7 @@ theorem average_corrections (a : Coefficients) (q H B : ℕ) (hH : 0 < H) (hB : 
   let E := ∑ h ∈ range H, e h
   let r (x : ℤ) := (E x:ℝ)/H
   let X := E.support.filter (fun x => 1/32 < |r x|)
-  have re (x : ℤ) : r x = (∑ h ∈ range H, ((e h x:ℤ):ℝ))/H := by simp [r,E,Finsupp.finset_sum_apply]
+  have re (x : ℤ) : r x = (∑ h ∈ range H, ((e h x:ℤ):ℝ))/H := by simp [r,E,Finsupp.finsetSum_apply]
   have energy (F : Finset ℤ) : (∑ x ∈ F, r x^2) ≤ D := by
     simp_rw [re]; apply averaged_residual_energy H hH
     intro i hi X; simpa only [e,Finsupp.sub_apply,progressionCoeffs_apply,Int.cast_sub] using happ i hi X
@@ -68,7 +72,7 @@ theorem average_corrections (a : Coefficients) (q H B : ℕ) (hH : 0 < H) (hB : 
     exact hx (mem_filter.mpr ⟨hn,h⟩)
   · intro x
     have ER : (E x:ℤ) = (H:ℤ)*a x-latticeSum a q H x-value R x := by
-      simp only [E,Finsupp.finset_sum_apply,e,Finsupp.sub_apply,progressionCoeffs_apply,coeffDiff_apply,difference,sum_sub_distrib,sum_const,card_range,nsmul_eq_mul,latticeSum,R,flatMap_value,sum_map_toList]
+      simp only [E,Finsupp.finsetSum_apply,e,Finsupp.sub_apply,progressionCoeffs_apply,coeffDiff_apply,difference,sum_sub_distrib,sum_const,card_range,nsmul_eq_mul,latticeSum,R,flatMap_value,sum_map_toList]
     have hT : value T x = ∑ d ∈ I,value (W d) x := by simp [T,flatMap_value]
     have hR := groupedCoeffs_sum R I hI x
     have hw := sum_le_sum (fun d (hd : d ∈ I) => (herr d hd x).le)
@@ -87,6 +91,6 @@ theorem average_corrections (a : Coefficients) (q H B : ℕ) (hH : 0 < H) (hB : 
     have hr' : (a x:ℝ)-latticeAverage a q H x-(value R x:ℝ)/H = r x := by
       dsimp only [latticeAverage,r]; rw [ER]; push_cast; field_simp; ring
     have eq : (a x:ℝ)-latticeAverage a q H x-(value T x:ℝ)/B = r x+((value R x:ℝ)/H-(value T x:ℝ)/B) := by rw [← hr']; ring
-    rw [eq]; exact (abs_add_le ..).trans (add_le_add_left hfrac _)
+    rw [eq]; exact (abs_add_le ..).trans (add_le_add_right hfrac _)
 
 end Littlewood

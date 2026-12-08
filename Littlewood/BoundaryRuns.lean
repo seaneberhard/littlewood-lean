@@ -1,5 +1,9 @@
-import Littlewood.ApproximatePeriods
-import Littlewood.BooleanProgressions
+module
+
+public import Littlewood.ApproximatePeriods
+public import Littlewood.BooleanProgressions
+
+@[expose] public section
 
 /-! Represent an indicator by progressions starting at its changes along
 a lattice. Opposite signs at adjacent changes cancel by telescoping. -/

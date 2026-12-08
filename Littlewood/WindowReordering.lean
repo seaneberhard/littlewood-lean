@@ -1,4 +1,8 @@
-import Littlewood.MixedDifferences
+module
+
+public import Littlewood.MixedDifferences
+
+@[expose] public section
 
 /-! Reorder the directions of a mixed integer difference. -/
 namespace Littlewood

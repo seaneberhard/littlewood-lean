@@ -1,6 +1,10 @@
-import Littlewood.NormalizePeriods
-import Littlewood.PeriodLifts
-import Littlewood.APGeometry
+module
+
+public import Littlewood.NormalizePeriods
+public import Littlewood.PeriodLifts
+public import Littlewood.APGeometry
+
+@[expose] public section
 
 /-! Lemma 2.19(i): a large support forces a dense one-dimensional set of
 periods, with a bounded signed representation of short lattice multiples. -/

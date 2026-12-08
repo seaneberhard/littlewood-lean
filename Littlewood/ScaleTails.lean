@@ -1,4 +1,8 @@
-import Littlewood.Scale
+module
+
+public import Littlewood.Scale
+
+@[expose] public section
 
 /-! The two distributional estimates in Proposition 2.3. -/
 noncomputable section

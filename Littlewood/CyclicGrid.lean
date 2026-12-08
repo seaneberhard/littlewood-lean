@@ -1,4 +1,9 @@
-import Littlewood.Doubling
+module
+
+public import Littlewood.Doubling
+public import Mathlib.MeasureTheory.Function.Floor
+
+@[expose] public section
 
 /-! Equal Haar cells indexed by Z/qZ, their additive carries, and their mesh. -/
 noncomputable section

@@ -1,5 +1,9 @@
-import Littlewood.Inverse
-import Littlewood.Compression
+module
+
+public import Littlewood.Inverse
+public import Littlewood.Compression
+
+@[expose] public section
 
 /-! The counterexample reduction in Lemma 3.2 for exact exponential sums. -/
 noncomputable section

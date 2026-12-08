@@ -1,4 +1,9 @@
-import Littlewood.Differences
+module
+
+public import Littlewood.Differences
+public import Mathlib.Analysis.Convolution
+
+@[expose] public section
 
 /-! Fourier fourth moments and additive energy on the normalized torus. -/
 noncomputable section
@@ -15,7 +20,7 @@ theorem coeff_torusConv {f g : Torus → ℂ} (hf : Integrable f torusHaar) (hg 
     (n : ℤ) : fourierCoeff (torusConv f g) n = fourierCoeff f n * fourierCoeff g n := by
   let χ := fourier (T := (1:ℝ)) (-n)
   have modInt (F : Torus → ℂ) (h : Integrable F torusHaar) : Integrable (fun x => χ x*F x) torusHaar :=
-    h.bdd_mul χ.continuous.aestronglyMeasurable ⟨1,fun x => (norm_character _ x).le⟩
+    h.bdd_mul χ.continuous.aestronglyMeasurable (ae_of_all _ fun x => (norm_character _ x).le)
   have hmul (x y : Torus) : χ x = χ y*χ (x-y) := by
     rw [← fourier_at_add]; congr 1; abel
   have heq (x : Torus) : χ x * torusConv f g x =
@@ -62,7 +67,7 @@ theorem fourthMoment_le_energy {f : Torus → ℂ} {S : Set Torus} {L : ℝ} (hL
     have hpoint (y : Torus) : ‖f y*f (x-y)‖ ≤ D.indicator (fun _ => L^2) y := by
       by_cases h : y ∈ D
       · rw [indicator_of_mem h,norm_mul,sq]; exact mul_le_mul (hbound y) (hbound _) (norm_nonneg _) hL
-      · rw [indicator_of_not_mem h]
+      · rw [indicator_of_notMem h]
         by_cases hy : y ∈ S
         · have hxy : x-y ∉ S := fun hxy => h ⟨hy,hxy⟩
           have hz : f (x-y) = 0 := not_ne_iff.mp (fun hx => hxy (hsupp hx))

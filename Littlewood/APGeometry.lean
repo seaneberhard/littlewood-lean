@@ -1,4 +1,8 @@
-import Littlewood.Overlap
+module
+
+public import Littlewood.Overlap
+
+@[expose] public section
 
 /-! Integer progressions as intersections of intervals and congruence classes. -/
 noncomputable section
@@ -15,20 +19,20 @@ theorem mem_points (p : AP) (x : ℤ) :
     obtain ⟨i,hi,rfl⟩ := Finset.mem_image.mp hx
     have hi' : (i:ℤ) < p.length := by exact_mod_cast Finset.mem_range.mp hi
     refine ⟨by simpa only [le_add_iff_nonneg_right] using mul_nonneg (Int.natCast_nonneg i) hs.le, ?_, ⟨i,by ring⟩⟩
-    exact add_lt_add_left (mul_lt_mul_of_pos_right hi' hs) _
+    exact add_lt_add_right (mul_lt_mul_of_pos_right hi' hs) _
   · rintro ⟨hlo,hhi,j,hj⟩
     have hcast : 0 ≤ j := by
       apply nonneg_of_mul_nonneg_right _ hs
       omega
     have hj' : j < p.length := by
-      apply (mul_lt_mul_right hs).mp
+      apply (mul_lt_mul_iff_left₀ hs).mp
       dsimp [stop] at hhi
       rw [mul_comm] at hj
       omega
     exact Finset.mem_image.mpr ⟨j.toNat,Finset.mem_range.mpr (by omega),by
       rw [Int.toNat_of_nonneg hcast, mul_comm]; omega⟩
 
-private theorem lattice_segment (d : ℕ) (hd : 0 < d) (a lo hi : ℤ) :
+theorem lattice_segment (d : ℕ) (hd : 0 < d) (a lo hi : ℤ) :
     ∃ p : AP, p.step = d ∧ ∀ x, x ∈ p.points ↔ lo ≤ x ∧ x < hi ∧ (d:ℤ) ∣ x-a := by
   let S := (Finset.Ico lo hi).filter (fun x => (d:ℤ) ∣ x-a)
   have hs (x) : x ∈ S ↔ lo ≤ x ∧ x < hi ∧ (d:ℤ) ∣ x-a := by simp [S,and_assoc]
@@ -62,7 +66,7 @@ private theorem lattice_segment (d : ℕ) (hd : 0 < d) (a lo hi : ℤ) :
       exact ⟨S.min'_le _ hxS,by have := S.le_max' _ hxS; omega,by
         simpa using dvd_sub hx.2.2 hl.2.2⟩
   · refine ⟨⟨a,d,hd,0⟩,rfl,fun x => ?_⟩
-    simp only [points,Finset.range_zero,Finset.image_empty,Finset.not_mem_empty,false_iff]
+    simp only [points,Finset.range_zero,Finset.image_empty,Finset.notMem_empty,false_iff]
     exact fun hx => h ⟨x,(hs x).mpr hx⟩
 
 /-- Intersect an arbitrary bounded interval with a given congruence class. -/

@@ -1,4 +1,9 @@
-import Littlewood.SpectralVectors
+module
+
+public import Littlewood.SpectralVectors
+public import Mathlib.Probability.ProbabilityMassFunction.Basic
+
+@[expose] public section
 
 /-! Discretizing all integer half-lines by increments of the energy of a
 fixed frequency vector, as in Lemma 3.12. -/

@@ -1,6 +1,10 @@
-import Littlewood.HalfLineLocalization
-import Littlewood.SeparatedShifts
-import Littlewood.Concentration
+module
+
+public import Littlewood.HalfLineLocalization
+public import Littlewood.SeparatedShifts
+public import Littlewood.Concentration
+
+@[expose] public section
 
 /-! The uniform choice of the enlargement in (3.1), and applications to
 separated classes and the damped remainder. -/
@@ -36,7 +40,7 @@ theorem localization_budget {A B K σ : ℝ} (hA : 0 < A) (hB : 0 < B) (hK : 0 <
   refine ⟨J/ε,?_⟩
   intro P t η F ht hT hvol hη hF f g hf hg hs hfB hgB hm he₁ he₂ hl m
   have hsize : torusHaar.real P.carrier ≤ ε := by
-    apply (mul_le_mul_left ht).mp; linarith only [hvol,(div_le_iff₀ hε).mp hT]
+    apply (mul_le_mul_iff_right₀ ht).mp; linarith only [hvol,(div_le_iff₀ hε).mp hT]
   have H := half_line_localization P hε (min_le_left ..) hΓ (mul_pos hK ht).le (mul_pos hK ht).le hsize hf hg hs hfB hgB m
   have pair {u v c d : ℝ} (hc : 0 ≤ c) (hu : u ≤ c*t) (hv : v ≤ d*t) :
       Real.sqrt u*Real.sqrt v ≤ Real.sqrt (c*d)*t := by

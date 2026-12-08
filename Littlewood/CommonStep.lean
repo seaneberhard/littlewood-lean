@@ -1,4 +1,8 @@
-import Littlewood.SingleLinkedWindow
+module
+
+public import Littlewood.SingleLinkedWindow
+
+@[expose] public section
 
 /-! Reduce the one-class bound to progressions of exactly the same
 step. The support is taken after all signed cancellations. -/

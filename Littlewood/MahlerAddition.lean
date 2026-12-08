@@ -1,4 +1,9 @@
-import Mathlib
+module
+
+public import Mathlib.MeasureTheory.Integral.Bochner.Basic
+public import Mathlib.Tactic.Positivity
+
+@[expose] public section
 
 /-! Superadditivity of the geometric mean (Proposition 2.31(a)).
 The zero branch includes both positive-mass zero sets and divergence of

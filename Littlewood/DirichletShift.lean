@@ -1,5 +1,9 @@
-import Littlewood.DirichletAsymptotic
-import Littlewood.ClusterWaves
+module
+
+public import Littlewood.DirichletAsymptotic
+public import Littlewood.ClusterWaves
+
+@[expose] public section
 
 /-! Proposition 2.29. Rescaling the two kernels gives them the same
 numerator. The relative denominator error is O(|M−N|/M) on the shared arc. -/
@@ -154,7 +158,7 @@ private theorem shift_nat_limit (j : ℕ) :
   have nr : (0:ℝ)<n := by exact_mod_cast hn
   have cmp := div_le_div_of_nonneg_left (by positivity : 0 ≤ 3*(j:ℝ)) nr (le_add_of_nonneg_right (Nat.cast_nonneg j))
   have h' := mul_le_mul cmp e nn (by positivity)
-  exact (add_le_add_right h' _).trans_eq (by ring)
+  exact (add_le_add_left h' _).trans_eq (by ring)
 
 theorem dirichlet_fixed_shift (j : ℤ) :
     Tendsto (fun n : ℕ => fourierL1 (interval (((n:ℤ)+j).toNat))-fourierL1 (interval n)) atTop (𝓝 0) := by

@@ -1,4 +1,10 @@
-import Mathlib
+module
+
+public import Mathlib.MeasureTheory.Covering.Vitali
+public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
+public import Mathlib.MeasureTheory.Measure.Real
+
+@[expose] public section
 
 /-! An uncentred weak (1,1) covering estimate on the line.
 The constant 4 suffices for selecting the scale in Theorem 3.15. -/

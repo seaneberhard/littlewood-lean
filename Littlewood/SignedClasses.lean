@@ -1,4 +1,8 @@
-import Littlewood.PartitionShifts
+module
+
+public import Littlewood.PartitionShifts
+
+@[expose] public section
 
 /-! Exact expansion of the difference multiplier on the light
 components, keeping the signs needed for the half-line fit. -/
@@ -64,7 +68,7 @@ theorem signed_expansion {p : ℕ} (n) (h : Fin p → ℤ) (x : Torus) :
   simp_rw [one]
   rw [D.sum_heavyIndex (fun i => multiplier (List.ofFn h) x*D.piece n i x)]
   have zero (i : Fin D.k) (hne : D.c i ≠ i) : D.piece n i x = 0 := by
-    apply Set.indicator_of_not_mem
+    apply Set.indicator_of_notMem
     intro hx
     obtain ⟨j,he,_⟩ := Set.mem_iUnion₂.mp hx
     exact hne (he ▸ D.idempotent j)

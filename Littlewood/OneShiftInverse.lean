@@ -1,5 +1,9 @@
-import Littlewood.WindowRounding
-import Littlewood.RetainedEnergy
+module
+
+public import Littlewood.WindowRounding
+public import Littlewood.RetainedEnergy
+
+@[expose] public section
 
 /-! The one-shift case of the small-differences inverse theorem. The
 uniformity in the law comes from the atom bound on its good shifts. -/

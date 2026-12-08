@@ -1,4 +1,9 @@
-import Littlewood.QuadratureFormula
+module
+
+public import Littlewood.QuadratureFormula
+public import Mathlib.Analysis.Complex.ExponentialBounds
+
+@[expose] public section
 
 /-! All four finite geometric-mean comparisons following equation (4.11).
 Each table entry is an inward rational lower bound for a larger quadratic
@@ -81,7 +86,7 @@ private theorem lower_bound (e b l : Bool) : lower e b l ≤ correctedZeta e b l
   have rt : 0 ≤ rootLower e b l := by cases e <;> cases b <;> cases l <;> norm_num [rootLower]
   have prod : (rootLower e b l)^8 ≤ ∏ j : Fin 8,entry e b l j := by
     cases e <;> cases b <;> cases l <;> norm_num [rootLower,entry,Fin.prod_univ_succ]
-  have rh := root8_lower (prod.trans (Finset.prod_le_prod (fun i _ => (entry_bounds e b l i).1)
+  have rh := root8_lower (prod.trans (Finset.prod_le_prod₀ (fun i _ => (entry_bounds e b l i).1)
     (fun i _ => (entry_bounds e b l i).2)))
   have frac : rootLower e b l/(TU l*dUpper e l*1.000381) ≤ zeta e b T := by
     apply div_le_div₀ (rt.trans rh) rh (mul_pos (mul_pos tv dpos) inflation_bound.1)

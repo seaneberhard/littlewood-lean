@@ -1,4 +1,8 @@
-import Littlewood.BlockModulus
+module
+
+public import Littlewood.BlockModulus
+
+@[expose] public section
 
 /-! Linked step classes in the proof of Proposition 2.27. -/
 noncomputable section
@@ -52,7 +56,7 @@ theorem linked_class_modulus (d : ι → ℕ) (hd : ∀ i, 0 < d i) {Λ : ℝ} (
       obtain ⟨z,_,h⟩ := Finset.lcm_eq_zero_iff.mp hz; exact (hd z).ne' h
     have hq := linked_lcm hpos hab hp (Finset.dvd_lcm ha)
     have hm : (((insert b S).lcm d:ℕ):ℝ) ≤ Λ^((insert b S).card-1)*d j := by
-      rw [lcm_insert,card_insert_of_not_mem hb]
+      rw [lcm_insert,card_insert_of_notMem hb]
       change ((d b).lcm (S.lcm d):ℝ) ≤ _
       rw [Nat.lcm_comm]
       apply hq.trans ((mul_le_mul_of_nonneg_left hbound hpos).trans_eq ?_)

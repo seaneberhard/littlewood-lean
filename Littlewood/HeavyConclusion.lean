@@ -1,4 +1,8 @@
-import Littlewood.ClassSelection
+module
+
+public import Littlewood.ClassSelection
+
+@[expose] public section
 
 /-! Select the partition in Lemma 3.13 directly from the class functions.
 The total discrepancy is given before the winner is chosen. -/

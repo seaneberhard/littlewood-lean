@@ -1,4 +1,9 @@
-import Littlewood.Basic
+module
+
+public import Littlewood.Basic
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
+
+@[expose] public section
 
 noncomputable section
 open Real Set MeasureTheory

@@ -1,5 +1,9 @@
-import Littlewood.DiagramPhase
-import Littlewood.SimpleRayException
+module
+
+public import Littlewood.DiagramPhase
+public import Littlewood.SimpleRayException
+
+@[expose] public section
 
 /-! The test weight used in the simple-ray case. Testing a coefficient
 against a single character controls all positive row polynomials. -/
@@ -58,7 +62,7 @@ private theorem weighted_test (F : Torus → ℂ) (hf : Continuous F) (k : ℤ) 
   apply integral_mono i.re (c.integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _))
   intro x; change ((rowWeight x:ℂ)*fourier (-k) x*F x).re ≤ _; apply (Complex.re_le_norm _).trans; simp only [norm_mul,Complex.norm_real,Real.norm_eq_abs,abs_of_nonneg (weight_nn x),norm_character,mul_one,le_refl]
 
-private theorem rowSum_c (S : Finset ℤ) : Continuous (rowSum S) := continuous_finset_sum _ fun m _ => (fourier m).continuous
+private theorem rowSum_c (S : Finset ℤ) : Continuous (rowSum S) := continuous_finsetSum _ fun m _ => (fourier m).continuous
 
 private theorem row_sum_moment (S : Finset ℤ) (k : ℤ) :
     (∫ x : Torus,(rowWeight x:ℂ)*fourier (-k) x*rowSum S x ∂torusHaar)=↑(∑ m ∈ S,weightCoeff (m-k)) := by

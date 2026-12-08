@@ -1,5 +1,9 @@
-import Littlewood.Cells
-import Littlewood.Progressions
+module
+
+public import Littlewood.Cells
+public import Littlewood.Progressions
+
+@[expose] public section
 
 /-! The support-length conclusion of Proposition 2.18, with explicit constants.
 We split Boolean cells recursively, keeping sparse holes by inclusion-exclusion. -/
@@ -115,7 +119,7 @@ theorem chop_progressions (P : ProgressionSum) (N m : ℕ) (hm : 0 < m)
         have hs' : (0:ℤ) < p.step := by exact_mod_cast p.step_pos
         push_cast at h
         have h' : (((U j).length:ℤ)-1)*m ≤ (p.length:ℤ)-1 := by
-          apply (mul_le_mul_right hs').mp; linarith
+          apply (mul_le_mul_iff_left₀ hs').mp; linarith
         by_contra! hbad
         have hh : (N:ℤ) ≤ (U j).length-1 := by omega
         have h'' := mul_le_mul_of_nonneg_right hh (Int.natCast_nonneg m)

@@ -1,4 +1,8 @@
-import Littlewood.BoundaryRoot
+module
+
+public import Littlewood.BoundaryRoot
+
+@[expose] public section
 
 /-! Jensen's formula for complex polynomials, including roots on the
 unit circle. Both extreme coefficients bound the Mahler measure below. -/

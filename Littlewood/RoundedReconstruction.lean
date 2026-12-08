@@ -1,5 +1,9 @@
-import Littlewood.MixedDifferences
-import Littlewood.BooleanProgressions
+module
+
+public import Littlewood.MixedDifferences
+public import Littlewood.BooleanProgressions
+
+@[expose] public section
 
 /-! Final rounding step of the deterministic inverse argument. Off a
 finite exceptional set, a strict half-integer margin forces equality. -/

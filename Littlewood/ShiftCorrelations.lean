@@ -1,4 +1,8 @@
-import Littlewood.ShiftVariance
+module
+
+public import Littlewood.ShiftVariance
+
+@[expose] public section
 
 /-! The random-modulation quadratic form and the expected mixed fourth
 moment in Lemma 3.12. All bounds refer to the actual Fourier coefficients. -/

@@ -1,4 +1,8 @@
-import Littlewood.DiagramEnergy
+module
+
+public import Littlewood.DiagramEnergy
+
+@[expose] public section
 
 /-! Specialization of an interval diagram back to the integer progression.
 Simple rays can shift either end of the original progression by a fixed

@@ -1,4 +1,9 @@
-import Littlewood.SingleLinkedWindow
+module
+
+public import Littlewood.SingleLinkedWindow
+public import Mathlib.Analysis.Real.Pi.Bounds
+
+@[expose] public section
 
 /-! Proposition 2.28, the sharp L¹ norm of a single progression. -/
 noncomputable section
@@ -64,9 +69,9 @@ private theorem scaled_cell_upper {N i : ℕ} (hN : 0 < N) (hi : 0 < i) (hmax : 
     have hsi : B ≤ 2*π*s := mul_le_mul_of_nonneg_left hs.1 (by positivity)
     have den : 0 < 2*π*s := by positivity
     change dirichletMass N y/N ≤ _
-    apply (div_le_div_of_nonneg_right (split.trans (add_le_add_left chord_le _)) hp.le).trans
+    apply (div_le_div_of_nonneg_right (split.trans (add_le_add_right chord_le _)) hp.le).trans
     rw [add_div,div_div,show 2*π*x*(N:ℝ)=2*π*s by dsimp [x]; field_simp]
-    exact add_le_add_right (div_le_div_of_nonneg_left (norm_nonneg _) hB hsi) _
+    exact add_le_add_left (div_le_div_of_nonneg_left (norm_nonneg _) hB hsi) _
   have h := intervalIntegral.integral_mono_on (μ := volume) (by linarith : (i:ℝ) ≤ i+1)
     ((scaled_cont N).intervalIntegrable ..)
     ((((unitChord_continuous.comp (AddCircle.continuous_mk' (1:ℝ))).div_const B).add continuous_const).intervalIntegrable ..) point

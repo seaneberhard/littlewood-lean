@@ -1,4 +1,8 @@
-import Littlewood.LimitTorus
+module
+
+public import Littlewood.LimitTorus
+
+@[expose] public section
 
 /-! The apparent singularity in the difference of two Dirichlet norms
 does not obstruct weak convergence. The continuous upper and lower
@@ -17,7 +21,7 @@ private theorem regular_increment (a b c : ℂ) :
     ‖a+b*c‖-‖a‖=‖b‖*normIncrement a b c := by
   by_cases z : b=0
   · simp [z]
-  have h : b*(a/b+c)=a+b*c := by field_simp; ring
+  have h : b*(a/b+c)=a+b*c := by field_simp
   have h' : b*(a/b)=a := by field_simp
   rw [← h,norm_mul,normIncrement,mul_sub,← norm_mul b (a/b),h']
 

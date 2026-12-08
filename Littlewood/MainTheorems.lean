@@ -1,7 +1,11 @@
-import Littlewood.GreenRuzsaProof
-import Littlewood.InverseTheorem
-import Littlewood.StrongAsymptotic
-import Littlewood.GapFromDiagrams
+module
+
+public import Littlewood.GreenRuzsaProof
+public import Littlewood.InverseTheorem
+public import Littlewood.StrongAsymptotic
+public import Littlewood.GapFromDiagrams
+
+@[expose] public section
 
 namespace Littlewood
 

@@ -1,5 +1,9 @@
-import Littlewood.ReflectedPolynomials
-import Littlewood.QuadraticMean
+module
+
+public import Littlewood.ReflectedPolynomials
+public import Littlewood.QuadraticMean
+
+@[expose] public section
 
 /-! The endpoint matrix bound in trace and determinant form. -/
 noncomputable section

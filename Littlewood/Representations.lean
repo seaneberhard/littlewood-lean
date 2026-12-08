@@ -1,4 +1,8 @@
-import Littlewood.APGeometry
+module
+
+public import Littlewood.APGeometry
+
+@[expose] public section
 
 /-! Operations on bounded signed progression representations. -/
 noncomputable section
@@ -68,7 +72,11 @@ theorem int_mul {N K : ℕ} {f : ℤ → ℤ} (h : Realized N K f) (c : ℤ) :
     | succ m ih => simpa [Nat.succ_eq_add_one,add_mul] using ih.add h
   cases c with
   | ofNat m => exact natCase m
-  | negSucc m => simpa only [Int.natAbs_negSucc, Int.negSucc_eq, neg_mul] using (natCase (m+1)).neg
+  | negSucc m =>
+    change Realized N ((m+1)*K) (fun x => Int.negSucc m * f x)
+    have hz : Int.negSucc m = -((m+1 : ℕ) : ℤ) := rfl
+    rw [hz]
+    simpa only [neg_mul] using (natCase (m+1)).neg
 
 end Realized
 end Littlewood

@@ -1,4 +1,8 @@
-import Littlewood.OneSided
+module
+
+public import Littlewood.OneSided
+
+@[expose] public section
 
 /-! At the first integer-energy crossing the last coefficient can be large.
 The bound on the sum of moduli keeps this last coefficient separate. -/
@@ -59,7 +63,7 @@ theorem prefix_crossing (S : Finset ℤ) (b : ℤ → ℤ) {m : ℤ} {s : ℝ} (
     · rw [not_nonempty_iff_eq_empty.mp hj,sum_empty]; linarith
   have hk : k ∈ freqPrefix S k := mem_filter.mpr ⟨(mem_filter.mp hkT).1,le_rfl⟩
   have hl : (∑ i ∈ freqPrefix S k, ‖(b i:ℂ)‖) ≤ s+‖(b k:ℂ)‖ := by
-    rw [← sum_erase_add _ _ hk]; exact add_le_add_right ((sum_le_sum fun i _ => int_mod_le_sq (b i)).trans hJ.le) _
+    rw [← sum_erase_add _ _ hk]; exact add_le_add_left ((sum_le_sum fun i _ => int_mod_le_sq (b i)).trans hJ.le) _
   have hlast : ‖(b k:ℂ)‖^2 ≤ prefixEnergy S b k := by
     rw [norm_int_complex_sq]; exact single_le_sum (fun j _ => sq_nonneg (b j:ℝ)) hk
   refine ⟨k,(mem_filter.mp hkT).1,hkm,hkE,?_⟩

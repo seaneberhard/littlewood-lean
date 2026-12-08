@@ -1,5 +1,9 @@
-import Littlewood.WideDiagrams
-import Littlewood.DiagramEnergy
+module
+
+public import Littlewood.WideDiagrams
+public import Littlewood.DiagramEnergy
+
+@[expose] public section
 
 /-! The auxiliary diagram in Proposition 4.13(a). The two supporting
 lines are separated by more than one horizontal lattice step. Copy the

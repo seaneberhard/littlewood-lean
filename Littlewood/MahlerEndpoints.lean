@@ -1,4 +1,8 @@
-import Littlewood.PolynomialCompletion
+module
+
+public import Littlewood.PolynomialCompletion
+
+@[expose] public section
 
 /-! Both inequalities of Proposition 2.32 for the two admissible
 denominators. Values at finitely many poles do not affect the means. -/

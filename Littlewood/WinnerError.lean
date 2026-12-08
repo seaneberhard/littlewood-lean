@@ -1,4 +1,8 @@
-import Littlewood.HeavyClass
+module
+
+public import Littlewood.HeavyClass
+
+@[expose] public section
 
 /-! The winner estimate of Lemma 3.13(b), with explicit dependence on the
 number of classes only on the mixed fourth-moment term. -/

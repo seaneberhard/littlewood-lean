@@ -1,5 +1,9 @@
-import Littlewood.ClusterScales
-import Littlewood.DyadicAveraging
+module
+
+public import Littlewood.ClusterScales
+public import Littlewood.DyadicAveraging
+
+@[expose] public section
 
 /-! Integrating the local lower bound over all scales. The factor log 2
 is recovered exactly from the multiplicative change of variables. -/
@@ -102,7 +106,7 @@ theorem integrate_two_scale_levels (F : ℝ → ℝ) (hF : Continuous F) (hFn : 
   have result := integrate_scale_profile F hF hFn H ha hab hK (fun y => f y+h y) (fi.add hi) (by
     intro y hy; by_cases e : y ∈ V
     · simpa only [f,h,Set.indicator_of_mem e,add_div] using bonus y e
-    · simpa only [f,h,Set.indicator_of_not_mem e,add_zero] using base y hy)
+    · simpa only [f,h,Set.indicator_of_notMem e,add_zero] using base y hy)
   change (∫ y in W,f y+h y) ≤ _ at result
   rw [integral_add fi hi] at result
   have eq : (∫ y in W,h y)=d*log (b/m) := by

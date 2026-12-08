@@ -1,5 +1,9 @@
-import Littlewood.SeparatedShifts
-import Littlewood.ShiftSelection
+module
+
+public import Littlewood.SeparatedShifts
+public import Littlewood.ShiftSelection
+
+@[expose] public section
 
 /-! Remove the conditioning on all the other shifts in Lemma 3.12 for the
 actual sums indexed by two different subsets of the heavy classes. -/

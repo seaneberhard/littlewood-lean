@@ -1,4 +1,8 @@
-import Littlewood.ResonantProjection
+module
+
+public import Littlewood.ResonantProjection
+
+@[expose] public section
 
 /-! Equality in the projection inequality also holds after weighting
 by any continuous real function on the endpoint torus. -/

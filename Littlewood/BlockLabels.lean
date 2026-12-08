@@ -1,5 +1,9 @@
-import Littlewood.BlockCover
-import Littlewood.IntegerRuns
+module
+
+public import Littlewood.BlockCover
+public import Littlewood.IntegerRuns
+
+@[expose] public section
 
 /-! Stability of the integer labels chosen on clean blocks in the proof of
 Lemma 2.20. The smooth component is controlled on two neighboring blocks

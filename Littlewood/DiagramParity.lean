@@ -1,5 +1,9 @@
-import Littlewood.DiagramEnergy
-import Littlewood.BoundaryRoot
+module
+
+public import Littlewood.DiagramEnergy
+public import Littlewood.BoundaryRoot
+
+@[expose] public section
 
 /-! The even and odd diagrams give the two algebraic summands in Lemma 4.15.
 The evaluation formula excludes both square roots of one. -/
