@@ -94,17 +94,23 @@ private theorem complementary (i : Bool) : (if i then (3.2:ℝ) else 1.85) ≤ F
 end Auxiliary
 
 theorem Diagram.wide_auxiliary_scales (G : Diagram) (wide : G.Wide) :
-    1.85 ≤ G.regularizedMahler (1/4) ∧ 3.2 ≤ G.regularizedMahler 1 := by
+    1.85 < G.regularizedMahler (1/4) ∧ 3.2 < G.regularizedMahler 1 := by
   obtain ⟨m,_,bounds⟩ := G.wide_model_floors wide
-  have base (T : ℝ) (ht : 0<T) := (le_add_of_nonneg_right (b := m.remainder T) (circle_geometricMean_nonneg _)).trans (bounds ht)
+  have base (T : ℝ) (ht : 0<T) : m.signal T < G.regularizedMahler T := by
+    let f (v : Torus) := T/(T+(‖1-fourier 1 v‖+m.other v)^2)
+    have fp (v : Torus) : 0<f v := div_pos ht (by positivity)
+    have fc : Continuous f := by dsimp [f]; fun_prop (disch := intros; positivity)
+    have good : finiteLog torusHaar f := ⟨.of_forall fp,(fc.log fun v => (fp v).ne').integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)⟩
+    have gain : 0<m.remainder T := by change 0<geometricMean torusHaar f; rw [geometricMean,if_pos good]; exact exp_pos _
+    exact (lt_add_of_pos_right _ gain).trans_le (bounds ht)
   cases m with
-  | chordOne => exact ⟨(Auxiliary.signal_lower false false).trans (base _ (by norm_num [Auxiliary.timeSq])),
-      (Auxiliary.signal_lower false true).trans (base _ (by norm_num [Auxiliary.timeSq]))⟩
+  | chordOne => exact ⟨(Auxiliary.signal_lower false false).trans_lt (base _ (by norm_num [Auxiliary.timeSq])),
+      (Auxiliary.signal_lower false true).trans_lt (base _ (by norm_num [Auxiliary.timeSq]))⟩
   | equalChords =>
-      refine ⟨(Auxiliary.signal_lower true false).trans (base _ (by norm_num [Auxiliary.timeSq])),?_⟩
+      refine ⟨(Auxiliary.signal_lower true false).trans_lt (base _ (by norm_num [Auxiliary.timeSq])),?_⟩
       have lo : (3.145:ℝ) ≤ FaceModel.equalChords.signal 1 := Auxiliary.signal_lower true true
-      have at_one : 3.2 ≤ FaceModel.equalChords.signal 1+FaceModel.equalChords.remainder 1 := by linarith only [lo,Auxiliary.equal_remainder]
-      exact at_one.trans (bounds zero_lt_one)
-  | complementary => exact ⟨(Auxiliary.complementary false).trans (base _ (by norm_num [Auxiliary.timeSq])),(Auxiliary.complementary true).trans (base _ (by norm_num [Auxiliary.timeSq]))⟩
+      have at_one : 3.2 < FaceModel.equalChords.signal 1+FaceModel.equalChords.remainder 1 := by linarith only [lo,Auxiliary.equal_remainder]
+      exact at_one.trans_le (bounds zero_lt_one)
+  | complementary => exact ⟨(Auxiliary.complementary false).trans_lt (base _ (by norm_num [Auxiliary.timeSq])),(Auxiliary.complementary true).trans_lt (base _ (by norm_num [Auxiliary.timeSq]))⟩
 
 end Littlewood.Diagrams

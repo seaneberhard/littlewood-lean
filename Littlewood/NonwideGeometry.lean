@@ -134,10 +134,11 @@ private theorem slope_interval {x y : ℚ} (yn : y ≠ 0) (s : ℝ) :
 
 /-- A primitive integer normal and the width-one strip of Lemma 4.16.
 Every extra site lies on the lower supporting line. -/
-theorem Diagram.nonwide_strip (G : Diagram) (nw : ¬G.Wide) {A : ℤ×ℤ} (hA : A ∈ G.extra) :
+theorem Diagram.nonwide_strip_contact (G : Diagram) (nw : ¬G.Wide) {A : ℤ×ℤ} (hA : A ∈ G.extra) :
     ∃ p q j : ℤ,0<p ∧ Int.gcd p q=1 ∧
       (∀ B ∈ G.jumps,j ≤ level p q B.1 B.2 ∧ level p q B.1 B.2 ≤ j+p) ∧
-      ∀ B ∈ G.extra,level p q B.1 B.2=j := by
+      (∀ B ∈ G.extra,level p q B.1 B.2=j) ∧
+      ∃ C ∈ G.jumps,C.2 ≠ A.2 ∧ (level p q C.1 C.2=j ∨ level p q C.1 C.2=j+p) := by
   obtain ⟨s,strip,_⟩ := G.nonwide_real_strip nw hA
   let dx (B : ℤ×ℤ) : ℚ := B.1-A.1
   let dy (B : ℤ×ℤ) : ℚ := B.2-A.2
@@ -175,12 +176,32 @@ theorem Diagram.nonwide_strip (G : Diagram) (nw : ¬G.Wide) {A : ℤ×ℤ} (hA :
     have lo : 0 ≤ level p q B.1 B.2-j := by exact_mod_cast l'
     have hi : level p q B.1 B.2-j ≤ p := by exact_mod_cast u'
     omega
-  refine ⟨p,q,j,pp,?_,fun B hB => ub hB,?_⟩
+  refine ⟨p,q,j,pp,?_,fun B hB => ub hB,?_,?_⟩
   · change Nat.gcd (Int.natAbs (r.den:ℤ)) r.num.natAbs=1
     rw [Int.natAbs_natCast]; exact r.reduced.symm.gcd_eq_one
   · intro B hB
     obtain ⟨l,r',_⟩ := G.nonwide_extra_row nw hB
     have low := (ub l).1; have high := (ub r').2
     dsimp [level] at low high ⊢; linarith only [low,high]
+  · obtain ⟨cj,dyne⟩ := mem_filter.mp cS
+    refine ⟨C,cj,fun e => dyne (by simp [dy,e]),?_⟩
+    have m := mult C
+    by_cases h : 0<dy C
+    · have hit : dx C+r*dy C=0 := by dsimp only [r,lowerSlope]; rw [if_pos h,div_mul_cancel₀ _ dyne]; ring
+      rw [hit,mul_zero] at m
+      left; exact sub_eq_zero.mp (by exact_mod_cast m)
+    · have hit : dx C+r*dy C=1 := by dsimp only [r,lowerSlope]; rw [if_neg h,div_mul_cancel₀ _ dyne]; ring
+      rw [hit,mul_one] at m
+      have eq : level p q C.1 C.2-j=p := by exact_mod_cast m
+      right; omega
+
+/-- A primitive integer normal and the width-one strip of Lemma 4.16.
+Every extra site lies on the lower supporting line. -/
+theorem Diagram.nonwide_strip (G : Diagram) (nw : ¬G.Wide) {A : ℤ×ℤ} (hA : A ∈ G.extra) :
+    ∃ p q j : ℤ,0<p ∧ Int.gcd p q=1 ∧
+      (∀ B ∈ G.jumps,j ≤ level p q B.1 B.2 ∧ level p q B.1 B.2 ≤ j+p) ∧
+      ∀ B ∈ G.extra,level p q B.1 B.2=j := by
+  obtain ⟨p,q,j,pp,gcd,strip,extra,_⟩ := G.nonwide_strip_contact nw hA
+  exact ⟨p,q,j,pp,gcd,strip,extra⟩
 
 end Littlewood.Diagrams

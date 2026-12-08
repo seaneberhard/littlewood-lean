@@ -81,7 +81,7 @@ gives a triangular endpoint matrix. Scaling clears its square-root denominators.
 theorem interior_lower {n i j : ℕ} (ip : 0 < i) (jp : 0 < j) (il : i<n) (jl : j<n) (ne : i ≠ j)
     (c w : ℂ) (wu : ‖w‖=1) {s : ℝ} (sp : 0<s) :
     let b := s^2+‖c‖^2
-    b+s+s^2/(2*b) ≤ squareMean n i j c w s := by
+    b+s+s^2/(2*b) < squareMean n i j c w s := by
   intro b
   have bp : 0<b := by dsimp [b]; positivity
   let k := min i j
@@ -124,12 +124,13 @@ theorem interior_lower {n i j : ℕ} (ip : 0 < i) (jp : 0 < j) (il : i<n) (jl : 
   have gm : geometricMean torusHaar (polynomialSquare A+polynomialSquare B)=b*squareMean n i j c w s := by
     have eq : polynomialSquare A+polynomialSquare B=fun x => b*((polynomialSquare (numerator n i j c w)+polynomialSquare (C (s:ℂ)*(1-X^n))) x) := funext fiber
     rw [eq,geometricMean_scale bp.le]; rfl
-  have lo := reflected_trace_bound A B ad bd.le
-  dsimp only at lo
-  rw [a0,an,coeff_eq_zero_of_natDegree_lt bd,gm] at lo
+  have strict := reflected_trace_strict A B ad bd.le
+  dsimp only at strict
+  rw [a0,an,coeff_eq_zero_of_natDegree_lt bd,gm] at strict
   have bn : ‖(b:ℂ)‖=b := by rw [Complex.norm_real,Real.norm_eq_abs,abs_of_pos bp]
-  simp only [map_zero,map_neg,neg_neg,mul_zero,zero_add,Complex.conj_ofReal,norm_zero,norm_mul,Complex.norm_conj,b0,bn] at lo
-  apply (le_of_mul_le_mul_left _ bp)
+  simp only [map_zero,map_neg,neg_neg,mul_zero,zero_add,Complex.conj_ofReal,norm_zero,norm_mul,Complex.norm_conj,b0,bn] at strict
+  have lo := strict (by nlinarith only [sq_pos_of_pos sp])
+  apply (mul_lt_mul_iff_right₀ bp).mp
   field_simp [bp.ne'] at lo ⊢
   linarith only [lo]
 

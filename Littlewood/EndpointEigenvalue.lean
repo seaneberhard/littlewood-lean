@@ -100,4 +100,24 @@ theorem reflected_trace_bound {n : ℕ} (p q : ℂ[X]) (hp : p.natDegree ≤ n) 
   have sq : (2*‖g‖)^2 ≤ (A+B)^2-4*‖a*d-b*c‖^2 := by linarith only [sq_nonneg (A-B),det]
   linarith only [le_sqrt_of_sq_le sq]
 
+/-- Unequal diagonal entries give strict gain in the trace estimate. -/
+theorem reflected_trace_strict {n : ℕ} (p q : ℂ[X]) (hp : p.natDegree ≤ n) (hq : q.natDegree ≤ n) :
+    let a := p.eval 0
+    let b := conj (q.coeff n)
+    let c := q.eval 0
+    let d := -conj (p.coeff n)
+    ‖a‖^2+‖c‖^2 ≠ ‖b‖^2+‖d‖^2 →
+    ((‖a‖^2+‖c‖^2)+(‖b‖^2+‖d‖^2))/2 + ‖conj a*b+conj c*d‖ <
+      geometricMean torusHaar (polynomialSquare p+polynomialSquare q) := by
+  intro a b c d ne
+  let A := ‖a‖^2+‖c‖^2
+  let B := ‖b‖^2+‖d‖^2
+  let g := conj a*b+conj c*d
+  have det : A*B-‖g‖^2=‖a*d-b*c‖^2 := gram_determinant ..
+  apply lt_of_lt_of_le _ (reflected_root_bound p q hp hq)
+  change (A+B)/2+‖g‖ < (A+B+√((A+B)^2-4*‖a*d-b*c‖^2))/2
+  have sq : (2*‖g‖)^2 < (A+B)^2-4*‖a*d-b*c‖^2 := by
+    linarith only [sq_pos_of_ne_zero (sub_ne_zero.mpr (show A ≠ B from ne)),det]
+  linarith only [lt_sqrt_of_sq_lt sq]
+
 end Littlewood

@@ -25,15 +25,13 @@ private theorem add_mean {f g : Torus → ℝ} (fc : Continuous f) (gc : Continu
   circle_geometricMean_add_le fc.measurable gc.measurable (.of_forall fp) (.of_forall gp)
     (good (fc.add gc) sp) (.of_forall fun _ => le_rfl)
 
-private theorem lift {G : Diagram} (P : StripPresentation G) {s : ℝ} (sp : 0<s)
-    {f g : Torus → ℝ} (fc : Continuous f) (gc : Continuous g) (fp : ∀ v,0 ≤ f v) (gp : ∀ v,0 ≤ g v)
-    (floor : ∀ v,f v+g v ≤ squareMean P.n P.i P.j (rowSum P.rows v) (fourier 1 v) s) :
-    geometricMean torusHaar f+geometricMean torusHaar g ≤ G.regularizedMahler (s^2) := by
+private theorem chart_fibres {G : Diagram} (P : StripPresentation G) {s : ℝ} (sp : 0<s) :
+    ∃ H : Torus → ℝ, finiteLog torusHaar H ∧ geometricMean torusHaar H=G.regularizedMahler (s^2) ∧
+      ∀ᵐ v ∂torusHaar, squareMean P.n P.i P.j (rowSum P.rows v) (fourier 1 v) s=H v := by
   let φ := edgeCoords (P.n:ℤ) P.q 0 1
   have np : 0<(P.n:ℤ) := by exact_mod_cast P.pos
   obtain ⟨_,fg,mean,fibres⟩ := G.disintegrate_chart φ (chart_preserves _ _ np) (sq_nonneg s)
-  rw [← mean]
-  apply circle_geometricMean_add_le fc.measurable gc.measurable (.of_forall fp) (.of_forall gp) fg
+  refine ⟨_,fg,mean,?_⟩
   let W : ℂ[X] := 1-X^P.n
   have den : EndpointDenominator (P.n+1) W := by
     simpa only [W,C_1,one_mul] using EndpointDenominator.binomial (n := P.n+1) 1 (by simp) P.n P.pos (by omega)
@@ -48,17 +46,41 @@ private theorem lift {G : Diagram} (P : StripPresentation G) {s : ℝ} (sp : 0<s
     rw [P.eval v x hx,norm_div,norm_mul,norm_character,one_mul]
     simp only [quotientValue,U,W,eval_sub,eval_one,eval_pow,eval_X,← character_nat,norm_div]
   rw [geometricMean_congr clean,clear_denominator den U]
-  apply (floor v).trans_eq
   apply geometricMean_congr; apply ae_of_all; intro x
   change polynomialSquare U x+polynomialSquare (C (s:ℂ)*W) x=s^2*polynomialSquare W x+polynomialSquare U x
   simp only [polynomialSquare,eval_mul,eval_C,norm_mul,Complex.norm_real,Real.norm_eq_abs,abs_of_pos sp,mul_pow,add_comm]
+
+private theorem lift {G : Diagram} (P : StripPresentation G) {s : ℝ} (sp : 0<s)
+    {f g : Torus → ℝ} (fc : Continuous f) (gc : Continuous g) (fp : ∀ v,0 ≤ f v) (gp : ∀ v,0 ≤ g v)
+    (floor : ∀ v,f v+g v ≤ squareMean P.n P.i P.j (rowSum P.rows v) (fourier 1 v) s) :
+    geometricMean torusHaar f+geometricMean torusHaar g ≤ G.regularizedMahler (s^2) := by
+  obtain ⟨H,fg,mean,fibres⟩ := chart_fibres P sp
+  rw [← mean]
+  exact circle_geometricMean_add_le fc.measurable gc.measurable (.of_forall fp) (.of_forall gp) fg
+    (fibres.mono fun v eq => (floor v).trans_eq eq)
+
+private theorem lift_strict {G : Diagram} (P : StripPresentation G) {s : ℝ} (sp : 0<s)
+    {f g : Torus → ℝ} (fc : Continuous f) (gc : Continuous g) (fp : ∀ v,0 < f v) (gp : ∀ v,0 ≤ g v)
+    (floor : ∀ v,f v+g v < squareMean P.n P.i P.j (rowSum P.rows v) (fourier 1 v) s) :
+    geometricMean torusHaar f+geometricMean torusHaar g < G.regularizedMahler (s^2) := by
+  obtain ⟨H,hg,mean,fibres⟩ := chart_fibres P sp
+  have pos v := add_pos_of_pos_of_nonneg (fp v) (gp v)
+  have sum : finiteLog torusHaar (fun v => f v+g v) := good (fc.add gc) pos
+  apply lt_of_le_of_lt (add_mean fc gc (fun v => (fp v).le) gp pos)
+  rw [← mean,geometricMean,if_pos sum,geometricMean,if_pos hg,exp_lt_exp]
+  have strict := fibres.mono fun v eq => log_lt_log (pos v) ((floor v).trans_eq eq)
+  have le := strict.mono fun _ h => h.le
+  apply lt_of_le_of_ne (integral_mono_ae sum.2 hg.2 le)
+  intro eq
+  obtain ⟨v,lt,ev⟩ := (strict.and ((integral_eq_iff_of_ae_le sum.2 hg.2 le).mp eq)).exists
+  exact lt.ne ev
 
 private def ind (i k : ℕ) : ℤ := if i=k then 1 else 0
 
 private theorem coeff_eq (i j k : ℕ) (w : ℂ) : rayCoeff i j k w=(ind i k:ℂ)-(ind j k:ℂ)*w := by
   by_cases a : i=k <;> by_cases b : j=k <;> simp [rayCoeff,ind,a,b]
 
-private theorem boundary_mean {G : Diagram} (P : StripPresentation G)
+theorem boundary_mean {G : Diagram} (P : StripPresentation G)
     (border : P.i=0 ∨ P.i=P.n ∨ P.j=0 ∨ P.j=P.n) {s : ℝ} (sp : 0<s) :
     1+(s+1/2)^2 ≤ G.regularizedMahler (s^2) := by
   let a := ind P.i 0+ind P.i P.n
@@ -100,7 +122,7 @@ private theorem boundary_mean {G : Diagram} (P : StripPresentation G)
 
 private theorem interior_mean {G : Diagram} (P : StripPresentation G)
     (ip : 0<P.i) (jp : 0<P.j) (il : P.i<P.n) (jl : P.j<P.n) {s : ℝ} (sp : 0<s) :
-    1+s^2+s+s^2/(2*(1+s^2)) ≤ G.regularizedMahler (s^2) := by
+    1+s^2+s+s^2/(2*(1+s^2)) < G.regularizedMahler (s^2) := by
   have ne : P.i ≠ P.j := fun e => by have n := P.coincident e; omega
   let t := s^2
   let D (v : Torus) := t+‖rowSum P.rows v‖^2
@@ -119,27 +141,44 @@ private theorem interior_mean {G : Diagram} (P : StripPresentation G)
   have first := add_mean dc (g := fun _ : Torus => s) continuous_const (fun v => (dp v).le) (fun _ => sp.le) (fun v => add_pos (dp v) sp)
   rw [geometricMean_const s sp.le] at first
   have ratio := ratio_circle_mean dc dp (div_pos tp (by norm_num : (0:ℝ)<2))
-  have lo := lift P sp (dc.add continuous_const) (continuous_const.div dc (fun v => (dp v).ne'))
-    (fun v => (add_pos (dp v) sp).le) (fun v => div_nonneg (by positivity : 0 ≤ t/2) (dp v).le)
+  have lo := lift_strict P sp (dc.add continuous_const) (continuous_const.div dc (fun v => (dp v).ne'))
+    (fun v => add_pos (dp v) sp) (fun v => div_nonneg (by positivity : 0 ≤ t/2) (dp v).le)
     (fun v => by
       have h := interior_lower ip jp il jl ne (rowSum P.rows v) (fourier 1 v) (norm_character 1 v) sp
-      change D v+s+(t/2)/D v ≤ _; simpa only [D,t,div_div] using h)
-  change _+geometricMean torusHaar (fun v => (t/2)/D v) ≤ _ at lo
+      change D v+s+(t/2)/D v < _; simpa only [D,t,div_div] using h)
+  change _+geometricMean torusHaar (fun v => (t/2)/D v) < _ at lo
   rw [ratio] at lo
   have inc : 1+t+t/(2*(1+t)) ≤ b+t/(2*b) := by
     have nn : 0 ≤ 2*b*(1+t)-t := by nlinarith only [mb,tp.le,mul_nonneg bp.le tp.le]
     have h := mul_nonneg (sub_nonneg.mpr mb) nn
     field_simp; linarith only [h]
-  change b+s ≤ _ at first; change _+t/2/b ≤ _ at lo
+  change b+s ≤ _ at first; change _+t/2/b < _ at lo
   rw [div_div] at lo
-  change (geometricMean torusHaar (fun v => D v+s))+t/(2*b) ≤ G.regularizedMahler (s^2) at lo
-  change 1+t+s+t/(2*(1+t)) ≤ _; linarith only [inc,lo,first]
+  change (geometricMean torusHaar (fun v => D v+s))+t/(2*b) < G.regularizedMahler (s^2) at lo
+  change 1+t+s+t/(2*(1+t)) < _; linarith only [inc,lo,first]
+
+/-- Interior ray terms force two distinct extra rows in the supporting strip. -/
+theorem multi_mean {G : Diagram} (P : StripPresentation G)
+    (ip : 0<P.i) (jp : 0<P.j) (il : P.i<P.n) (jl : P.j<P.n) (many : 1<P.rows.card) {s : ℝ} (sp : 0<s) :
+    1+2*s+s^2/2 ≤ G.regularizedMahler (s^2) := by
+  let D (v : Torus) := s^2+‖rowSum P.rows v‖^2
+  have dc : Continuous D := continuous_const.add ((row_continuous _).norm.pow 2)
+  have dp (v : Torus) : 0<D v := add_pos_of_pos_of_nonneg (sq_pos_of_pos sp) (sq_nonneg _)
+  have ne : P.i ≠ P.j := fun e => by have := P.coincident e; omega
+  have lo := lift P sp dc (g := fun _ => s) continuous_const (fun v => (dp v).le) (fun _ => sp.le)
+    (fun v => by
+      have h := interior_lower ip jp il jl ne (rowSum P.rows v) (fourier 1 v) (norm_character 1 v) sp
+      change D v+s+s^2/(2*D v) < _ at h
+      exact (le_add_of_nonneg_right (div_nonneg (sq_nonneg _) (mul_nonneg (by norm_num) (dp v).le))).trans h.le)
+  rw [geometricMean_const s sp.le] at lo
+  have row : 1+s+s^2/2 ≤ geometricMean torusHaar D := row_two _ many sp
+  linarith only [row,lo]
 
 end Strip
 
 /-- The two scales required from Lemma 4.16 for the remaining diagrams. -/
 theorem Diagram.nonwide_auxiliary_scales (G : Diagram) (nw : ¬G.Wide) (ni : ¬G.IsInterval) :
-    1.85 ≤ G.regularizedMahler (1/4) ∧ 3.2 ≤ G.regularizedMahler 1 := by
+    1.85 < G.regularizedMahler (1/4) ∧ 3.2 < G.regularizedMahler 1 := by
   obtain ⟨P⟩ := G.strip_presentation nw ni
   by_cases border : P.i=0 ∨ P.i=P.n ∨ P.j=0 ∨ P.j=P.n
   · have a := Strip.boundary_mean P border (by norm_num : (0:ℝ)<1/2)

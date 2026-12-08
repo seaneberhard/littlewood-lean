@@ -28,7 +28,7 @@ theorem chart_preserves (n q : ℤ) (np : 0<n) :
     funext i; cases i <;> simp [edgeCoords,hx]
   · simp
 
-private theorem with_extra (G : Diagram) {a b : ℤ}
+theorem with_extra (G : Diagram) {a b : ℤ}
     (ha : ∀ k, G.α.coeff k=true ↔ a ≤ k) (hb : ∀ k,G.β.coeff k=true ↔ b ≤ k)
     (x : UnitAddTorus Bool) (regular : 1-fourier 1 (x false) ≠ 0) :
     G.eval x=(fourier a (x false)-fourier b (x false)*fourier 1 (x true))/(1-fourier 1 (x false))+
@@ -66,6 +66,7 @@ structure StripPresentation (G : Diagram) where
   rows : Finset ℤ
   nonempty : rows.Nonempty
   off : ∀ m ∈ rows,m ≠ 0 ∧ m ≠ 1
+  contact : (i=0 ∨ i=n ∨ j=0 ∨ j=n) ∨ 1<rows.card
   eval : ∀ v x : Torus,1-fourier (n:ℤ) x ≠ 0 →
     G.eval (edgeCoords (n:ℤ) q 0 1 (v,x))=fourier shift x*
       (Strip.numerator n i j (Strip.rowSum rows v) (fourier 1 v)).eval (fourier 1 x)/(1-fourier (n:ℤ) x)
@@ -75,7 +76,7 @@ theorem Diagram.strip_presentation (G : Diagram) (nw : ¬G.Wide) (ni : ¬G.IsInt
   have sr : G.SimpleRays := by by_contra ns; exact nw (G.wide_of_not_simple ns)
   have ex : G.extra.Nonempty := nonempty_iff_ne_empty.mpr fun h => ni ⟨sr,h⟩
   obtain ⟨A,hA⟩ := ex
-  obtain ⟨p,q,l,pp,gcd,strip,extra⟩ := G.nonwide_strip nw hA
+  obtain ⟨p,q,l,pp,gcd,strip,extra,C,cjump,distinct,hit⟩ := G.nonwide_strip_contact nw hA
   obtain ⟨⟨a,ha⟩,⟨b,hb⟩⟩ := sr
   have jump (r : Ray) (c : ℤ) (ray : ∀ k,r.coeff k=true ↔ c ≤ k) : r.rowValue c ≠ r.rowValue (c-1) := by
     have old : r.coeff (c-1) ≠ true := fun h => by have := (ray _).mp h; omega
@@ -95,7 +96,28 @@ theorem Diagram.strip_presentation (G : Diagram) (nw : ¬G.Wide) (ni : ¬G.IsInt
     have u := Int.le_of_dvd (by norm_num : (0:ℤ)<1) one
     omega
   let rows := G.extra.image Prod.snd
-  refine ⟨⟨p.toNat,i,j,by omega,by omega,by omega,cop,q,l,rows,⟨A.2,mem_image.mpr ⟨A,hA,rfl⟩⟩,?_,?_⟩⟩
+  have unique (r : Ray) (c k : ℤ) (ray : ∀ d,r.coeff d=true ↔ c ≤ d) (h : r.rowValue k ≠ r.rowValue (k-1)) : k=c := by
+    by_contra ne
+    by_cases ck : c ≤ k
+    · simp [Ray.rowValue,(ray k).mpr ck,(ray (k-1)).mpr (by omega)] at h
+    · have x := mt (ray k).mp ck
+      have y := mt (ray (k-1)).mp (by omega)
+      simp [Ray.rowValue,x,y] at h
+  have changed := (G.mem_jumps C.1 C.2).mp cjump
+  have contact : (i=0 ∨ i=p.toNat ∨ j=0 ∨ j=p.toNat) ∨ 1<rows.card := by
+    by_cases c0 : C.2=0
+    · have k := unique G.α a C.1 ha (by simpa [Diagram.rowValue,c0] using changed)
+      simp only [level,c0,k,mul_zero,add_zero] at hit; left; omega
+    by_cases c1 : C.2=1
+    · have k := unique G.β b C.1 hb (by simpa [Diagram.rowValue,c1] using changed)
+      simp only [level,c1,k,mul_one] at hit; left; omega
+    right
+    have memC : C.2 ∈ rows := by
+      by_contra h
+      have no (k : ℤ) : (k,C.2) ∉ G.extra := fun m => h (mem_image.mpr ⟨_,m,rfl⟩)
+      simp [Diagram.rowValue,c0,c1,no] at changed
+    exact one_lt_card.mpr ⟨C.2,memC,A.2,mem_image.mpr ⟨A,hA,rfl⟩,distinct⟩
+  refine ⟨⟨p.toNat,i,j,by omega,by omega,by omega,cop,q,l,rows,⟨A.2,mem_image.mpr ⟨A,hA,rfl⟩⟩,?_,contact,?_⟩⟩
   · intro m hm; obtain ⟨B,hB,rfl⟩ := mem_image.mp hm; exact G.off_rays _ hB
   · intro v x reg
     let z := edgeCoords p q 0 1 (v,x)

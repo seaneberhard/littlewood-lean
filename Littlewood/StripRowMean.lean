@@ -75,4 +75,46 @@ theorem row_mean (S : Finset ℤ) (ne : S.Nonempty) (off : ∀ m ∈ S,m ≠ 0 �
   rw [show f=(fun v => F v^2) from funext fn,geometricMean_square (.of_forall fun _ => norm_nonneg _)]
   nlinarith only [ge,sq_nonneg (geometricMean torusHaar F-1)]
 
+/-- When two extra rows are present, both extremal coefficients are one.
+The endpoint matrix then gains a term linear in the regularization scale. -/
+theorem row_two (S : Finset ℤ) (many : 1<S.card) {s : ℝ} (sp : 0<s) :
+    1+s+s^2/2 ≤ geometricMean torusHaar (fun v => s^2+‖rowSum S v‖^2) := by
+  obtain ⟨a,ha,b,hb,ne⟩ := one_lt_card.mp many
+  have sn : S.Nonempty := ⟨a,ha⟩
+  let l := S.min' sn
+  let h := S.max' sn
+  let k (m : ℤ) := (m-l).toNat
+  let n := k h
+  have ic (m : ℤ) (hm : m ∈ S) : (k m:ℤ)=m-l := Int.toNat_of_nonneg (sub_nonneg.mpr (S.min'_le _ hm))
+  have np : 0<n := by
+    have l1 := S.min'_le _ ha; have l2 := S.min'_le _ hb; have h1 := S.le_max' _ ha; have h2 := S.le_max' _ hb
+    dsimp only [n,k,h,l]; omega
+  let P : ℂ[X] := ∑ m ∈ S,X^(k m)
+  have coeff (m : ℤ) (hm : m ∈ S) : P.coeff (k m)=1 := by
+    dsimp only [P]; rw [finsetSum_coeff,sum_eq_single m,coeff_X_pow]; simp
+    · intro j hj diff
+      have kn : k j ≠ k m := fun e => by have := ic j hj; have := ic m hm; omega
+      simp [coeff_X_pow,kn,Ne.symm kn]
+    · simp [hm]
+  have pn := coeff h (max'_mem ..)
+  have p0 : P.eval 0=1 := by have z := coeff l (min'_mem ..); simpa [k,coeff_zero_eq_eval_zero] using z
+  have deg : P.natDegree ≤ n := by
+    apply natDegree_sum_le_of_forall_le; intro m hm
+    simpa only [natDegree_X_pow] using (show k m ≤ n by have := S.le_max' _ hm; dsimp only [n,k,h]; omega)
+  have signal (v : Torus) : fourier l v*P.eval (fourier 1 v)=rowSum S v := by
+    dsimp only [P,rowSum]; rw [eval_finsetSum,mul_sum]; apply sum_congr rfl; intro m hm
+    rw [eval_pow,eval_X,← character_nat,← fourier_add,ic m hm]; congr 2; omega
+  have qn : (C (s:ℂ)).coeff n=0 := by simp [coeff_C,np.ne',Ne.symm np.ne']
+  have rs : ‖(s:ℂ)‖=s := by rw [Complex.norm_real,Real.norm_eq_abs,abs_of_pos sp]
+  have gain := reflected_trace_bound P (C (s:ℂ)) deg (by simp)
+  dsimp only at gain
+  change P.coeff n=1 at pn
+  rw [p0,pn,eval_C,qn] at gain
+  simp only [map_one,map_zero,Complex.conj_ofReal,norm_zero,norm_one,norm_neg,mul_zero,zero_add,
+    mul_neg,mul_one,neg_neg,rs] at gain
+  have eq : polynomialSquare P+polynomialSquare (C (s:ℂ))=(fun v => s^2+‖rowSum S v‖^2) := by
+    funext v; change ‖P.eval (fourier 1 v)‖^2+‖(C (s:ℂ)).eval (fourier 1 v)‖^2=_
+    rw [← signal v,norm_mul,norm_character,one_mul,eval_C,rs,add_comm]
+  rw [eq] at gain; linarith only [gain]
+
 end Littlewood.Diagrams.Strip

@@ -40,11 +40,10 @@ theorem exactGap_of_simple_rays (simple : Diagrams.SimpleRayBounds) : ExactGap :
   exactGap_of_model_estimates simple Diagrams.equalChordLowEstimate_proved
     Diagrams.auxiliaryScaleBounds_proved
 
-/-- Theorem 4.1 with the outstanding estimates confined to nonwide
-noninterval diagrams. Pointwise strict positivity suffices here. -/
-theorem exactGap_of_nonwide_estimates
-    (tail : ∀ G : Diagrams.Diagram, ¬G.Wide → ¬G.IsInterval → -(1/14) ≤ G.tail)
-    (positive : ∀ G : Diagrams.Diagram, ¬G.Wide → ¬G.IsInterval → G.sqMahler < 7/4 → 0 < G.energy) : ExactGap :=
-  exactGap_of_positive_diagrams (Diagrams.positive_of_nonwide_estimates tail positive)
+/-- It suffices to prove the tail bound of Lemma 4.11 on nonwide noninterval diagrams. -/
+theorem exactGap_of_nonwide_tail
+    (tail : ∀ G : Diagrams.Diagram, ¬G.Wide → ¬G.IsInterval → -(1/14) ≤ G.tail) : ExactGap :=
+  exactGap_of_positive_diagrams fun G ni => (by positivity : (0:ℝ)<31/(42000*Real.pi)).trans_le
+    (Diagrams.uniform_gap_of_nonwide_tail tail G ni)
 
 end Littlewood

@@ -244,8 +244,8 @@ run_cmd do
 #print axioms Littlewood.exactGap_of_simple_rays
 
 #print axioms Littlewood.Diagrams.dyadic_induction_nonwide
-#check Littlewood.exactGap_of_nonwide_estimates
-#print axioms Littlewood.exactGap_of_nonwide_estimates
+#check Littlewood.exactGap_of_nonwide_tail
+#print axioms Littlewood.exactGap_of_nonwide_tail
 
 #print axioms Littlewood.Diagrams.Diagram.nonwide_strip
 #print axioms Littlewood.Diagrams.Diagram.strip_presentation
@@ -253,3 +253,9 @@ run_cmd do
 #print axioms Littlewood.Diagrams.auxiliaryScaleBounds_proved
 #print axioms Littlewood.Diagrams.Diagram.wide_band_margin
 #print axioms Littlewood.Diagrams.wideBisectionBound_proved
+#print axioms Littlewood.Diagrams.Diagram.single_scale_bounds
+#print axioms Littlewood.Diagrams.SimpleRay.chord_weighted_excess
+#print axioms Littlewood.Diagrams.Diagram.simple_ray_energy
+#print axioms Littlewood.Diagrams.Diagram.nonwide_low_bound
+#print axioms Littlewood.Diagrams.Diagram.noninterval_low_bound
+#print axioms Littlewood.Diagrams.uniform_gap_of_nonwide_tail

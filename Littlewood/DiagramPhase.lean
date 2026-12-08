@@ -90,7 +90,7 @@ theorem chord_moment (k : ℤ) :
   rw [show 1-4*(k:ℝ)^2 = -(2*(k:ℝ)+1)*(2*((k:ℝ)-1)+1) by ring]
   field_simp [pi_ne_zero,a,b] <;> ring
 
-private theorem normPhase_div (a b : ℂ) : normPhase (a/b)=normPhase a*conj (normPhase b) := by
+theorem normPhase_div (a b : ℂ) : normPhase (a/b)=normPhase a*conj (normPhase b) := by
   by_cases hb : b=0
   · simp [hb,normPhase]
   by_cases ha : a=0

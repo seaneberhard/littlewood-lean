@@ -48,14 +48,14 @@ private theorem poly_le_arsinh {x : ℝ} (hx : x ∈ Icc (0:ℝ) 1) : poly x ≤
 
 private theorem interval_sample (large : Bool) :
     let s : ℝ := if large then 1 else 1/2
-    (if large then (3.2:ℝ) else 1.85) ≤ exp (intervalLayer s⁻¹) := by
+    (if large then (3.2:ℝ) else 1.85) < exp (intervalLayer s⁻¹) := by
   intro s
   let c : ℝ := if large then 1.1633 else 0.6179
   have sp : s ∈ Ioc (0:ℝ) 1 := by cases large <;> norm_num [s]
   have cp : 0 ≤ c := by cases large <;> norm_num [c]
-  have num : (if large then (3.2:ℝ) else 1.85) ≤ ∑ j ∈ Finset.range 10,c^j/j.factorial := by
+  have num : (if large then (3.2:ℝ) else 1.85) < ∑ j ∈ Finset.range 10,c^j/j.factorial := by
     cases large <;> norm_num [c,Finset.sum_range_succ,Nat.factorial]
-  apply (num.trans (sum_le_exp_of_nonneg cp 10)).trans
+  apply (num.trans_le (sum_le_exp_of_nonneg cp 10)).trans_le
   apply exp_le_exp.mpr
   rw [(intervalLayer_formula (inv_pos.mpr sp.1)).2]
   have eq (v : Torus) : ‖1-fourier 1 v‖/s⁻¹/2=s*EqualChord.halfChord v := by dsimp [EqualChord.halfChord]; rw [div_inv_eq_mul]; ring
@@ -98,13 +98,13 @@ private theorem interval_measure (G : Diagram) (h : G.IsInterval) {s : ℝ} (sp 
 end IntervalScale
 
 theorem Diagram.interval_auxiliary_scales (G : Diagram) (h : G.IsInterval) :
-    1.85 ≤ G.regularizedMahler (1/4) ∧ 3.2 ≤ G.regularizedMahler 1 := by
+    1.85 < G.regularizedMahler (1/4) ∧ 3.2 < G.regularizedMahler 1 := by
   have a := IntervalScale.interval_measure G h (by norm_num : (0:ℝ)<1/2)
   have b := IntervalScale.interval_measure G h zero_lt_one
   norm_num only [show ((1/2:ℝ)^2)=1/4 by norm_num] at a
   rw [one_pow] at b
-  have lo : 1.85 ≤ exp (intervalLayer 2) := by simpa using IntervalScale.interval_sample false
-  have hi : 3.2 ≤ exp (intervalLayer 1) := by simpa using IntervalScale.interval_sample true
+  have lo : 1.85 < exp (intervalLayer 2) := by simpa using IntervalScale.interval_sample false
+  have hi : 3.2 < exp (intervalLayer 1) := by simpa using IntervalScale.interval_sample true
   exact ⟨lo.trans_eq a.symm,hi.trans_eq (by simpa using b.symm)⟩
 
 end Littlewood.Diagrams
