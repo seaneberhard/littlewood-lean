@@ -79,14 +79,14 @@ theorem Diagram.regularizedMahler_tendsto (G : Diagram) :
 private def fibreMean (G : Diagram) (p q r s : ℤ) (T : ℝ) (v : Torus) : ℝ :=
   exp (∫ x,log (T+‖G.eval (edgeCoords p q r s (v,x))‖^2) ∂torusHaar)
 
-private theorem Diagram.disintegrate (G : Diagram) {p q r s : ℤ} (det : p*s-q*r=1) {T : ℝ} (ht : 0 ≤ T) :
-    let H := fibreMean G p q r s T
+theorem Diagram.disintegrate_chart (G : Diagram) (φ : Torus × Torus → UnitAddTorus Bool)
+    (mp : MeasurePreserving φ (torusHaar.prod torusHaar) (productHaar Bool)) {T : ℝ} (ht : 0 ≤ T) :
+    let H (v : Torus) := exp (∫ x : Torus,log (T+‖G.eval (φ (v,x))‖^2) ∂torusHaar)
     Measurable H ∧ finiteLog torusHaar H ∧ geometricMean torusHaar H=G.regularizedMahler T ∧
-      ∀ᵐ v ∂torusHaar, geometricMean torusHaar (fun x => T+‖G.eval (edgeCoords p q r s (v,x))‖^2)=H v := by
+      ∀ᵐ v ∂torusHaar, geometricMean torusHaar (fun x => T+‖G.eval (φ (v,x))‖^2)=H v := by
   intro H
   let f (z : UnitAddTorus Bool) := T+‖G.eval z‖^2
-  let F (z : Torus×Torus) := log (f (edgeCoords p q r s z))
-  have mp := edgeCoords_preserves det
+  let F (z : Torus×Torus) := log (f (φ z))
   have m : Measurable F := measurable_log.comp (measurable_const.add ((G.eval_measurable.comp mp.measurable).norm.pow_const 2))
   have good : finiteLog (productHaar Bool) f := G.signal_finiteLog ht
   have joint : Integrable F (torusHaar.prod torusHaar) := (mp.integrable_comp good.2.aestronglyMeasurable).mpr good.2
@@ -101,7 +101,12 @@ private theorem Diagram.disintegrate (G : Diagram) {p q r s : ℤ} (det : p*s-q*
   · have pos := Measure.ae_ae_of_ae_prod (mp.quasiMeasurePreserving.ae good.1)
     filter_upwards [joint.prod_right_ae,pos] with v it nz
     rw [geometricMean,if_pos (show finiteLog torusHaar _ from ⟨nz,it⟩)]
-    rfl
+
+private theorem Diagram.disintegrate (G : Diagram) {p q r s : ℤ} (det : p*s-q*r=1) {T : ℝ} (ht : 0 ≤ T) :
+    let H := fibreMean G p q r s T
+    Measurable H ∧ finiteLog torusHaar H ∧ geometricMean torusHaar H=G.regularizedMahler T ∧
+      ∀ᵐ v ∂torusHaar, geometricMean torusHaar (fun x => T+‖G.eval (edgeCoords p q r s (v,x))‖^2)=H v :=
+  G.disintegrate_chart _ (edgeCoords_preserves det) ht
 
 /-- Superadditivity with an integrable logarithmic upper bound. The two lower
 signals may vanish on sets of positive measure. -/

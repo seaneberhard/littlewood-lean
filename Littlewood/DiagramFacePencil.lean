@@ -77,7 +77,7 @@ private theorem top_le_mean {p : ℂ[X]} {k : ℕ} (deg : p.natDegree ≤ k) :
   · rw [← e,coeff_natDegree]; exact (le_max_left ..).trans (extreme_coefficients_le_mahler p nz)
   · rw [coeff_eq_zero_of_natDegree_lt e,norm_zero]; exact (exp_pos _).le
 
-private theorem unit_pencil (a b : ℤ) (unit : a=1 ∨ a= -1 ∨ b=1 ∨ b= -1) :
+theorem unit_pencil (a b : ℤ) (unit : a=1 ∨ a= -1 ∨ b=1 ∨ b= -1) :
     let f := fun y : Torus => ‖(a:ℂ)+b*fourier 1 y‖^2
     finiteLog torusHaar f ∧ 1 ≤ geometricMean torusHaar f := by
   intro f

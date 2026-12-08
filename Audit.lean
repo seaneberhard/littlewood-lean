@@ -234,3 +234,22 @@ run_cmd do
 #print axioms Littlewood.Diagrams.Diagram.wide_band_of_auxiliary
 #check Littlewood.exactGap_of_model_estimates
 #print axioms Littlewood.exactGap_of_model_estimates
+
+#print axioms Littlewood.Diagrams.equalChordLowEstimate_proved
+#print axioms Littlewood.Diagrams.Diagram.wide_low_bound
+#print axioms Littlewood.Diagrams.wideLowBound_proved
+#print axioms Littlewood.Diagrams.Diagram.wide_auxiliary_scales
+#print axioms Littlewood.Diagrams.Diagram.interval_auxiliary_scales
+#check Littlewood.exactGap_of_simple_rays
+#print axioms Littlewood.exactGap_of_simple_rays
+
+#print axioms Littlewood.Diagrams.dyadic_induction_nonwide
+#check Littlewood.exactGap_of_nonwide_estimates
+#print axioms Littlewood.exactGap_of_nonwide_estimates
+
+#print axioms Littlewood.Diagrams.Diagram.nonwide_strip
+#print axioms Littlewood.Diagrams.Diagram.strip_presentation
+#print axioms Littlewood.Diagrams.Diagram.nonwide_auxiliary_scales
+#print axioms Littlewood.Diagrams.auxiliaryScaleBounds_proved
+#print axioms Littlewood.Diagrams.Diagram.wide_band_margin
+#print axioms Littlewood.Diagrams.wideBisectionBound_proved

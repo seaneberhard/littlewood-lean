@@ -65,10 +65,10 @@ private theorem char_site (k m : ℤ) (x : UnitAddTorus Bool) :
     mFourier (exponent (k,m)) x=fourier k (x false)*fourier m (x true) := by
   simp [mFourier,Fintype.prod_bool,exponent,mul_comm]
 
-theorem Diagram.interval_evaluation (G : Diagram) (h : G.IsInterval) :
-    ∃ a b : ℤ,∀ x : UnitAddTorus Bool,1-fourier 1 (x false) ≠ 0 →
+theorem Diagram.interval_evaluation_of_sites (G : Diagram) (a b : ℤ)
+    (sites : ∀ k m : ℤ,(k,m) ∈ G.sites ↔ boundaryChange a b k m) :
+    ∀ x : UnitAddTorus Bool,1-fourier 1 (x false) ≠ 0 →
       G.eval x=(fourier a (x false)-fourier b (x false)*fourier 1 (x true))/(1-fourier 1 (x false)) := by
-  obtain ⟨a,b,sites⟩ := G.interval_sites h
   let row (d m : ℤ) := (strip d).image (fun k => (k,m))
   have mem (d k m j : ℤ) : (k,m) ∈ row d j ↔ k ∈ strip d ∧ m=j := by
     simp [row,mem_image,eq_comm]
@@ -78,7 +78,7 @@ theorem Diagram.interval_evaluation (G : Diagram) (h : G.IsInterval) :
     apply disjoint_left.mpr
     rintro ⟨k,m⟩ h₀ h₁
     have := ((mem ..).mp h₀).2; have := ((mem ..).mp h₁).2; omega
-  refine ⟨a,b,?_⟩; intro x hz
+  intro x hz
   let z := x false
   let w := fourier 1 (x true)
   let term (p : ℤ × ℤ) := (if insideCore p.1 p.2 then (-1:ℂ) else 1)*mFourier (exponent p) x
@@ -108,5 +108,11 @@ theorem Diagram.interval_evaluation (G : Diagram) (h : G.IsInterval) :
   change ((1-w)/(1-fourier 1 z)+_)*(1-fourier 1 z)=_
   rw [add_mul,div_mul_cancel₀ _ hz]
   linear_combination strip_telescopes a z - w * strip_telescopes b z
+
+theorem Diagram.interval_evaluation (G : Diagram) (h : G.IsInterval) :
+    ∃ a b : ℤ,∀ x : UnitAddTorus Bool,1-fourier 1 (x false) ≠ 0 →
+      G.eval x=(fourier a (x false)-fourier b (x false)*fourier 1 (x true))/(1-fourier 1 (x false)) := by
+  obtain ⟨a,b,sites⟩ := G.interval_sites h
+  exact ⟨a,b,G.interval_evaluation_of_sites a b sites⟩
 
 end Littlewood.Diagrams

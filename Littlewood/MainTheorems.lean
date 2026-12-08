@@ -4,8 +4,7 @@ public import Littlewood.GreenRuzsaProof
 public import Littlewood.InverseTheorem
 public import Littlewood.StrongAsymptotic
 public import Littlewood.GapFromDiagrams
-public import Littlewood.DiagramModelEstimates
-public import Littlewood.DiagramGapEstimates
+public import Littlewood.DiagramSimpleEstimates
 
 @[expose] public section
 
@@ -35,5 +34,17 @@ theorem exactGap_of_model_estimates (simple : Diagrams.SimpleRayBounds)
     (low : Diagrams.EqualChordLowEstimate) (aux : Diagrams.AuxiliaryScaleBounds) : ExactGap := by
   obtain ⟨c,pos,bound⟩ := Diagrams.uniform_gap_of_model_estimates simple low aux
   exact exactGap_of_positive_diagrams fun G h => pos.trans_le (bound G h)
+
+/-- Lemma 4.11 alone implies Theorem 4.1. -/
+theorem exactGap_of_simple_rays (simple : Diagrams.SimpleRayBounds) : ExactGap :=
+  exactGap_of_model_estimates simple Diagrams.equalChordLowEstimate_proved
+    Diagrams.auxiliaryScaleBounds_proved
+
+/-- Theorem 4.1 with the outstanding estimates confined to nonwide
+noninterval diagrams. Pointwise strict positivity suffices here. -/
+theorem exactGap_of_nonwide_estimates
+    (tail : ∀ G : Diagrams.Diagram, ¬G.Wide → ¬G.IsInterval → -(1/14) ≤ G.tail)
+    (positive : ∀ G : Diagrams.Diagram, ¬G.Wide → ¬G.IsInterval → G.sqMahler < 7/4 → 0 < G.energy) : ExactGap :=
+  exactGap_of_positive_diagrams (Diagrams.positive_of_nonwide_estimates tail positive)
 
 end Littlewood

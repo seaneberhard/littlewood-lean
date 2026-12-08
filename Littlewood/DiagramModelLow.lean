@@ -45,7 +45,7 @@ def equalChordLowIntegrand (t : ℝ) : ℝ :=
 /-- A single numerical inequality with no diagram parameters. -/
 def EqualChordLowEstimate : Prop := 1/14 < ∫ t in Ioc (0:ℝ) 1,equalChordLowIntegrand t
 
-private theorem equalChord_measurable : Measurable equalChordLowIntegrand := by
+theorem equalChord_measurable : Measurable equalChordLowIntegrand := by
   let B (t : ℝ) (v : Torus) := log (twoTerm (t^2) ‖1-fourier 1 v‖ ‖1-fourier 1 v‖)
   let D (t : ℝ) (v : Torus) := log (t^2/(t^2+(‖1-fourier 1 v‖+‖1-fourier 1 v‖)^2))
   have b : Measurable (Function.uncurry B) := by dsimp [Function.uncurry,B,twoTerm]; fun_prop
@@ -79,7 +79,7 @@ private theorem equalChord_at_pos {t : ℝ} (ht : 0<t) :
     intro v; dsimp [Y,twoTerm]
     linarith only [sq_nonneg (a v),sqrt_nonneg ((t^2+(a v+a v)^2)*(t^2+(a v-a v)^2))]
 
-private theorem equalChord_low_bound (G : Diagram)
+theorem equalChord_low_bound (G : Diagram)
     (bound : ∀ {T : ℝ}, 0<T → FaceModel.equalChords.signal T+FaceModel.equalChords.remainder T ≤ G.regularizedMahler T) :
     (∫ t in Ioc (0:ℝ) 1,equalChordLowIntegrand t) ≤ G.low := by
   let μ := volume.restrict (Ioc (0:ℝ) 1)

@@ -50,7 +50,7 @@ def Diagram.Wide (G : Diagram) : Prop :=
   (interior G.newtonPolygon).Nonempty ∧
     ∃ a b y : ℝ,1<b-a ∧ segment ℝ (a,y) (b,y) ⊆ G.newtonPolygon
 
-private theorem triangle_interior {S : Set (ℝ × ℝ)} {a b c y v : ℝ}
+theorem triangle_interior {S : Set (ℝ × ℝ)} {a b c y v : ℝ}
     (A : (a,y) ∈ S) (B : (b,y) ∈ S) (C : (c,v) ∈ S) (ab : a ≠ b) (yv : y ≠ v) :
     (interior (convexHull ℝ S)).Nonempty := by
   rw [interior_convexHull_nonempty_iff_affineSpan_eq_top]

@@ -50,7 +50,7 @@ private theorem EndpointDenominator.properties {n : ℕ} {W : ℂ[X]} (w : Endpo
 
 def quotientValue (V W : ℂ[X]) (x : Torus) := V.eval (fourier 1 x)/W.eval (fourier 1 x)
 
-private theorem clear_denominator {n : ℕ} {W : ℂ[X]} (w : EndpointDenominator n W) (p : ℂ[X]) (T : ℝ) :
+theorem clear_denominator {n : ℕ} {W : ℂ[X]} (w : EndpointDenominator n W) (p : ℂ[X]) (T : ℝ) :
     geometricMean torusHaar (fun x => T+‖quotientValue p W x‖^2)=
       geometricMean torusHaar (fun x => T*polynomialSquare W x+polynomialSquare p x) := by
   obtain ⟨_,_,good,one⟩ := w.properties
