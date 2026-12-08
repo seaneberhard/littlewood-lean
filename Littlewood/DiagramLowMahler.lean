@@ -44,7 +44,8 @@ theorem intervalLayer_reciprocal {t : ℝ} (ht : 0<t) :
   let f (x : UnitAddTorus Bool) := kernel ‖intervalModel (swapCoords x)‖ t⁻¹
   have ii := (intervalLayer_formula (inv_pos.mpr ht)).1
   have fi : Integrable f (productHaar Bool) := (swap_preserves.integrable_comp ii.aestronglyMeasurable).mpr ii
-  have fp : (∫ x,f x ∂productHaar Bool)=intervalLayer t⁻¹ := integral_pullback swap_preserves ii.aestronglyMeasurable
+  have fp : (∫ x,f x ∂productHaar Bool)=intervalLayer t⁻¹ :=
+    integral_pullback (g := fun x => kernel ‖intervalModel x‖ t⁻¹) swap_preserves ii.aestronglyMeasurable
   have eq : (fun x => kernel ‖intervalModel x‖ t) =ᵐ[productHaar Bool] fun x => f x+2*log ‖intervalModel x‖-2*log t := by
     filter_upwards [nz] with x hx; dsimp only [f,kernel]; rw [interval_swap,norm_inv]
     let r := ‖intervalModel x‖
@@ -54,8 +55,8 @@ theorem intervalLayer_reciprocal {t : ℝ} (ht : 0<t) :
     have b : 1+(r⁻¹/t⁻¹)^2=(r^2+t^2)/r^2 := by field_simp
     rw [a,b,log_div (by positivity) (by positivity),log_div (by positivity) (by positivity),log_pow,log_pow]; ring
   unfold intervalLayer at fp ⊢
-  rw [integral_congr_ae eq,integral_sub (f := fun x => f x+2*log ‖intervalModel x‖) (fi.add (hi.const_mul 2)) (integrable_const _),
-    integral_add fi (hi.const_mul 2),integral_const_mul,mean,integral_const,probReal_univ,one_smul,fp]; ring
+  rw [integral_congr_ae eq,integral_sub (f := fun x => f x+2*log ‖intervalModel x‖) (fi.fun_add (hi.const_mul 2)) (integrable_const _),
+    integral_add (f := f) (g := fun x => 2*log ‖intervalModel x‖) fi (hi.const_mul 2),integral_const_mul,mean,integral_const,probReal_univ,one_smul,fp]; ring
 
 theorem Diagram.low_mahler_bound (G : Diagram) :
     (2/3)*log G.sqMahler+(1/3)*log (G.sqMahler+1)-2/π ≤ G.low := by

@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.Analysis.SpecialFunctions.Sqrt
 public import Littlewood.QuadratureSlices
 public import Mathlib.Analysis.Calculus.ParametricIntegral
 
