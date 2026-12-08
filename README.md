@@ -1,24 +1,51 @@
 # Alsalem's inverse and strong Littlewood theorems in Lean
 
-This repository contains a partial Lean 4 formalization of Abdulaziz E. Alsalem’s *A Proof of the Inverse and Strong Littlewood Conjectures*. All theorem numbers refer to [arXiv:2612.03970v1](https://arxiv.org/html/2612.03970v1).
+This project contains a Lean verification of the proof by Abdulaziz E. Alsalem of the inverse and strong Littlewood conjectures. Everything in this repo apart from this paragraph was produced by AI.
 
-**Conjectures 1.1 and 1.2 are formalized in Lean 4.36.0.** `Littlewood.strongAsymptotic` proves the sharp asymptotic lower bound, and `Littlewood.inverseLittlewood` proves the inverse theorem. Both use a Lean proof of the prime-cyclic Green–Ruzsa input. The proof applies Gabriel Dahia’s formalization of Chang’s integer Freiman theorem to least representatives and reduces the resulting progression modulo the prime. [Main theorems](Littlewood/MainTheorems.lean) · [Prime-cyclic statement](Littlewood/PrimeGreenRuzsa.lean) · [Proof](Littlewood/GreenRuzsaProof.lean) · [Dahia’s theorem](https://github.com/gdahia/ChangFreimanRuzsa/blob/dfa8b875201637ab9718569c180468a8fabf9eae/ChangFreimanRuzsa/Explicit.lean#L185)
+----------------------
 
-**Theorem 4.1 and Corollary 4.2 are proved in Lean 4.36.0.** `Littlewood.exactGap : ExactGap` gives an absolute positive gap above the interval norm for every sufficiently large nonprogression. `Littlewood.exactMinimum` gives the minimum and its equality cases. Both statements have no unproved mathematical inputs. [Theorem statements](Littlewood/MainTheorems.lean#L49) · [Diagram proof](#the-diagram-gap) · [Other omissions and variants](#other-omissions-and-variants)
+**Both Littlewood conjectures, the uniform gap theorem and the classification of minimizers have unconditional proofs in Lean 4.36.0.** The numbering follows Abdulaziz E. Alsalem’s *A Proof of the Inverse and Strong Littlewood Conjectures*, version 1. [Paper](https://arxiv.org/html/2612.03970v1) · [Omissions and variants](#other-omissions-and-variants) · [Build and audit](#build-and-audit)
 
 ## Main results and their dependencies
 
-Write F(A) for the integral over (0,1] of the absolute value of the exponential sum of a finite set A of integers, and N for its cardinality. A progression sum is a signed sum of indicators of finite arithmetic progressions. An exception is an integer at which that sum differs from the indicator of A. [Basic definitions](Littlewood/Basic.lean)
+For a finite set $A\subset\mathbb Z$, write $N=\#A$, $[N]=\{0,\ldots,N-1\}$ and $F(A)=\int_0^1\left|\sum_{a\in A}e^{-2\pi i a x}\right|\,dx$. [Basic definitions](Littlewood/Basic.lean)
 
-The prime-cyclic Green–Ruzsa theorem places each nonempty set of doubling at most K in a coset progression of K-bounded rank and volume at most a K-dependent multiple of its cardinality. The intermediate theorems taking `gr : PrimeGreenRuzsa` can all be specialized to `Littlewood.primeGreenRuzsa`. The torus transference uses the Balog–Szemerédi–Gowers theorem from AddCombi. [Green and Ruzsa, Theorem 1.1](https://arxiv.org/abs/math/0505198) · [Lean statement](Littlewood/PrimeGreenRuzsa.lean) · [BSG application](Littlewood/CyclicBSG.lean)
+| Paper result | Statement | Lean declaration |
+| --- | --- | --- |
+| Conjecture 1.1 (Corollary 4.4) | For every $\varepsilon>0$ and all sufficiently large $N$, $F(A)\ge(4/\pi^2-\varepsilon)\log N$. | [Littlewood.strongAsymptotic](Littlewood/MainTheorems.lean#L18) |
+| Conjecture 1.2 (Corollary 3.16) | For each $K>0$ there is $m=m(K)$ such that, for every $\delta>0$ and all sufficiently large $N$, $F(A)\le K\log N$ implies that the indicator of $A$ agrees with a signed sum of at most $m$ progression indicators outside at most $\delta N$ integers. Each progression has length at most $N$. | [Littlewood.inverseLittlewood](Littlewood/MainTheorems.lean#L14) |
+| Theorem 4.1 | There are absolute $\xi>0$ and $N_0$ such that every set $A$ of size $N\ge N_0$ that is not an arithmetic progression satisfies $F(A)\ge F([N])+\xi$. | [Littlewood.exactGap](Littlewood/MainTheorems.lean#L51) |
+| Corollary 4.2 | For all sufficiently large $N$, the minimum of $F(A)$ over sets of size $N$ is $F([N])$. Equality holds exactly for arithmetic progressions. | [Littlewood.exactMinimum](Littlewood/MainTheorems.lean#L56) |
+
+The project proves the prime-cyclic case of Green–Ruzsa used in the paper. The proof applies Gabriel Dahia’s Lean formalization of Chang’s integer Freiman theorem to least nonnegative representatives and projects the resulting progression back modulo the prime. The transference argument uses AddCombi’s Lean proof of Balog–Szemerédi–Gowers. [Green and Ruzsa, Theorem 1.1](https://arxiv.org/abs/math/0505198) · [Prime-cyclic statement](Littlewood/PrimeGreenRuzsa.lean) · [Lean proof](Littlewood/GreenRuzsaProof.lean#L57) · [Dahia’s theorem](https://github.com/gdahia/ChangFreimanRuzsa/blob/dfa8b875201637ab9718569c180468a8fabf9eae/ChangFreimanRuzsa/Explicit.lean#L185) · [BSG application](Littlewood/CyclicBSG.lean)
+
+For Theorem 4.1, both estimates in Lemma 4.11 are proved. They give the uniform energy bound for noninterval diagrams in Proposition 4.9, from which compactness gives the gap for integer sets. The constants $\xi$ and $N_0$ in Theorem 4.1 are existential. [Diagram proof](#the-diagram-gap)
+
+## Other omissions and variants
+
+The upper bound in Proposition 3.23 is proved. Its optimality assertion assumes Roth’s discrepancy lower bound for arithmetic progressions, stated as `Littlewood.RothDiscrepancy`. This hypothesis occurs only in that application. The table records which other statements of the paper are omitted or proved in a different form. [Upper bound](Littlewood/ColourDiscrepancy.lean#L59) · [Optimality statement and hypothesis](Littlewood/DiscrepancyOptimal.lean#L15)
+
+| Paper result | Scope of the Lean development |
+| --- | --- |
+| Lemma 2.4 and Corollary 2.5 | The good-point estimate used in reconstruction is proved with constant 4. The paper’s weak-type statement and its constant 3 are outside this proof. [Covering argument](Littlewood/Maximal.lean) |
+| Proposition 2.7 | The general exact outer-factor theorem for arbitrary L² data is omitted. Approximate one-sided factors with continuous data suffice for the project’s proofs of Proposition 2.8 and the reconstruction theorem. [Approximation](Littlewood/Outer.lean) |
+| Lemma 2.14 | The proof of Proposition 4.3 uses a soft amplitude cutoff. The identities for the manuscript’s particular integral truncation are bypassed. [Cutoff estimates](Littlewood/ClippedDeficit.lean) |
+| Proposition 2.18 | The compression result proves the bounded number and length of the replacement terms. The additional assertion identifying each replacement step as an lcm of original steps is omitted here. [Compression](Littlewood/Compression.lean) |
+| Proposition 2.33 and Lemma 2.34 | The two-sided elliptic-integral estimate in 2.33, the strict monotonicity, continuity and range assertion in 2.34(i), and the exact area identity in 2.34(iii) for the inverse of an arbitrary layer have no standalone proofs. For series with arbitrary increasing frequencies and an eventually constant, consecutive tail, Lean proves the superlevel-set form of 2.34(ii), an integrated lower bound at every cutoff, and the renormalized coefficient inequality 2.34(iv). [Coefficient estimate](Littlewood/InverseLayerBound.lean) · [Relative area](Littlewood/InverseLayerIntegral.lean) · [Tail estimate](Littlewood/InverseLayerCutoff.lean) |
+| Corollary 3.18 | The conclusion that A contains an entire progression of length ≫<sub>K</sub> N<sup>1/m</sup> is unformalized. Corollary 3.17(b) gives a progression with a large intersection with A. [Dense intersection](Littlewood/InverseCorollaries.lean) |
+| Proposition 3.20 | The counterexample to Petridis’s proposed exceptional-set bound is unformalized. |
+| Proposition 3.22 | The application to exponential sums over irrational Beatty sequences (Wooley’s question) is unformalized. |
+| Section 5 | The paper’s further questions are outside the scope of the project. |
+
+## Supporting results
+
+Some intermediate declarations take an explicit `gr : PrimeGreenRuzsa`. This says that in a prime cyclic group, every nonempty set of doubling at most $K$ lies in a coset progression of rank at most $C(K)$ and volume at most $C(K)$ times the size of the set. The proved theorem `Littlewood.primeGreenRuzsa` supplies this argument. In the table, a progression sum is a signed sum of indicators of finite arithmetic progressions, and an exception is an integer where that sum differs from the indicator of $A$.
 
 | Lean theorem | Conclusion | Mathematical inputs still needed |
 | --- | --- | --- |
 | [inverse_power_bound](Littlewood/InverseTheorem.lean#L100), [powerInverse_of_greenRuzsa](Littlewood/InverseTheorem.lean#L95) | Theorem 3.15. For K > 0 and 0 < η ≤ 1, a nonempty set with F(A) ≤ K log N admits at most m(K,η) signed terms, each of length ≤ N. The exceptional count is at most the squared error, which is at most N^η. | None. |
-| [inverseLittlewood](Littlewood/MainTheorems.lean#L14) | Conjecture 1.2 and Corollary 3.16. At most m(K) terms suffice with o(N) exceptions. Lean chooses m before the allowable exceptional proportion. | None. |
 | [inverse_boolean_approximation](Littlewood/InverseCorollaries.lean#L44), [inverse_dense_progression](Littlewood/InverseCorollaries.lean#L129) | Corollary 3.17(a–c). The approximant is an actual set whose indicator has at most 3^m signed terms. Some progression of length at most N meets A in at least (N−√N)/m points. Every dissociated subset B of that intersection satisfies 2^&#124;B&#124; ≤ (N+1)³. | None. |
 | [generalReconstruction_of_primeGreenRuzsa](Littlewood/GeneralReconstruction.lean#L91) | Theorem 3.1. Given B ≥ 1, choose ν ≥ 2. At any t ≥ ν, an L² function with squared Fourier fit at most t/ν and local maximal average at most B yields at most ν signed terms of length ≤ N and squared error ≤ νt. | None. |
-| [strongAsymptotic](Littlewood/MainTheorems.lean#L18) | Conjecture 1.1 and Corollary 4.4. For every ε > 0, F(A) ≥ (4/π² − ε) log N for all sufficiently large N. | None. |
 | [sharp_additive_lower](Littlewood/SharpAdditive.lean#L66), [strong_additive_of_primeGreenRuzsa](Littlewood/SharpAdditive.lean#L102) | Proposition 4.3. For any L² function within squared error t ≥ 1 of the exponential sum, its L¹ norm is at least (4/π²) log(N/t) − D, with one absolute D. In particular F(A) ≥ (4/π²) log N − D. | None. |
 | [inverse_colour_discrepancy](Littlewood/ColourDiscrepancy.lean#L59) | Proposition 3.23, upper bound. If a colouring has discrepancy at most CN^(1/4) on every subprogression of an ambient progression of length N, it has discrepancy at most (Cm+1)N^(1/4) on each eligible small-norm subset. | None. |
 | [small_norm_discrepancy_optimal](Littlewood/DiscrepancyOptimal.lean#L21) | Proposition 3.23, optimality. For K > 4/π², any α < 1/4 and any M, every sign colouring of a sufficiently large interval has a subprogression P with F(P) ≤ K log(card P) and discrepancy > MN^α. | `RothDiscrepancy`, Roth’s classical lower bound, is an explicit hypothesis of this application alone. |
@@ -30,8 +57,6 @@ The prime-cyclic Green–Ruzsa theorem places each nonempty set of doubling at m
 | [DefectSequence.limit_excess](Littlewood/DefectLimit.lean#L46), [nonpositive_diagram_of_no_gap](Littlewood/DiagramEnergy.lean#L118) | From failure of the uniform gap, construct a sequence, its limit torus and a two-variable diagram of nonpositive energy. The proof justifies the singular limit (4.3), identifies both endpoint coordinates jointly as Haar, and projects away nonresonant frequencies by conditional Jensen. | None. The limit theorem applies to any such defect sequence. |
 | [Diagrams.Diagram.layer_energy](Littlewood/ExcessLayer.lean#L59) | The two-dimensional energy of Definition 4.8 has the absolutely convergent logarithmic layer representation (4.2), including at the pole of the interval model. | None. |
 | [Diagram.energy_rigidity and Diagram.noninterval_energy_gap](Littlewood/SimpleRayBounds.lean) | Proposition 4.9. The energy vanishes precisely for interval diagrams. Every noninterval diagram has energy at least $31/(42000\pi)$. | None. |
-| [exactGap](Littlewood/MainTheorems.lean#L51) | Theorem 4.1. There exist $\xi>0$ and $N_0$ such that $F(A)\ge F([N])+\xi$ whenever $N=\#A\ge N_0$ and $A$ is a nonprogression. | None. |
-| [exactMinimum](Littlewood/MainTheorems.lean#L56) | Corollary 4.2. For every sufficiently large $N$, the minimum of $F(A)$ at cardinality $N$ is the interval norm. Equality holds precisely for arithmetic progressions. | None. |
 
 The proof of general reconstruction compares the scale density of the exact exponential sum to twice that of the L² input, with an integrated perturbation cost of at most twice the logarithmic interval length. The proof of Proposition 4.3 uses a soft amplitude cutoff and induction on ⌊N/t⌋. The constants are existential, as in the manuscript.
 
@@ -81,20 +106,6 @@ The following results about diagrams use normalized Haar measure and require no 
 
 The proof of the interval equality case uses a two-character test. A nonempty family of off-lattice defects has a first and last term along some coset of the step character. After multiplication by 1−z, the two exposed coefficients have modulus one. Pairing their characters with the numerator gives 2. Weighted equality in conditional Jensen bounds the same pairing by the mean of the product of two independent chords, namely 16/π² < 2. Hence the residual must vanish. Specializing the two ray thresholds gives the endpoints of an actual arithmetic progression, contradicting the choice of sequence. This argument replaces the paper’s coset-by-coset use of a two-variable Parseval bound.
 
-## Other omissions and variants
-
-| Paper result | Scope of the Lean development |
-| --- | --- |
-| Lemma 2.4 and Corollary 2.5 | The good-point estimate used in reconstruction is proved with constant 4. The paper’s weak-type statement and its constant 3 are outside this proof. [Covering argument](Littlewood/Maximal.lean) |
-| Proposition 2.7 | The general exact outer-factor theorem for arbitrary L² data is omitted. Approximate one-sided factors with continuous data suffice for the project’s proofs of Proposition 2.8 and the reconstruction theorem. [Approximation](Littlewood/Outer.lean) |
-| Lemma 2.14 | The proof of Proposition 4.3 uses a soft amplitude cutoff. The identities for the manuscript’s particular integral truncation are bypassed. [Cutoff estimates](Littlewood/ClippedDeficit.lean) |
-| Proposition 2.18 | The compression result proves the bounded number and length of the replacement terms. The additional assertion identifying each replacement step as an lcm of original steps is omitted here. [Compression](Littlewood/Compression.lean) |
-| Proposition 2.33 and Lemma 2.34 | The two-sided elliptic-integral estimate in 2.33, the strict monotonicity, continuity and range assertion in 2.34(i), and the exact area identity in 2.34(iii) for the inverse of an arbitrary layer have no standalone proofs. For series with arbitrary increasing frequencies and an eventually constant, consecutive tail, Lean proves the superlevel-set form of 2.34(ii), an integrated lower bound at every cutoff, and the renormalized coefficient inequality 2.34(iv). [Coefficient estimate](Littlewood/InverseLayerBound.lean) · [Relative area](Littlewood/InverseLayerIntegral.lean) · [Tail estimate](Littlewood/InverseLayerCutoff.lean) |
-| Corollary 3.18 | The conclusion that A contains an entire progression of length ≫<sub>K</sub> N<sup>1/m</sup> is unformalized. Corollary 3.17(b) gives a progression with a large intersection with A. [Dense intersection](Littlewood/InverseCorollaries.lean) |
-| Proposition 3.20 | The counterexample to Petridis’s proposed exceptional-set bound is unformalized. |
-| Proposition 3.22 | The application to exponential sums over irrational Beatty sequences (Wooley’s question) is unformalized. |
-| Section 5 | The paper’s further questions are outside the scope of the project. |
-
 ## Build and audit
 
 Run these commands from the repository root with Elan installed. The project pins Lean **4.36.0** and exact revisions of mathlib, ChangFreimanRuzsa and AddCombi. The first command fetches precompiled mathlib modules. Lake reuses the downloaded dependencies and local build products on subsequent runs. [Toolchain](lean-toolchain) · [Project dependencies](lakefile.toml) · [Locked revisions](lake-manifest.json)
@@ -105,23 +116,28 @@ lake build
 lake env lean Audit.lean
 ```
 
-The audit checked all 3,204 project theorem declarations, including private and compiler-generated lemmas. Their proofs depend only on `propext`, `Classical.choice` and `Quot.sound`. The command fails if it finds another axiom. It prints the dependencies of the unconditional declarations `Littlewood.exactGap` and `Littlewood.exactMinimum`. [Audit](Audit.lean)
+The audit checks every theorem declaration imported from a `Littlewood` module, including private and compiler-generated lemmas. Across all 3,204 declarations it finds only `propext`, `Classical.choice` and `Quot.sound`. Any other axiom makes the audit fail. [Audit](Audit.lean)
 
-To inspect the main statements and check the dependencies of Theorem 4.1 after building, run
+After building, use `#check` to inspect a theorem’s hypotheses, `#print` to unfold a named proposition, and `#print axioms` to list the axioms a proof uses. The last check shows the explicit Roth hypothesis in Proposition 3.23.
 
 ```sh
 lake env lean --stdin <<'LEAN'
 import Littlewood.MainTheorems
+import Littlewood.DiscrepancyOptimal
 #check Littlewood.inverseLittlewood
 #print Littlewood.InverseLittleO
+#print axioms Littlewood.inverseLittlewood
 #check Littlewood.strongAsymptotic
 #print Littlewood.StrongAsymptotic
+#print axioms Littlewood.strongAsymptotic
 #check Littlewood.exactGap
 #print Littlewood.ExactGap
 #print axioms Littlewood.exactGap
 #check Littlewood.exactMinimum
+#print axioms Littlewood.exactMinimum
 #check Littlewood.Diagrams.Diagram.simple_ray_tail_bound
 #check Littlewood.Diagrams.Diagram.simple_ray_energy_gap
+#check Littlewood.small_norm_discrepancy_optimal
 LEAN
 ```
 
